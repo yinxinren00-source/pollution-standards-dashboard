@@ -130,5 +130,17 @@
     "statusChanged": 0,
     "newlyAbolished": 7,
     "durationMs": 32079
+  },
+  {
+    "timeIso": "2026-12-28T05:35:59.702Z",
+    "timeLocal": "2026-12-28 13:35:59",
+    "nationalCount": 980,
+    "consultCount": 131,
+    "localCount": 910,
+    "replacementCount": 142,
+    "newTotal": 20,
+    "statusChanged": 0,
+    "newlyAbolished": 0,
+    "durationMs": 20053
   }
 ]

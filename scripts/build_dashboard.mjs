@@ -720,6 +720,7 @@ function statusBadge(status) {
   if (status === '已废止') return '<span class="badge badge-danger">已废止</span>';
   if (status === '即将实施') return '<span class="badge badge-info">即将实施</span>';
   if (status === '征求意见中') return '<span class="badge badge-warn">征求意见中</span>';
+  if (status === '意见已截止·待发布') return '<span class="badge badge-neutral">意见已截止·待发布</span>';
   if (status === '现行') return '<span class="badge badge-ok">现行</span>';
   return '<span class="badge badge-neutral">' + esc(status || '-') + '</span>';
 }
@@ -981,11 +982,12 @@ function renderCatConsult() {
     document.getElementById('catConTable').innerHTML = '<div class="empty-state">本大类近期暂无公开征求意见稿</div>';
   } else {
     document.getElementById('catConTable').innerHTML =
-      '<table><thead><tr><th>标准号（以官方为准）</th><th>征求意见稿标准 / 规范名称</th><th>发布日期</th><th>意见截止</th><th>原文公告</th></tr></thead><tbody>' +
+      '<table><thead><tr><th>标准号（以官方为准）</th><th>征求意见稿标准 / 规范名称</th><th>进展状态</th><th>发布日期</th><th>意见截止</th><th>原文公告</th></tr></thead><tbody>' +
       slice.map(x =>
         '<tr>' +
         '<td>' + codePill(x.code) + '</td>' +
         '<td><b>' + esc(x.title) + '</b></td>' +
+        '<td>' + statusBadge(x.status) + '</td>' +
         '<td class="date-cell">' + esc(x.date || '-') + '</td>' +
         '<td class="date-cell">' + esc(x.deadline || '见公告') + '</td>' +
         '<td style="white-space:nowrap;"><a href="' + esc(x.url) + '" target="_blank" rel="noopener" title="' + esc(x.noticeTitle || '') + '">原文公告 ↗</a></td>' +

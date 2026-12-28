@@ -3,6 +3,7 @@ import {
   classifyFiveCategories,
   computeStandardStatus,
   extractOfficialCodesOrPartial,
+  filterActiveConsultations,
   normalizeCode,
   normalizeProvince,
   parseAnnouncementDetail,
@@ -547,12 +548,21 @@ export async function fetchMeeAll(
     .sort((a, b) =>
       (b.implDate || b.publishDate || '').localeCompare(a.implDate || a.publishDate || '')
     );
-  consultations.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const { active: activeConsultations, retired: retiredConsultations } = filterActiveConsultations(
+    consultations,
+    national,
+    today
+  );
+  if (retiredConsultations.length > 0) {
+    onLog(`  [过滤] 自动隐藏 ${retiredConsultations.length} 条已正式发布新标准的过期征求意见稿`);
+  }
+
+  activeConsultations.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   replacements.sort((a, b) => (b.effectiveDate || '').localeCompare(a.effectiveDate || ''));
 
   return {
     national,
-    consultations,
+    consultations: activeConsultations,
     localFilings,
     replacements,
     sourceStats,

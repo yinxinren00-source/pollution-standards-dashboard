@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generatedAt": "2026-12-28T03:22:17.870Z",
-    "generatedAtLocal": "2026-12-28 11:22:17",
-    "durationMs": 41878
+    "generatedAt": "2026-12-28T03:35:21.136Z",
+    "generatedAtLocal": "2026-12-28 11:35:21",
+    "durationMs": 32079
   },
   "national": [
     {
@@ -20,8 +20,7 @@
       "docNo": "公告 2026年 第11号",
       "replaces": [
         "GB 4569-2005",
-        "GB 16169-2005",
-        "GB 18176-2016"
+        "GB 16169-2005"
       ],
       "replaceType": "代替",
       "fiveCategories": [
@@ -49,8 +48,7 @@
       "docNo": "公告 2026年 第11号",
       "replaces": [
         "GB 14622-2016",
-        "GB 18176-2016",
-        "GB 16169-2005"
+        "GB 18176-2016"
       ],
       "announcementTitle": "关于发布《摩托车污染物排放限值及测量方法（中国第五阶段）》等2项国家污染物排放标准的公告",
       "announcementUrl": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202604/t20260420_1149702.html",
@@ -419,11 +417,9 @@
       "replaces": [],
       "replaceType": "",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -468,12 +464,7 @@
       "status": "即将实施",
       "isAmendment": false,
       "docNo": "公告 2026年 第41号",
-      "replaces": [
-        "HJ/T 63.1-2001",
-        "HJ/T 64.1-2001",
-        "HJ/T 63.2-2001",
-        "HJ/T 64.2-2001"
-      ],
+      "replaces": [],
       "replaceType": "",
       "fiveCategories": [
         "其他"
@@ -500,9 +491,7 @@
       "docNo": "公告 2026年 第41号",
       "replaces": [
         "HJ/T 63.2-2001",
-        "HJ/T 64.2-2001",
-        "HJ/T 63.1-2001",
-        "HJ/T 64.1-2001"
+        "HJ/T 64.2-2001"
       ],
       "replaceType": "部分代替",
       "fiveCategories": [
@@ -558,19 +547,12 @@
       "status": "即将实施",
       "isAmendment": false,
       "docNo": "公告 2026年 第41号",
-      "replaces": [
-        "HJ/T 63.1-2001",
-        "HJ/T 64.1-2001",
-        "HJ/T 63.2-2001",
-        "HJ/T 64.2-2001"
-      ],
+      "replaces": [],
       "replaceType": "",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -590,12 +572,7 @@
       "status": "即将实施",
       "isAmendment": false,
       "docNo": "公告 2026年 第41号",
-      "replaces": [
-        "HJ/T 63.1-2001",
-        "HJ/T 64.1-2001",
-        "HJ/T 63.2-2001",
-        "HJ/T 64.2-2001"
-      ],
+      "replaces": [],
       "replaceType": "",
       "fiveCategories": [
         "水环境",
@@ -622,12 +599,7 @@
       "status": "即将实施",
       "isAmendment": false,
       "docNo": "公告 2026年 第41号",
-      "replaces": [
-        "HJ/T 63.1-2001",
-        "HJ/T 64.1-2001",
-        "HJ/T 63.2-2001",
-        "HJ/T 64.2-2001"
-      ],
+      "replaces": [],
       "replaceType": "",
       "fiveCategories": [
         "水环境",
@@ -654,12 +626,7 @@
       "status": "即将实施",
       "isAmendment": false,
       "docNo": "公告 2026年 第41号",
-      "replaces": [
-        "HJ/T 63.1-2001",
-        "HJ/T 64.1-2001",
-        "HJ/T 63.2-2001",
-        "HJ/T 64.2-2001"
-      ],
+      "replaces": [],
       "replaceType": "",
       "fiveCategories": [
         "水环境",
@@ -686,12 +653,7 @@
       "status": "即将实施",
       "isAmendment": false,
       "docNo": "公告 2026年 第41号",
-      "replaces": [
-        "HJ/T 63.1-2001",
-        "HJ/T 64.1-2001",
-        "HJ/T 63.2-2001",
-        "HJ/T 64.2-2001"
-      ],
+      "replaces": [],
       "replaceType": "",
       "fiveCategories": [
         "水环境",
@@ -718,12 +680,7 @@
       "status": "即将实施",
       "isAmendment": false,
       "docNo": "公告 2026年 第41号",
-      "replaces": [
-        "HJ/T 63.1-2001",
-        "HJ/T 64.1-2001",
-        "HJ/T 63.2-2001",
-        "HJ/T 64.2-2001"
-      ],
+      "replaces": [],
       "replaceType": "",
       "fiveCategories": [
         "污染源VOCs",
@@ -750,12 +707,7 @@
       "status": "即将实施",
       "isAmendment": false,
       "docNo": "公告 2026年 第41号",
-      "replaces": [
-        "HJ/T 63.1-2001",
-        "HJ/T 64.1-2001",
-        "HJ/T 63.2-2001",
-        "HJ/T 64.2-2001"
-      ],
+      "replaces": [],
       "replaceType": "",
       "fiveCategories": [
         "水环境",
@@ -1283,9 +1235,7 @@
       "docNo": "公告 2026年 第29号",
       "replaces": [
         "GB 4287-2012",
-        "GB 28936-2012",
-        "GB 28937-2012",
-        "GB 28938-2012"
+        "GB 28936-2012"
       ],
       "replaceType": "代替",
       "fiveCategories": [
@@ -1311,11 +1261,7 @@
       "status": "现行",
       "isAmendment": false,
       "docNo": "公告 2026年 第29号",
-      "replaces": [
-        "GB 28936-2012",
-        "GB 28937-2012",
-        "GB 28938-2012"
-      ],
+      "replaces": [],
       "replaceType": "",
       "fiveCategories": [
         "污染源水质"
@@ -1340,11 +1286,7 @@
       "status": "现行",
       "isAmendment": false,
       "docNo": "公告 2026年 第29号",
-      "replaces": [
-        "GB 28936-2012",
-        "GB 28937-2012",
-        "GB 28938-2012"
-      ],
+      "replaces": [],
       "replaceType": "",
       "fiveCategories": [
         "污染源水质"
@@ -1779,9 +1721,7 @@
       "status": "现行",
       "isAmendment": false,
       "docNo": "公告 2026年 第7号",
-      "replaces": [
-        "HJ/T 36-1999"
-      ],
+      "replaces": [],
       "replaceType": "",
       "fiveCategories": [
         "大气环境"
@@ -1806,9 +1746,7 @@
       "status": "现行",
       "isAmendment": false,
       "docNo": "公告 2026年 第7号",
-      "replaces": [
-        "HJ/T 36-1999"
-      ],
+      "replaces": [],
       "replaceType": "",
       "fiveCategories": [
         "水环境",
@@ -1836,8 +1774,7 @@
       "isAmendment": false,
       "docNo": "公告 2026年 第7号",
       "replaces": [
-        "HJ 629-2011",
-        "HJ/T 36-1999"
+        "HJ 629-2011"
       ],
       "replaceType": "代替",
       "fiveCategories": [
@@ -1864,8 +1801,7 @@
       "isAmendment": false,
       "docNo": "公告 2026年 第7号",
       "replaces": [
-        "HJ/T 37-1999",
-        "HJ/T 36-1999"
+        "HJ/T 37-1999"
       ],
       "replaceType": "代替",
       "fiveCategories": [
@@ -2880,11 +2816,9 @@
       "replaces": [],
       "replaceType": "",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -6239,11 +6173,9 @@
       ],
       "replaceType": "代替",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -7779,11 +7711,9 @@
       "replaces": [],
       "replaceType": "",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -7857,12 +7787,12 @@
       "replaces": [],
       "replaceType": "",
       "fiveCategories": [
-        "其他"
+        "大气环境"
       ],
       "tags": [
-        "其他"
+        "大气环境"
       ],
-      "isPollutionCore": false,
+      "isPollutionCore": true,
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/202112/t20211210_963695.shtml"
     },
     {
@@ -12802,11 +12732,9 @@
       "replaces": [],
       "replaceType": "",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -13202,12 +13130,12 @@
       "replaces": [],
       "replaceType": "",
       "fiveCategories": [
-        "其他"
+        "大气环境"
       ],
       "tags": [
-        "其他"
+        "大气环境"
       ],
-      "isPollutionCore": false,
+      "isPollutionCore": true,
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/201901/t20190103_688448.shtml"
     },
     {
@@ -14652,11 +14580,9 @@
       "replaces": [],
       "replaceType": "",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -15120,11 +15046,9 @@
       ],
       "replaceType": "代替",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -18579,11 +18503,9 @@
       "replaces": [],
       "replaceType": "",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -20321,11 +20243,9 @@
       "replaces": [],
       "replaceType": "",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -20877,7 +20797,7 @@
       ],
       "isPollutionCore": true,
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/201211/t20121109_241792.shtml",
-      "replacedBy": "GB 47946-2026、GB 47945-2026、GB 4287-2026(2028-01-01起代替)"
+      "replacedBy": "见原发布公告(2028-01-01起代替)"
     },
     {
       "id": "mee-code-GB 28937-2012",
@@ -20902,7 +20822,7 @@
       ],
       "isPollutionCore": true,
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/201211/t20121109_241790.shtml",
-      "replacedBy": "GB 47946-2026、GB 47945-2026、GB 4287-2026(2028-01-01起代替)"
+      "replacedBy": "见原发布公告(2028-01-01起代替)"
     },
     {
       "id": "mee-code-GB 28936-2012",
@@ -26108,11 +26028,9 @@
       "deadline": "2026-04-17",
       "status": "征求意见中",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -26170,11 +26088,9 @@
       "deadline": "2026-03-09",
       "status": "征求意见中",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -26192,11 +26108,9 @@
       "deadline": "2026-03-09",
       "status": "征求意见中",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -26628,11 +26542,9 @@
       "deadline": "2025-12-15",
       "status": "征求意见中",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -27026,22 +26938,8 @@
       "scope": "国家标准",
       "oldCode": "GB 18176-2016",
       "oldName": "轻便摩托车污染物排放限值及测量方法（中国第四阶段）",
-      "newCode": "GB 14622-2026、GB 4569-2026",
-      "newName": "",
-      "replaceType": "废止/被代替",
-      "effectiveDate": "2029-01-01",
-      "sourceTitle": "关于发布《摩托车污染物排放限值及测量方法（中国第五阶段）》等2项国家污染物排放标准的公告",
-      "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202604/t20260420_1149702.html",
-      "fiveCategories": [
-        "其他"
-      ]
-    },
-    {
-      "scope": "国家标准",
-      "oldCode": "GB 16169-2005",
-      "oldName": "摩托车和轻便摩托车加速行驶噪声限值及测量方法",
-      "newCode": "GB 14622-2026、GB 4569-2026",
-      "newName": "",
+      "newCode": "GB 14622-2026",
+      "newName": "摩托车污染物排放限值及测量方法（中国第五阶段）",
       "replaceType": "废止/被代替",
       "effectiveDate": "2029-01-01",
       "sourceTitle": "关于发布《摩托车污染物排放限值及测量方法（中国第五阶段）》等2项国家污染物排放标准的公告",
@@ -27068,7 +26966,7 @@
       "scope": "国家标准",
       "oldCode": "GB 28936-2012",
       "oldName": "缫丝工业水污染物排放标准",
-      "newCode": "GB 47946-2026、GB 47945-2026、GB 4287-2026",
+      "newCode": "见原发布公告",
       "newName": "",
       "replaceType": "废止/被代替",
       "effectiveDate": "2028-01-01",
@@ -27082,7 +26980,7 @@
       "scope": "国家标准",
       "oldCode": "GB 28937-2012",
       "oldName": "毛纺工业水污染物排放标准",
-      "newCode": "GB 47946-2026、GB 47945-2026、GB 4287-2026",
+      "newCode": "见原发布公告",
       "newName": "",
       "replaceType": "废止/被代替",
       "effectiveDate": "2028-01-01",
@@ -27096,7 +26994,7 @@
       "scope": "国家标准",
       "oldCode": "GB 28938-2012",
       "oldName": "麻纺工业水污染物排放标准",
-      "newCode": "GB 47946-2026、GB 47945-2026、GB 4287-2026",
+      "newCode": "见原发布公告",
       "newName": "",
       "replaceType": "废止/被代替",
       "effectiveDate": "2028-01-01",
@@ -27248,38 +27146,10 @@
     },
     {
       "scope": "国家标准",
-      "oldCode": "HJ/T 63.1-2001",
-      "oldName": "大气固定污染源 镍的测定 火焰原子吸收分光光度法",
-      "newCode": "HJ 1483-2026、HJ 1484-2026、HJ 1485-2026、HJ 1486-2026、HJ 1487-2026、HJ 1488-2026、HJ 1489-2026、HJ 1490.1-2026、HJ 1490.2-2026、HJ 1491-2026",
-      "newName": "",
-      "replaceType": "废止/被代替",
-      "effectiveDate": "2027-01-01",
-      "sourceTitle": "关于发布《环境空气和废气挥发性有机物便携式气相色谱仪技术要求》等10项国家生态环境标准的公告",
-      "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202608/t20260831_1164716.html",
-      "fiveCategories": [
-        "污染源烟气"
-      ]
-    },
-    {
-      "scope": "国家标准",
-      "oldCode": "HJ/T 64.1-2001",
-      "oldName": "大气固定污染源 镉的测定 火焰原子吸收分光光度法",
-      "newCode": "HJ 1483-2026、HJ 1484-2026、HJ 1485-2026、HJ 1486-2026、HJ 1487-2026、HJ 1488-2026、HJ 1489-2026、HJ 1490.1-2026、HJ 1490.2-2026、HJ 1491-2026",
-      "newName": "",
-      "replaceType": "废止/被代替",
-      "effectiveDate": "2027-01-01",
-      "sourceTitle": "关于发布《环境空气和废气挥发性有机物便携式气相色谱仪技术要求》等10项国家生态环境标准的公告",
-      "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202608/t20260831_1164716.html",
-      "fiveCategories": [
-        "污染源烟气"
-      ]
-    },
-    {
-      "scope": "国家标准",
       "oldCode": "HJ/T 63.2-2001",
       "oldName": "大气固定污染源 镍的测定 石墨炉原子吸收分光光度法",
-      "newCode": "HJ 1483-2026、HJ 1484-2026、HJ 1485-2026、HJ 1486-2026、HJ 1487-2026、HJ 1488-2026、HJ 1489-2026、HJ 1490.1-2026、HJ 1490.2-2026、HJ 1491-2026",
-      "newName": "",
+      "newCode": "HJ 1490.1-2026",
+      "newName": "固定污染源废气 铜、镍、镉的测定 火焰原子吸收分光光度法",
       "replaceType": "废止/被代替",
       "effectiveDate": "2027-01-01",
       "sourceTitle": "关于发布《环境空气和废气挥发性有机物便携式气相色谱仪技术要求》等10项国家生态环境标准的公告",
@@ -27292,8 +27162,8 @@
       "scope": "国家标准",
       "oldCode": "HJ/T 64.2-2001",
       "oldName": "大气固定污染源 镉的测定 石墨炉原子吸收分光光度法",
-      "newCode": "HJ 1483-2026、HJ 1484-2026、HJ 1485-2026、HJ 1486-2026、HJ 1487-2026、HJ 1488-2026、HJ 1489-2026、HJ 1490.1-2026、HJ 1490.2-2026、HJ 1491-2026",
-      "newName": "",
+      "newCode": "HJ 1490.1-2026",
+      "newName": "固定污染源废气 铜、镍、镉的测定 火焰原子吸收分光光度法",
       "replaceType": "废止/被代替",
       "effectiveDate": "2027-01-01",
       "sourceTitle": "关于发布《环境空气和废气挥发性有机物便携式气相色谱仪技术要求》等10项国家生态环境标准的公告",
@@ -27432,7 +27302,7 @@
       "scope": "国家标准",
       "oldCode": "HJ/T 36-1999",
       "oldName": "固定污染源排气中丙烯醛的测定 气相色谱法",
-      "newCode": "HJ 1443-2026、HJ 1444-2026、HJ 629-2026、HJ 37-2026、HJ 34-2026",
+      "newCode": "见原发布公告",
       "newName": "",
       "replaceType": "废止/被代替",
       "effectiveDate": "2026-08-01",
@@ -27909,7 +27779,6 @@
       "effectiveDate": "2023-08-01",
       "sourceTitle": "环境空气 65 种挥发性有机物的测定 罐采样/气相色谱-质谱法",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/202303/t20230314_1019446.shtml"
@@ -28600,7 +28469,6 @@
       "effectiveDate": "2018-03-01",
       "sourceTitle": "环境空气 总烃、甲烷和非甲烷总烃的测定 直接进样-气相色谱法",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/201712/t20171220_428271.shtml"
@@ -29483,11 +29351,9 @@
       "status": "现行",
       "rawStatus": "现行",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -30059,11 +29925,9 @@
       "status": "现行",
       "rawStatus": "现行",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -31161,11 +31025,9 @@
       "status": "现行",
       "rawStatus": "现行",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -31537,11 +31399,9 @@
       "status": "现行",
       "rawStatus": "现行",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -32155,11 +32015,9 @@
       "status": "现行",
       "rawStatus": "现行",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -40085,11 +39943,9 @@
       "status": "现行",
       "rawStatus": "现行",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -42991,11 +42847,9 @@
       "status": "已废止",
       "rawStatus": "废止",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -43851,11 +43705,9 @@
       "status": "现行",
       "rawStatus": "现行",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -47141,11 +46993,9 @@
       "status": "现行",
       "rawStatus": "现行",
       "fiveCategories": [
-        "污染源VOCs",
         "大气环境"
       ],
       "tags": [
-        "污染源VOCs",
         "大气环境"
       ],
       "isPollutionCore": true,
@@ -49094,126 +48944,126 @@
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/",
       "count": 500,
       "ok": true,
-      "ms": 3846
+      "ms": 1349
     },
     {
       "source": "生态环境部 · 大气环境质量标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqhjzlbz/",
       "count": 4,
       "ok": true,
-      "ms": 107
+      "ms": 35
     },
     {
       "source": "生态环境部 · 固定源大气排放标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqgdwrywrwpfbz/",
       "count": 48,
       "ok": true,
-      "ms": 591
+      "ms": 161
     },
     {
       "source": "生态环境部 · 大气相关标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/xgbz/",
       "count": 30,
       "ok": true,
-      "ms": 692
+      "ms": 231
     },
     {
       "source": "生态环境部 · 水环境质量标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/shjzlbz/",
       "count": 4,
       "ok": true,
-      "ms": 371
+      "ms": 34
     },
     {
       "source": "生态环境部 · 水污染物排放标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/",
       "count": 71,
       "ok": true,
-      "ms": 896
+      "ms": 276
     },
     {
       "source": "生态环境部 · 水环境相关标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/xgbzh/",
       "count": 68,
       "ok": true,
-      "ms": 677
+      "ms": 185
     },
     {
       "source": "生态环境部 · 排污许可与自行监测",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/pwxk/",
       "count": 83,
       "ok": true,
-      "ms": 828
+      "ms": 294
     },
     {
       "source": "生态环境部 · 其他环保标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/other/qt/",
       "count": 76,
       "ok": true,
-      "ms": 1201
+      "ms": 292
     },
     {
       "source": "生态环境部 · 环境噪声排放标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/wlhj/hjzspfbz/",
       "count": 11,
       "ok": true,
-      "ms": 98
+      "ms": 35
     },
     {
       "source": "生态环境部 · 标准发布公告拆解",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzfb/",
       "count": 45,
       "ok": true,
-      "ms": 708
+      "ms": 167
     },
     {
       "source": "生态环境部 · 标准修改单",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzxgjs/",
       "count": 30,
       "ok": true,
-      "ms": 293
+      "ms": 249
     },
     {
       "source": "生态环境部 · 标准征求意见",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzzqyj/",
       "count": 45,
       "ok": true,
-      "ms": 602
+      "ms": 248
     },
     {
       "source": "生态环境部 · 综合意见征集",
       "url": "https://www.mee.gov.cn/hdjl/yjzj/",
       "count": 30,
       "ok": true,
-      "ms": 113
+      "ms": 36
     },
     {
       "source": "生态环境部 · 国家法律",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/fl/",
       "count": 15,
       "ok": true,
-      "ms": 100
+      "ms": 37
     },
     {
       "source": "生态环境部 · 行政法规",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/xzfg/",
       "count": 15,
       "ok": true,
-      "ms": 109
+      "ms": 37
     },
     {
       "source": "生态环境部 · 全国地方标准备案汇总",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/dfhjbhbzba/",
       "count": 9,
       "ok": true,
-      "ms": 125
+      "ms": 44
     },
     {
       "source": "全国地方标准信息服务平台（覆盖31省）",
       "url": "https://dbba.sacinfo.org.cn/",
       "count": 910,
       "ok": true,
-      "ms": 30401
+      "ms": 17233
     }
   ],
   "categories": [

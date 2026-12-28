@@ -571,6 +571,78 @@ export function computeStandardStatus(implDate, explicitStatus = '', todayStr = 
   return '现行';
 }
 
+function normTitleForPublishCheck(title) {
+  return String(title || '')
+    .replace(/（[^）]*征求意见稿[^）]*）|\([^)]*征求意见稿[^)]*\)/g, '')
+    .replace(/（(?:试行|修订草案|二次|修订)）/g, '')
+    .replace(/[《》〈〉\s\-—–－·、，,：:（）()\/]/g, '')
+    .toLowerCase();
+}
+
+/**
+ * 自动剔除「已经正式发布新标准/正式修改单」的历史征求意见稿，
+ * 并对尚未正式发布但意见反馈已截止的草案标注“意见已截止·待发布”
+ */
+export function filterActiveConsultations(consultations, national, todayStr = '') {
+  const today = todayStr || new Date().toISOString().slice(0, 10);
+
+  // 建立正式已发布标准索引（按规范化名称 + 按修改单标准号）
+  const publishedByName = new Map();
+  const publishedAmendByCode = new Map();
+  for (const n of national || []) {
+    const dt = n.publishDate || n.implDate || '';
+    const nk = normTitleForPublishCheck(n.title);
+    if (nk.length >= 6) {
+      const prev = publishedByName.get(nk);
+      if (!prev || dt > prev.dt) publishedByName.set(nk, { item: n, dt });
+    }
+    if (n.isAmendment || /修改单/.test(n.title)) {
+      for (const c of [n.code, ...(n.codes || [])]) {
+        const nc = normalizeCode(c);
+        if (!nc) continue;
+        const prev = publishedAmendByCode.get(nc);
+        if (!prev || dt > prev.dt) publishedAmendByCode.set(nc, { item: n, dt });
+      }
+    }
+  }
+
+  const retired = [];
+  const active = [];
+
+  for (const c of consultations || []) {
+    const ck = normTitleForPublishCheck(c.title);
+    const isAmendDraft = /修改单/.test(c.title);
+    let publishedHit = null;
+
+    // 1. 按规范化名称精准匹配（正式发布/实施日期不早于征求意见日期）
+    const byName = publishedByName.get(ck);
+    if (byName && (!byName.dt || !c.date || byName.dt >= c.date)) {
+      publishedHit = byName.item;
+    }
+
+    // 2. 若是“修改单（征求意见稿）”，检查同标准号的正式修改单是否在征求意见之后发布
+    if (!publishedHit && isAmendDraft && c.codes?.length) {
+      for (const code of c.codes) {
+        const hit = publishedAmendByCode.get(normalizeCode(code));
+        if (hit && (!hit.dt || !c.date || hit.dt >= c.date)) {
+          publishedHit = hit.item;
+          break;
+        }
+      }
+    }
+
+    if (publishedHit) {
+      retired.push({ draft: c, published: publishedHit });
+      continue;
+    }
+
+    const status = c.deadline && c.deadline < today ? '意见已截止·待发布' : '征求意见中';
+    active.push({ ...c, status });
+  }
+
+  return { active, retired };
+}
+
 export function computeDiff(currentData, previousData) {
   if (!previousData) {
     return {
