@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generatedAt": "2026-12-28T06:14:08.153Z",
-    "generatedAtLocal": "2026-12-28 14:14:08",
-    "durationMs": 44805
+    "generatedAt": "2026-12-28T07:21:38.960Z",
+    "generatedAtLocal": "2026-12-28 15:21:38",
+    "durationMs": 41047
   },
   "national": [
     {
@@ -26631,7 +26631,47 @@
   ],
   "consultations": [
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261218_1190158.html#1",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261228_1192249.html#1",
+      "section": "综合意见征集",
+      "code": "官方暂未编号",
+      "codes": [],
+      "docNo": "",
+      "title": "2026年国家污染防治技术指导目录（水污染防治领域）（征求意见稿）",
+      "noticeTitle": "关于公开征求2026年《国家污染防治技术指导目录（水污染防治领域）（征求意见稿）》意见的函",
+      "date": "2026-12-28",
+      "deadline": "2027-01-08",
+      "status": "征求意见中",
+      "fiveCategories": [
+        "其他"
+      ],
+      "tags": [
+        "其他"
+      ],
+      "isPollutionCore": false,
+      "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261228_1192249.html"
+    },
+    {
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261228_1192240.html#2",
+      "section": "综合意见征集",
+      "code": "官方暂未编号",
+      "codes": [],
+      "docNo": "",
+      "title": "温室气体自愿减排项目方法学 固体废物二氧化碳矿化封存（征求意见稿）",
+      "noticeTitle": "关于公开征求《温室气体自愿减排项目方法学固体废物二氧化碳矿化封存（征求意见稿）》意见的函",
+      "date": "2026-12-28",
+      "deadline": "2027-01-08",
+      "status": "征求意见中",
+      "fiveCategories": [
+        "其他"
+      ],
+      "tags": [
+        "其他"
+      ],
+      "isPollutionCore": false,
+      "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261228_1192240.html"
+    },
+    {
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261218_1190158.html#3",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -26651,7 +26691,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261218_1190158.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261209_1189067.html#2",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261209_1189067.html#4",
       "section": "综合意见征集",
       "code": "生态环境部公告2022年第21号",
       "codes": [],
@@ -26671,7 +26711,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261209_1189067.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202611/t20261124_1187279.html#3",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202611/t20261124_1187279.html#5",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -26711,7 +26751,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202611/t20261113_1186603.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202611/t20261113_1186545.html#4",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202611/t20261113_1186545.html#6",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -26853,7 +26893,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202611/t20261103_1185168.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261027_1184706.html#5",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261027_1184706.html#7",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -26873,7 +26913,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261027_1184706.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261027_1184706.html#6",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261027_1184706.html#8",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -26893,7 +26933,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261027_1184706.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261026_1184643.html#7",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261026_1184643.html#9",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -26913,7 +26953,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261026_1184643.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261026_1184643.html#8",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261026_1184643.html#10",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -26933,7 +26973,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261026_1184643.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261026_1184644.html#9",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261026_1184644.html#11",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -26953,7 +26993,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261026_1184644.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261022_1184312.html#10",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261022_1184312.html#12",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -26973,7 +27013,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261022_1184312.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261021_1184101.html#11",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261021_1184101.html#13",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -27113,7 +27153,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261015_1183026.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261013_1182864.html#12",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261013_1182864.html#14",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -27333,7 +27373,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202609/t20260923_1174764.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/hdjl/yjzj/wqzj_1/202609/t20260914_1166201.shtml#13",
+      "id": "mee-draft-https://www.mee.gov.cn/hdjl/yjzj/wqzj_1/202609/t20260914_1166201.shtml#15",
       "section": "综合意见征集",
       "code": "HJ 808-2016",
       "codes": [
@@ -27355,7 +27395,7 @@
       "url": "https://www.mee.gov.cn/hdjl/yjzj/wqzj_1/202609/t20260914_1166201.shtml"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202609/t20260911_1165826.html#14",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202609/t20260911_1165826.html#16",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -27617,7 +27657,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202608/t20260828_1164603.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202608/t20260824_1164427.html#15",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202608/t20260824_1164427.html#17",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -27637,7 +27677,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202608/t20260824_1164427.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202608/t20260824_1164427.html#16",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202608/t20260824_1164427.html#18",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -27857,7 +27897,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202608/t20260820_1164284.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202608/t20260817_1164151.html#17",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202608/t20260817_1164151.html#19",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -27877,7 +27917,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202608/t20260817_1164151.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202608/t20260817_1164152.html#18",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202608/t20260817_1164152.html#20",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -56220,126 +56260,126 @@
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/",
       "count": 500,
       "ok": true,
-      "ms": 3941
+      "ms": 3192
     },
     {
       "source": "生态环境部 · 大气环境质量标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqhjzlbz/",
       "count": 4,
       "ok": true,
-      "ms": 100
+      "ms": 177
     },
     {
       "source": "生态环境部 · 固定源大气排放标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqgdwrywrwpfbz/",
       "count": 48,
       "ok": true,
-      "ms": 326
+      "ms": 587
     },
     {
       "source": "生态环境部 · 大气相关标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/xgbz/",
       "count": 30,
       "ok": true,
-      "ms": 295
+      "ms": 339
     },
     {
       "source": "生态环境部 · 水环境质量标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/shjzlbz/",
       "count": 4,
       "ok": true,
-      "ms": 105
+      "ms": 108
     },
     {
       "source": "生态环境部 · 水污染物排放标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/",
       "count": 71,
       "ok": true,
-      "ms": 733
+      "ms": 497
     },
     {
       "source": "生态环境部 · 水环境相关标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/xgbzh/",
       "count": 68,
       "ok": true,
-      "ms": 362
+      "ms": 392
     },
     {
       "source": "生态环境部 · 排污许可与自行监测",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/pwxk/",
       "count": 83,
       "ok": true,
-      "ms": 496
+      "ms": 640
     },
     {
       "source": "生态环境部 · 其他环保标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/other/qt/",
       "count": 76,
       "ok": true,
-      "ms": 517
+      "ms": 511
     },
     {
       "source": "生态环境部 · 环境噪声排放标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/wlhj/hjzspfbz/",
       "count": 11,
       "ok": true,
-      "ms": 101
+      "ms": 125
     },
     {
       "source": "生态环境部 · 标准发布公告拆解",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzfb/",
       "count": 45,
       "ok": true,
-      "ms": 315
+      "ms": 303
     },
     {
       "source": "生态环境部 · 标准修改单",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzxgjs/",
       "count": 30,
       "ok": true,
-      "ms": 326
+      "ms": 331
     },
     {
       "source": "生态环境部 · 标准征求意见",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzzqyj/",
       "count": 45,
       "ok": true,
-      "ms": 311
+      "ms": 303
     },
     {
       "source": "生态环境部 · 综合意见征集",
       "url": "https://www.mee.gov.cn/hdjl/yjzj/",
       "count": 30,
       "ok": true,
-      "ms": 113
+      "ms": 108
     },
     {
       "source": "生态环境部 · 国家法律",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/fl/",
       "count": 15,
       "ok": true,
-      "ms": 103
+      "ms": 110
     },
     {
       "source": "生态环境部 · 行政法规",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/xzfg/",
       "count": 15,
       "ok": true,
-      "ms": 101
+      "ms": 402
     },
     {
       "source": "生态环境部 · 全国地方标准备案汇总",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/dfhjbhbzba/",
       "count": 9,
       "ok": true,
-      "ms": 120
+      "ms": 109
     },
     {
       "source": "全国地方标准信息服务平台（覆盖31省）",
       "url": "https://dbba.sacinfo.org.cn/",
       "count": 1082,
       "ok": true,
-      "ms": 36089
+      "ms": 32502
     }
   ],
   "categories": [
