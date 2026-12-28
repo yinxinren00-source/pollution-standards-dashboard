@@ -1,0 +1,66 @@
+name: 更新污染源标准规范看板
+
+on:
+  schedule:
+    # 每天 UTC 00:30 = 北京时间 08:30 自动抓取更新
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'config/watchlist.json'
+      - 'scripts/**'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages-update'
+  cancel-in-progress: false
+
+jobs:
+  update-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 配置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 抓取官方最新法规与31省地方标准并生成看板
+        env:
+          TZ: Asia/Shanghai
+        run: node scripts/run_update.mjs
+
+      - name: 保存最新快照与静态页回仓库（保留Diff历史）
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest.json data/previous.json data/announcement_cache.json data/history_log.json docs/index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: 自动更新污染源标准规范看板 ($(date '+%Y-%m-%d %H:%M'))"
+            git push
+          else
+            echo "数据无变化，跳过提交"
+          fi
+
+      - name: 配置 GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: 上传静态看板产物
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './docs'
+
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
