@@ -82,6 +82,31 @@ export function buildDashboardHtml(payload) {
     border-radius: 7px; font-size: 12.5px; cursor: pointer; font-family: inherit;
   }
   .btn-top:hover { background: rgba(255,255,255,0.23); }
+  .countdown-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(110, 231, 183, 0.48);
+    color: #ecfdf5;
+    padding: 6px 13px; border-radius: 8px;
+    font-size: 12.5px; white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  }
+  .countdown-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+    animation: pulseDot 2s infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(0.85); }
+  }
+  .countdown-time {
+    font-family: var(--mono); font-size: 14px; font-weight: 700;
+    color: #fef08a; letter-spacing: 0.4px;
+    font-variant-numeric: tabular-nums;
+  }
 
   /* 主容器 */
   .container { max-width: 1480px; margin: 0 auto; padding: 16px 24px 48px; }
@@ -373,6 +398,11 @@ export function buildDashboardHtml(payload) {
       <div class="brand-sub" id="topMeta">正在加载数据...</div>
     </div>
     <div class="top-actions">
+      <div class="countdown-pill" id="nextUpdateCountdown" title="每天北京时间 08:30 由云端自动抓取生态环境部及全国31省地方标准并更新上线">
+        <span class="countdown-dot"></span>
+        <span>下次自动更新(每日08:30)：</span>
+        <span class="countdown-time" id="countdownClock">--:--:--</span>
+      </div>
       <button class="btn-top" onclick="openHelpModal()">更新说明与帮助</button>
       <button class="btn-top" onclick="switchTab('sources')">数据源与更新日志</button>
     </div>
@@ -1527,8 +1557,53 @@ function initDropdowns() {
 }
 
 /* ===== 启动渲染 ===== */
+function startNextUpdateCountdown() {
+  const clockEl = document.getElementById('countdownClock');
+  const pillEl = document.getElementById('nextUpdateCountdown');
+  if (!clockEl) return;
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    // 严格按北京时间 (UTC+8) 计算距离下一个 08:30:00 的剩余时间
+    const nowUtcMs = Date.now();
+    const bjOffsetMs = 8 * 3600 * 1000;
+    const bjNow = new Date(nowUtcMs + bjOffsetMs);
+    const y = bjNow.getUTCFullYear();
+    const mo = bjNow.getUTCMonth();
+    const d = bjNow.getUTCDate();
+    const h = bjNow.getUTCHours();
+    const mi = bjNow.getUTCMinutes();
+    const todayBjStr = y + '-' + pad(mo + 1) + '-' + pad(d);
+    const lastSyncStr = String((DATA.meta && DATA.meta.generatedAtLocal) || '').slice(0, 10);
+
+    // 若正处于 08:30~08:32 且当天尚未完成同步，显示正在更新提示
+    if (h === 8 && mi >= 30 && mi < 32 && lastSyncStr !== todayBjStr) {
+      clockEl.textContent = '云端自动同步中…';
+      return;
+    }
+
+    let targetUtcMs = Date.UTC(y, mo, d, 8, 30, 0) - bjOffsetMs;
+    if (nowUtcMs >= targetUtcMs) {
+      targetUtcMs += 24 * 3600 * 1000;
+    }
+    const diffSec = Math.max(0, Math.floor((targetUtcMs - nowUtcMs) / 1000));
+    const hh = Math.floor(diffSec / 3600);
+    const mm = Math.floor((diffSec % 3600) / 60);
+    const ss = diffSec % 60;
+    clockEl.textContent = pad(hh) + '时 ' + pad(mm) + '分 ' + pad(ss) + '秒';
+    if (pillEl) {
+      const targetBj = new Date(targetUtcMs + bjOffsetMs);
+      pillEl.title = '下次自动更新预计时间：北京时间 ' +
+        targetBj.getUTCFullYear() + '-' + pad(targetBj.getUTCMonth() + 1) + '-' + pad(targetBj.getUTCDate()) +
+        ' 08:30（如遇云端调度排队可能有数分钟延迟）';
+    }
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
 initDropdowns();
 initTop();
+startNextUpdateCountdown();
 renderCatGrid();
 renderActiveCategoryPanel();
 renderNational();
