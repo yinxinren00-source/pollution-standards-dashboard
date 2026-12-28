@@ -34,5 +34,29 @@
     "statusChanged": 0,
     "newlyAbolished": 0,
     "durationMs": 28158
+  },
+  {
+    "timeIso": "2026-12-28T02:41:54.862Z",
+    "timeLocal": "2026-12-28 10:41:54",
+    "nationalCount": 377,
+    "consultCount": 60,
+    "localCount": 910,
+    "replacementCount": 78,
+    "newTotal": 249,
+    "statusChanged": 1,
+    "newlyAbolished": 80,
+    "durationMs": 38826
+  },
+  {
+    "timeIso": "2026-12-28T02:43:14.133Z",
+    "timeLocal": "2026-12-28 10:43:14",
+    "nationalCount": 377,
+    "consultCount": 60,
+    "localCount": 910,
+    "replacementCount": 78,
+    "newTotal": 0,
+    "statusChanged": 0,
+    "newlyAbolished": 0,
+    "durationMs": 35971
   }
 ]

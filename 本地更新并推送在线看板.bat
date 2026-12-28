@@ -12,7 +12,8 @@ if %ERRORLEVEL% NEQ 0 (
 )
 
 echo.
-echo [2/3] 正在提交最新快照与在线看板页面...
+echo [2/3] 正在同步云端记录并提交最新快照与在线看板页面...
+git pull --rebase origin main
 git add data/ docs/index.html config/watchlist.json
 git diff --cached --quiet
 if %ERRORLEVEL% EQU 0 (

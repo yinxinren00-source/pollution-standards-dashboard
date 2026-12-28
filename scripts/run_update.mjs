@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchDbbaLocalStandards, fetchMeeAll } from './fetchers.mjs';
-import { PROVINCES, computeDiff, evaluateWatchlist } from './parser.mjs';
+import { FIVE_CATEGORIES, PROVINCES, computeDiff, evaluateWatchlist } from './parser.mjs';
 import { buildDashboardHtml } from './build_dashboard.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -16,6 +16,7 @@ const PATHS = {
   latest: path.join(ROOT, 'data', 'latest.json'),
   previous: path.join(ROOT, 'data', 'previous.json'),
   cache: path.join(ROOT, 'data', 'announcement_cache.json'),
+  conCache: path.join(ROOT, 'data', 'consultation_cache.json'),
   historyLog: path.join(ROOT, 'data', 'history_log.json'),
   dashboardHtml: path.join(ROOT, 'output', '污染源标准规范监控看板.html'),
   pagesIndexHtml: path.join(ROOT, 'docs', 'index.html'),
@@ -55,10 +56,11 @@ async function main() {
   const watchlistCfg = readJsonSafe(PATHS.watchlist, { items: [] });
   const previousSnapshot = readJsonSafe(PATHS.latest, null);
   const announcementCache = readJsonSafe(PATHS.cache, {});
+  const consultationCache = readJsonSafe(PATHS.conCache, {});
   const historyLog = readJsonSafe(PATHS.historyLog, []);
 
-  console.log('[1/4] 正在抓取生态环境部官网（法规、标准发布、征求意见、标准文本、地方备案）...');
-  const meeResult = await fetchMeeAll(announcementCache, msg => console.log(msg));
+  console.log('[1/4] 正在抓取生态环境部官网（五大类+通用法规、标准发布、征求意见、标准文本、地方备案）...');
+  const meeResult = await fetchMeeAll(announcementCache, consultationCache, msg => console.log(msg));
 
   console.log('\n[2/4] 正在抓取全国地方标准信息服务平台（覆盖全国31省现行/即将实施/废止）...');
   const dbbaResult = await fetchDbbaLocalStandards(msg => console.log(msg));
@@ -83,6 +85,7 @@ async function main() {
     replacements: meeResult.replacements.length ? meeResult.replacements : (previousSnapshot?.replacements || []),
     localStandards: useFallbackLoc ? previousSnapshot.localStandards : dbbaResult.localStandards,
     sourceStats: [...meeResult.sourceStats, dbbaResult.stat],
+    categories: FIVE_CATEGORIES,
     provinces: PROVINCES,
   };
 
@@ -123,6 +126,7 @@ async function main() {
   }
   writeJson(PATHS.latest, currentCore);
   writeJson(PATHS.cache, meeResult.announcementCache);
+  writeJson(PATHS.conCache, meeResult.consultationCache);
   writeJson(PATHS.historyLog, updatedLog);
 
   console.log('\n[4/4] 正在生成独立静态 HTML 看板（含 GitHub Pages 入口 docs/index.html）...');
