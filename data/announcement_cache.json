@@ -77,6 +77,7 @@
         "oldName": "固体废物 二噁英类的测定 同位素稀释高分辨气相色谱-高分辨质谱法",
         "newCode": "HJ 77.3-2026",
         "newName": "固体废物 二噁英类的测定 同位素稀释/高分辨气相色谱-高分辨质谱法",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2027-05-01"
       }
@@ -106,6 +107,7 @@
         "oldName": "地表水环境质量标准",
         "newCode": "GB 3838.1-2026",
         "newName": "饮用水水源地水环境质量标准",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2028-01-01"
       }
@@ -235,32 +237,36 @@
       {
         "oldCode": "HJ/T 63.1-2001",
         "oldName": "大气固定污染源 镍的测定 火焰原子吸收分光光度法",
-        "newCode": "HJ 1483-2026、HJ 1484-2026、HJ 1485-2026、HJ 1486-2026、HJ 1487-2026、HJ 1488-2026、HJ 1489-2026、HJ 1490.1-2026、HJ 1490.2-2026、HJ 1491-2026",
-        "newName": "",
+        "newCode": "HJ 1490.1-2026",
+        "newName": "固定污染源废气 铜、镍、镉的测定 火焰原子吸收分光光度法",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2027-01-01"
       },
       {
         "oldCode": "HJ/T 64.1-2001",
         "oldName": "大气固定污染源 镉的测定 火焰原子吸收分光光度法",
-        "newCode": "HJ 1483-2026、HJ 1484-2026、HJ 1485-2026、HJ 1486-2026、HJ 1487-2026、HJ 1488-2026、HJ 1489-2026、HJ 1490.1-2026、HJ 1490.2-2026、HJ 1491-2026",
-        "newName": "",
+        "newCode": "HJ 1490.1-2026",
+        "newName": "固定污染源废气 铜、镍、镉的测定 火焰原子吸收分光光度法",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2027-01-01"
       },
       {
         "oldCode": "HJ/T 63.2-2001",
         "oldName": "大气固定污染源 镍的测定 石墨炉原子吸收分光光度法",
-        "newCode": "HJ 1483-2026、HJ 1484-2026、HJ 1485-2026、HJ 1486-2026、HJ 1487-2026、HJ 1488-2026、HJ 1489-2026、HJ 1490.1-2026、HJ 1490.2-2026、HJ 1491-2026",
-        "newName": "",
+        "newCode": "HJ 1490.1-2026",
+        "newName": "固定污染源废气 铜、镍、镉的测定 火焰原子吸收分光光度法",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2027-01-01"
       },
       {
         "oldCode": "HJ/T 64.2-2001",
         "oldName": "大气固定污染源 镉的测定 石墨炉原子吸收分光光度法",
-        "newCode": "HJ 1483-2026、HJ 1484-2026、HJ 1485-2026、HJ 1486-2026、HJ 1487-2026、HJ 1488-2026、HJ 1489-2026、HJ 1490.1-2026、HJ 1490.2-2026、HJ 1491-2026",
-        "newName": "",
+        "newCode": "HJ 1490.1-2026",
+        "newName": "固定污染源废气 铜、镍、镉的测定 火焰原子吸收分光光度法",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2027-01-01"
       }
@@ -343,6 +349,7 @@
         "oldName": "城市机动车排放空气污染测算方法",
         "newCode": "HJ 180-2026",
         "newName": "汽车大气污染物和温室气体排放测算方法（交通量法）",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2026-09-01"
       }
@@ -386,6 +393,7 @@
         "oldName": "低、中水平放性废物固化体性能要求 水泥固化体",
         "newCode": "GB 14569.1-2026",
         "newName": "低水平放射性废物固化体性能要求 水泥固化体",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2026-09-01"
       }
@@ -457,6 +465,7 @@
         "oldName": "船用柴油机排气烟度限值",
         "newCode": "GB 8840-2026",
         "newName": "船舶排气烟度限值及测量方法",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2027-07-01"
       }
@@ -511,30 +520,34 @@
         "oldName": "纺织染整工业水污染物排放标准",
         "newCode": "GB 4287-2026",
         "newName": "纺织工业水污染物排放标准",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2028-01-01"
       },
       {
         "oldCode": "GB 28936-2012",
         "oldName": "缫丝工业水污染物排放标准",
-        "newCode": "GB 47946-2026、GB 47945-2026、GB 4287-2026",
+        "newCode": "见原发布公告",
         "newName": "",
+        "exactMatched": false,
         "replaceType": "废止/被代替",
         "effectiveDate": "2028-01-01"
       },
       {
         "oldCode": "GB 28937-2012",
         "oldName": "毛纺工业水污染物排放标准",
-        "newCode": "GB 47946-2026、GB 47945-2026、GB 4287-2026",
+        "newCode": "见原发布公告",
         "newName": "",
+        "exactMatched": false,
         "replaceType": "废止/被代替",
         "effectiveDate": "2028-01-01"
       },
       {
         "oldCode": "GB 28938-2012",
         "oldName": "麻纺工业水污染物排放标准",
-        "newCode": "GB 47946-2026、GB 47945-2026、GB 4287-2026",
+        "newCode": "见原发布公告",
         "newName": "",
+        "exactMatched": false,
         "replaceType": "废止/被代替",
         "effectiveDate": "2028-01-01"
       }
@@ -668,6 +681,30 @@
     "abolishedStandards": [],
     "replacementPairs": []
   },
+  "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202602/t20260228_1145097.html": {
+    "docNo": "公告 2026年 第12号",
+    "implDate": "2029-01-01",
+    "isAmendment": false,
+    "publishedStandards": [
+      {
+        "code": "HJ 274-2026",
+        "name": "生态工业园区建设标准",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 274-2015",
+        "name": "国家生态工业示范园区标准",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ/T 409-2007",
+        "name": "生态工业园区建设规划编制指南",
+        "isAmendment": false
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202602/t20260228_1145098.html": {
     "docNo": "公告 2026年 第10号",
     "implDate": "2026-06-01",
@@ -702,6 +739,7 @@
         "oldName": "土壤环境监测技术规范",
         "newCode": "HJ 166-2026",
         "newName": "土壤环境监测技术规范",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2026-06-01"
       },
@@ -710,6 +748,7 @@
         "oldName": "环境空气颗粒物（PM10和PM2.5）采样器技术要求及检测方法",
         "newCode": "HJ 93-2026",
         "newName": "环境空气颗粒物（PM10和PM2.5）采样器技术要求及检测方法",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2026-06-01"
       }
@@ -749,6 +788,7 @@
         "oldName": "环境空气质量指数（AQI）技术规定（试行）",
         "newCode": "HJ 633-2026",
         "newName": "环境空气质量指数（AQI）技术规定",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2026-03-01"
       },
@@ -757,6 +797,7 @@
         "oldName": "环境空气质量评价技术规范（试行）",
         "newCode": "HJ 663-2026",
         "newName": "环境空气质量评价技术规范",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2026-03-01"
       }
@@ -786,6 +827,7 @@
         "oldName": "环境空气质量标准",
         "newCode": "GB 3095-2026",
         "newName": "环境空气质量标准",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2026-03-01"
       }
@@ -835,14 +877,16 @@
         "oldName": "摩托车污染物排放限值及测量方法（中国第四阶段）",
         "newCode": "GB 14622-2026",
         "newName": "摩托车污染物排放限值及测量方法（中国第五阶段）",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2029-01-01"
       },
       {
         "oldCode": "GB 18176-2016",
         "oldName": "轻便摩托车污染物排放限值及测量方法（中国第四阶段）",
-        "newCode": "GB 14622-2026、GB 4569-2026",
-        "newName": "",
+        "newCode": "GB 14622-2026",
+        "newName": "摩托车污染物排放限值及测量方法（中国第五阶段）",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2029-01-01"
       },
@@ -851,14 +895,16 @@
         "oldName": "摩托车和轻便摩托车定置噪声限值及测量方法",
         "newCode": "GB 4569-2026",
         "newName": "摩托车噪声限值及测量方法（中国第三阶段）",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2029-01-01"
       },
       {
         "oldCode": "GB 16169-2005",
         "oldName": "摩托车和轻便摩托车加速行驶噪声限值及测量方法",
-        "newCode": "GB 14622-2026、GB 4569-2026",
-        "newName": "",
+        "newCode": "GB 4569-2026",
+        "newName": "摩托车噪声限值及测量方法（中国第三阶段）",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2029-01-01"
       }
@@ -931,6 +977,7 @@
         "oldName": "废弃电器电子产品处理污染控制技术规范",
         "newCode": "HJ 527-2026",
         "newName": "废弃电器电子产品处理污染控制技术规范",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2026-03-01"
       }
@@ -1084,6 +1131,7 @@
         "oldName": "固定污染源废气 二氧化硫的测定 非分散红外吸收法",
         "newCode": "HJ 629-2026",
         "newName": "固定污染源废气 二氧化硫的测定 便携式非分散红外吸收法",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2026-08-01"
       },
@@ -1092,6 +1140,7 @@
         "oldName": "固定污染源排气中丙烯腈的测定 气相色谱法",
         "newCode": "HJ 37-2026",
         "newName": "固定污染源废气 乙腈和丙烯腈的测定 活性炭吸附/溶剂解吸-气相色谱法",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2026-08-01"
       },
@@ -1100,14 +1149,16 @@
         "oldName": "固定污染源排气中氯乙烯的测定 气相色谱法",
         "newCode": "HJ 34-2026",
         "newName": "固定污染源废气 氯乙烯和丙烯醛的测定 气袋采样/气相色谱法",
+        "exactMatched": true,
         "replaceType": "废止/被代替",
         "effectiveDate": "2026-08-01"
       },
       {
         "oldCode": "HJ/T 36-1999",
         "oldName": "固定污染源排气中丙烯醛的测定 气相色谱法",
-        "newCode": "HJ 1443-2026、HJ 1444-2026、HJ 629-2026、HJ 37-2026、HJ 34-2026",
+        "newCode": "见原发布公告",
         "newName": "",
+        "exactMatched": false,
         "replaceType": "废止/被代替",
         "effectiveDate": "2026-08-01"
       }
@@ -1542,30 +1593,6 @@
     "implDate": "",
     "isAmendment": true,
     "publishedStandards": [],
-    "abolishedStandards": [],
-    "replacementPairs": []
-  },
-  "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202602/t20260228_1145097.html": {
-    "docNo": "公告 2026年 第12号",
-    "implDate": "2029-01-01",
-    "isAmendment": false,
-    "publishedStandards": [
-      {
-        "code": "HJ 274-2026",
-        "name": "生态工业园区建设标准",
-        "isAmendment": false
-      },
-      {
-        "code": "HJ 274-2015",
-        "name": "国家生态工业示范园区标准",
-        "isAmendment": false
-      },
-      {
-        "code": "HJ/T 409-2007",
-        "name": "生态工业园区建设规划编制指南",
-        "isAmendment": false
-      }
-    ],
     "abolishedStandards": [],
     "replacementPairs": []
   }

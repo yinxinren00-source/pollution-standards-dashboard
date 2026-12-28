@@ -295,11 +295,29 @@ export function parseAnnouncementDetail(html, fallbackTitle = '', fallbackDate =
     if (!matchedNew && publishedStandards.length === 1) {
       matchedNew = publishedStandards[0];
     }
+    // 若编号改了（如 HJ/T 63.1 -> HJ 1490.1），按核心污染物/方法关键词匹配，避免张冠李戴
+    if (!matchedNew && oldStd.name && publishedStandards.length > 1) {
+      const oldClean = oldStd.name.replace(/的测定|固定污染源|废气|水质|环境空气|大气固定污染源|测定|标准|方法/g, '');
+      let bestScore = 0;
+      for (const ns of publishedStandards) {
+        let score = 0;
+        for (const token of ['铜', '镍', '镉', '铅', '汞', '砷', '铬', '恶臭', '二噁英', '挥发性有机物', '非甲烷总烃', '溶解氧', '电导率', '纺织', '缫丝', '毛纺', '麻纺', '石油', '摩托车', '船舶', '噪声']) {
+          if (oldStd.name.includes(token) && ns.name.includes(token)) score += 2;
+        }
+        if (oldClean.length >= 2 && ns.name.includes(oldClean.slice(0, 4))) score += 1;
+        if (score > bestScore) {
+          bestScore = score;
+          matchedNew = ns;
+        }
+      }
+      if (bestScore === 0) matchedNew = null;
+    }
     return {
       oldCode: oldStd.code,
       oldName: oldStd.name || matchedNew?.name || fallbackTitle,
-      newCode: matchedNew ? matchedNew.code : (publishedStandards.map(x => x.code).join('、') || '见公告'),
+      newCode: matchedNew ? matchedNew.code : '见原发布公告',
       newName: matchedNew ? matchedNew.name : '',
+      exactMatched: Boolean(matchedNew),
       replaceType: oldStd.isPartial ? '部分废止/代替' : '废止/被代替',
       effectiveDate: implDate || fallbackDate,
     };
@@ -470,18 +488,26 @@ export function classifyFiveCategories(text = '', section = '') {
   }
 
   const cats = new Set();
+  const titleTrim = String(text || '').trim();
 
-  // 1. 污染源VOCs（排除明确属于“水污染物”排放标准的石化/炼制/合成树脂标准）
-  const isVocs =
+  // 判断是否为纯粹的「环境空气 / 大气遥感」标准（不含“废气 / 固定污染源 / 排放标准 / 无组织排放 / 工业企业 / 油气 / 储罐”）
+  const isPureAmbientAir =
+    section === '大气环境质量标准' ||
+    ((/^《?环境空气(?!和废气)/.test(titleTrim) || /卫星遥感|遥感识别|空气质量|大气环境质量|环境空气(?:挥发性有机物|恶臭|颗粒物|气态污染物|自动监测)/.test(titleTrim)) &&
+      !/固定污染源|固定源|废气|排放标准|排放控制|无组织排放|工业企业|泄漏检测|油气|储油库|加油站/.test(titleTrim));
+
+  // 1. 污染源VOCs（必须是明确针对污染源/废气/排放/工业企业/无组织/油气/LDAR的VOCs标准，严格排除纯环境空气与大气卫星遥感！）
+  const hasVocsTopic =
     /挥发性有机物|\bVOCs?\b|非甲烷总烃|\bNMHC\b|泄漏检测与修复|\bLDAR\b|无组织排放|恶臭|苯系物|卤代烃|乙酸酯|醛酮|油气回收|油气排放|储油库|加油站大气|有机废气|涂装.*大气|印刷.*大气|制药.*大气|橡胶制品.*大气|气袋法|HJ\s*732\b|HJ\s*1286\b|HJ\s*1013\b|HJ\s*1230\b|GB\s*37822\b|HJ\s*38\b|HJ\s*604\b|HJ\s*734\b|HJ\s*1012\b/i.test(
       s
     ) ||
     (!/水污染物/.test(s) && /石油炼制|石油化学|合成树脂/.test(s));
+  const isVocs = !isPureAmbientAir && hasVocsTopic;
   if (isVocs) cats.add('污染源VOCs');
 
-  // 2. 大气环境（环境空气质量、环境空气监测方法/自动监测、PM2.5/PM10/O3/酸雨/降尘/扬尘遥感）
+  // 2. 大气环境（环境空气质量、环境空气监测方法/自动监测、PM2.5/PM10/O3/酸雨/降尘/大气遥感）
   const isAirEnv =
-    section === '大气环境质量标准' ||
+    isPureAmbientAir ||
     /环境空气|大气环境质量|空气质量|GB\s*3095\b|PM10|PM2\.5|颗粒物来源解析|酸雨|降尘|扬尘源|大气.*遥感|环境空气和废气|HJ\s*193\b|HJ\s*194\b|HJ\s*653\b|HJ\s*654\b|HJ\s*655\b|HJ\s*817\b|HJ\s*818\b|HJ\s*1500\b|HJ\s*1501\b|HJ\s*1499\b|HJ\s*1351\b/i.test(
       s
     );

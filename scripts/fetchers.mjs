@@ -379,9 +379,9 @@ export async function fetchMeeAll(
             );
             const implDate = detail.implDate || '';
             const status = computeStandardStatus(implDate, '', today);
-            // 匹配这条标准对应的旧标准
+            // 仅在精准 1 对 1 匹配时关联旧标准，避免多标准打包公告把 A 标准的废止旧号错挂到 B 标准上
             const myReplaces = (detail.replacementPairs || [])
-              .filter(p => p.newCode === std.code || p.newCode.includes(std.code))
+              .filter(p => p.exactMatched && p.newCode === std.code)
               .map(p => p.oldCode);
 
             upsertNationalStandard({
