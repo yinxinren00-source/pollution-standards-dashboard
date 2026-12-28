@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generatedAt": "2026-12-28T02:41:54.862Z",
-    "generatedAtLocal": "2026-12-28 10:41:54",
-    "durationMs": 38826
+    "generatedAt": "2026-12-28T02:43:14.133Z",
+    "generatedAtLocal": "2026-12-28 10:43:14",
+    "durationMs": 35971
   },
   "national": [
     {
@@ -32187,63 +32187,63 @@
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzfb/",
       "count": 45,
       "ok": true,
-      "ms": 774
+      "ms": 665
     },
     {
       "source": "生态环境部 · 标准征求意见",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzzqyj/",
       "count": 45,
       "ok": true,
-      "ms": 616
+      "ms": 612
     },
     {
       "source": "生态环境部 · 综合意见征集",
       "url": "https://www.mee.gov.cn/hdjl/yjzj/",
       "count": 30,
       "ok": true,
-      "ms": 33
+      "ms": 166
     },
     {
       "source": "生态环境部 · 标准修改与解释",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzxgjs/",
       "count": 30,
       "ok": true,
-      "ms": 274
+      "ms": 276
     },
     {
       "source": "生态环境部 · 环境监测方法与规范",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/",
       "count": 75,
       "ok": true,
-      "ms": 1046
+      "ms": 1002
     },
     {
       "source": "生态环境部 · 大气环境质量标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqhjzlbz/",
       "count": 9,
       "ok": true,
-      "ms": 269
+      "ms": 278
     },
     {
       "source": "生态环境部 · 水环境质量标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/shjzlbz/",
       "count": 9,
       "ok": true,
-      "ms": 313
+      "ms": 279
     },
     {
       "source": "生态环境部 · 水环境相关标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/xgbzh/",
       "count": 30,
       "ok": true,
-      "ms": 294
+      "ms": 295
     },
     {
       "source": "生态环境部 · 固定源大气排放标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqgdwrywrwpfbz/",
       "count": 48,
       "ok": true,
-      "ms": 835
+      "ms": 741
     },
     {
       "source": "生态环境部 · 水污染物排放标准",
@@ -32257,42 +32257,42 @@
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/pwxk/",
       "count": 30,
       "ok": true,
-      "ms": 279
+      "ms": 282
     },
     {
       "source": "生态环境部 · 环境噪声排放标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/wlhj/hjzspfbz/",
       "count": 11,
       "ok": true,
-      "ms": 37
+      "ms": 35
     },
     {
       "source": "生态环境部 · 国家法律",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/fl/",
       "count": 15,
       "ok": true,
-      "ms": 32
+      "ms": 31
     },
     {
       "source": "生态环境部 · 行政法规",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/xzfg/",
       "count": 15,
       "ok": true,
-      "ms": 37
+      "ms": 38
     },
     {
       "source": "生态环境部 · 全国地方标准备案汇总",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/dfhjbhbzba/",
       "count": 9,
       "ok": true,
-      "ms": 31
+      "ms": 35
     },
     {
       "source": "全国地方标准信息服务平台（覆盖31省）",
       "url": "https://dbba.sacinfo.org.cn/",
       "count": 910,
       "ok": true,
-      "ms": 17347
+      "ms": 19216
     }
   ],
   "categories": [
