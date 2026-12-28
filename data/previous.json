@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generatedAt": "2026-12-28T02:57:16.503Z",
-    "generatedAtLocal": "2026-12-28 10:57:16",
-    "durationMs": 45710
+    "generatedAt": "2026-12-28T02:59:10.475Z",
+    "generatedAtLocal": "2026-12-28 10:59:10",
+    "durationMs": 22399
   },
   "national": [
     {
@@ -9579,7 +9579,7 @@
         "HJ 1230-2021"
       ],
       "docNo": "",
-      "title": "工业企业挥发性有机物泄漏检测与修复技术指南》修改单（征求意见稿）",
+      "title": "工业企业挥发性有机物泄漏检测与修复技术指南修改单（征求意见稿）",
       "noticeTitle": "关于公开征求国家生态环境标准《工业企业挥发性有机物泄漏检测与修复技术指南》（HJ 1230—20...",
       "date": "2026-11-03",
       "deadline": "2026-12-04",
@@ -9659,7 +9659,7 @@
       "code": "官方暂未编号",
       "codes": [],
       "docNo": "",
-      "title": "放射性废物安全管理条例（修订征求意见稿）》反馈意见建议格式",
+      "title": "放射性废物安全管理条例（修订征求意见稿）反馈意见建议格式",
       "noticeTitle": "关于公开征求《放射性废物安全管理条例（修订征求意见稿）》意见的函",
       "date": "2026-10-26",
       "deadline": "2026-11-24",
@@ -10081,7 +10081,7 @@
         "HJ 808-2016"
       ],
       "docNo": "",
-      "title": "附件：1.《生态环境影响评价技术导则 核动力厂（征求意见稿）》（修订HJ808-2016)",
+      "title": "附件：1.生态环境影响评价技术导则 核动力厂（征求意见稿）（修订HJ808-2016)",
       "noticeTitle": "关于公开征求国家生态环境标准《生态环境影响评价技术导则 核动力厂（征求意见稿）》（修订HJ808-2016）意见的通知",
       "date": "2026-09-14",
       "deadline": "2026-10-14",
@@ -10689,11 +10689,9 @@
       "deadline": "2026-06-20",
       "status": "征求意见中",
       "fiveCategories": [
-        "污染源VOCs",
         "污染源水质"
       ],
       "tags": [
-        "污染源VOCs",
         "污染源水质"
       ],
       "isPollutionCore": true,
@@ -10971,11 +10969,9 @@
       "deadline": "2026-04-24",
       "status": "征求意见中",
       "fiveCategories": [
-        "污染源VOCs",
         "污染源水质"
       ],
       "tags": [
-        "污染源VOCs",
         "污染源水质"
       ],
       "isPollutionCore": true,
@@ -10993,11 +10989,9 @@
       "deadline": "2026-04-24",
       "status": "征求意见中",
       "fiveCategories": [
-        "污染源VOCs",
         "污染源水质"
       ],
       "tags": [
-        "污染源VOCs",
         "污染源水质"
       ],
       "isPollutionCore": true,
@@ -11301,7 +11295,7 @@
       "code": "官方暂未编号",
       "codes": [],
       "docNo": "",
-      "title": "排污单位视频监控建设与联网技术要求》（征求意见稿）",
+      "title": "排污单位视频监控建设与联网技术要求（征求意见稿）",
       "noticeTitle": "关于公开征求《排污单位视频监控建设与联网技术要求》国家生态环境标准意见的通知",
       "date": "2026-02-13",
       "deadline": "2026-03-16",
@@ -12045,7 +12039,7 @@
         "HJ 590-2010"
       ],
       "docNo": "",
-      "title": "环境空气 臭氧的测定 紫外光度法》修改单（征求意见稿）",
+      "title": "环境空气 臭氧的测定 紫外光度法修改单（征求意见稿）",
       "noticeTitle": "关于公开征求《环境空气质量监测点位布设技术规范（修订HJ 664-2013）》等2项国家生态环境标...",
       "date": "2025-09-30",
       "deadline": "2025-10-30",
@@ -33378,112 +33372,112 @@
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/",
       "count": 90,
       "ok": true,
-      "ms": 1258
+      "ms": 1261
     },
     {
       "source": "生态环境部 · 大气环境质量标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqhjzlbz/",
       "count": 9,
       "ok": true,
-      "ms": 319
+      "ms": 306
     },
     {
       "source": "生态环境部 · 水环境质量标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/shjzlbz/",
       "count": 9,
       "ok": true,
-      "ms": 263
+      "ms": 248
     },
     {
       "source": "生态环境部 · 水环境相关标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/xgbzh/",
       "count": 30,
       "ok": true,
-      "ms": 250
+      "ms": 261
     },
     {
       "source": "生态环境部 · 固定源大气排放标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqgdwrywrwpfbz/",
       "count": 48,
       "ok": true,
-      "ms": 978
+      "ms": 968
     },
     {
       "source": "生态环境部 · 水污染物排放标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/",
       "count": 71,
       "ok": true,
-      "ms": 940
+      "ms": 908
     },
     {
       "source": "生态环境部 · 排污许可标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/pwxk/",
       "count": 30,
       "ok": true,
-      "ms": 254
+      "ms": 279
     },
     {
       "source": "生态环境部 · 环境噪声排放标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/wlhj/hjzspfbz/",
       "count": 11,
       "ok": true,
-      "ms": 35
+      "ms": 34
     },
     {
       "source": "生态环境部 · 标准发布公告拆解",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzfb/",
       "count": 45,
       "ok": true,
-      "ms": 479
+      "ms": 477
     },
     {
       "source": "生态环境部 · 标准修改单",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzxgjs/",
       "count": 30,
       "ok": true,
-      "ms": 253
+      "ms": 249
     },
     {
       "source": "生态环境部 · 标准征求意见",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzzqyj/",
       "count": 45,
       "ok": true,
-      "ms": 467
+      "ms": 468
     },
     {
       "source": "生态环境部 · 综合意见征集",
       "url": "https://www.mee.gov.cn/hdjl/yjzj/",
       "count": 30,
       "ok": true,
-      "ms": 166
+      "ms": 35
     },
     {
       "source": "生态环境部 · 国家法律",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/fl/",
       "count": 15,
       "ok": true,
-      "ms": 31
+      "ms": 32
     },
     {
       "source": "生态环境部 · 行政法规",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/xzfg/",
       "count": 15,
       "ok": true,
-      "ms": 35
+      "ms": 32
     },
     {
       "source": "生态环境部 · 全国地方标准备案汇总",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/dfhjbhbzba/",
       "count": 9,
       "ok": true,
-      "ms": 30
+      "ms": 31
     },
     {
       "source": "全国地方标准信息服务平台（覆盖31省）",
       "url": "https://dbba.sacinfo.org.cn/",
       "count": 910,
       "ok": true,
-      "ms": 17386
+      "ms": 16577
     }
   ],
   "categories": [
