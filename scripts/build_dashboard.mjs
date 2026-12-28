@@ -269,12 +269,18 @@ export function buildDashboardHtml(payload) {
 
   /* 表格 */
   .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table-scroll { max-height: 360px; overflow-y: auto; }
+  .table-scroll.compact { max-height: 320px; }
   table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   th {
     text-align: left; padding: 10px 12px;
     background: #f1f5f4; color: var(--text-muted);
     font-weight: 600; font-size: 12.5px;
     border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  .table-scroll th {
+    position: sticky; top: 0; z-index: 2;
+    box-shadow: inset 0 -1px 0 var(--border);
   }
   td { padding: 10px 12px; border-bottom: 1px solid #edf2f0; vertical-align: top; }
   tbody tr:hover { background: #f7fbfa; }
@@ -513,7 +519,8 @@ export function buildDashboardHtml(payload) {
           <span style="font-size:12.5px;color:var(--text-muted);" id="catDiffSub"></span>
         </div>
         <div class="card-body no-pad">
-          <div class="table-wrap" id="catDiffTable"></div>
+          <div class="table-wrap table-scroll" id="catDiffTable"></div>
+          <div class="pager" id="catDiffPager"></div>
         </div>
       </div>
 
@@ -521,12 +528,13 @@ export function buildDashboardHtml(payload) {
         <div class="card-header">
           <h3 class="card-title">本类国家标准 · 废止与新旧替代对照表</h3>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <input class="input" id="catRepSearch" placeholder="搜索旧标准号 / 新标准号 / 名称..." oninput="renderCatChanges()" />
+            <input class="input" id="catRepSearch" placeholder="搜索旧标准号 / 新标准号 / 名称..." oninput="state.catRepPage=1;renderCatChanges()" />
             <button class="btn" onclick="exportCatRepCsv()">导出替代对照表 CSV</button>
           </div>
         </div>
         <div class="card-body no-pad">
-          <div class="table-wrap" id="catRepTable"></div>
+          <div class="table-wrap table-scroll" id="catRepTable"></div>
+          <div class="pager" id="catRepPager"></div>
         </div>
       </div>
 
@@ -536,7 +544,8 @@ export function buildDashboardHtml(payload) {
           <span style="font-size:12.5px;color:var(--text-muted);" id="catLocAbMeta"></span>
         </div>
         <div class="card-body no-pad">
-          <div class="table-wrap" id="catLocAbTable"></div>
+          <div class="table-wrap table-scroll" id="catLocAbTable"></div>
+          <div class="pager" id="catLocAbPager"></div>
         </div>
       </div>
     </div>
@@ -635,7 +644,7 @@ export function buildDashboardHtml(payload) {
         <a href="https://www.mee.gov.cn/ywgz/fgbz/bz/dfhjbhbzba/" target="_blank" rel="noopener">前往生态环境部备案专栏 ↗</a>
       </div>
       <div class="card-body no-pad">
-        <div class="table-wrap" id="meeFilingTable"></div>
+        <div class="table-wrap table-scroll compact" id="meeFilingTable"></div>
       </div>
     </div>
   </section>
@@ -647,11 +656,11 @@ export function buildDashboardHtml(payload) {
     </div>
     <div class="card">
       <div class="filter-bar">
-        <input class="input search" id="wlSearch" placeholder="按标准号、名称或分类检索..." oninput="renderWatchlist()" />
-        <select class="select" id="wlFiveCat" onchange="renderWatchlist()">
+        <input class="input search" id="wlSearch" placeholder="按标准号、名称或分类检索..." oninput="state.wlPage=1;renderWatchlist()" />
+        <select class="select" id="wlFiveCat" onchange="state.wlPage=1;renderWatchlist()">
           <option value="">全部大类</option>
         </select>
-        <select class="select" id="wlAlert" onchange="renderWatchlist()">
+        <select class="select" id="wlAlert" onchange="state.wlPage=1;renderWatchlist()">
           <option value="">全部预警状态</option>
           <option value="danger">已废止/被替代</option>
           <option value="warning">有修订征求意见/修改单</option>
@@ -663,22 +672,29 @@ export function buildDashboardHtml(payload) {
         <span class="result-meta" id="wlMeta"></span>
       </div>
       <div class="table-wrap" id="wlTable"></div>
+      <div class="pager" id="wlPager"></div>
     </div>
   </section>
 
   <!-- ==================== TAB 5: 数据源与更新日志 ==================== -->
   <section class="tab-panel" id="panel-sources">
     <div class="card">
-      <div class="card-header"><h2 class="card-title">本次数据抓取源健康状态</h2></div>
-      <div class="card-body no-pad"><div class="table-wrap" id="sourceHealthTable"></div></div>
+      <div class="card-header">
+        <h2 class="card-title">历史更新运行日志</h2>
+        <span style="font-size:12.5px;color:var(--text-muted);" id="historyLogMeta"></span>
+      </div>
+      <div class="card-body no-pad">
+        <div class="table-wrap table-scroll" id="historyLogTable"></div>
+        <div class="pager" id="historyLogPager"></div>
+      </div>
     </div>
     <div class="card">
-      <div class="card-header"><h2 class="card-title">历史更新运行日志</h2></div>
-      <div class="card-body no-pad"><div class="table-wrap" id="historyLogTable"></div></div>
+      <div class="card-header"><h2 class="card-title">本次数据抓取源健康状态</h2></div>
+      <div class="card-body no-pad"><div class="table-wrap table-scroll" id="sourceHealthTable"></div></div>
     </div>
     <div class="card">
       <div class="card-header"><h2 class="card-title">官方权威发布与查询网址汇总</h2></div>
-      <div class="card-body no-pad"><div class="table-wrap" id="officialPortalsTable"></div></div>
+      <div class="card-body no-pad"><div class="table-wrap table-scroll compact" id="officialPortalsTable"></div></div>
     </div>
   </section>
 
@@ -740,8 +756,13 @@ const state = {
   catSub: 'active',
   catActPage: 1,
   catConPage: 1,
+  catDiffPage: 1,
+  catRepPage: 1,
+  catLocAbPage: 1,
   natPage: 1,
   locPage: 1,
+  wlPage: 1,
+  logPage: 1,
   pageSize: 25,
   selectedProvince: '',
 };
@@ -936,6 +957,9 @@ function selectCategory(catId) {
   state.activeCat = catId;
   state.catActPage = 1;
   state.catConPage = 1;
+  state.catDiffPage = 1;
+  state.catRepPage = 1;
+  state.catLocAbPage = 1;
   renderCatGrid();
   renderActiveCategoryPanel();
 }
@@ -1096,35 +1120,46 @@ function renderCatChanges() {
   const cd = getCategoryData(state.activeCat);
   const diff = DATA.diff || {};
   const banner = document.getElementById('catDiffBanner');
+  let diffList = [];
 
   if (diff.isFirstRun || cd.diffItems.length === 0) {
     const msg = diff.isFirstRun
-      ? '📌 <b>基线快照已建立：</b>下次自动刷新对比发现【' + esc(state.activeCat) + '】有新增或状态变更时，将在此高亮提醒。下方先展示本大类最新发布的 10 条动态。'
-      : '✅ <b>对比上次同步（' + esc(diff.previousSyncTime) + '）：</b>【' + esc(state.activeCat) + '】本次无新增或状态变更，以下展示本大类最新 10 条动态。';
+      ? '📌 <b>基线快照已建立：</b>下次自动刷新对比发现【' + esc(state.activeCat) + '】有新增或状态变更时，将在此高亮提醒。下方先展示本大类最新发布的动态。'
+      : '✅ <b>对比上次同步（' + esc(diff.previousSyncTime) + '）：</b>【' + esc(state.activeCat) + '】本次无新增或状态变更，以下展示本大类最新动态。';
     banner.innerHTML = '<div class="notice-box' + (diff.isFirstRun ? '' : ' diff-ok') + '">' + msg + '</div>';
-    document.getElementById('catDiffTitle').textContent = '本类近期最新动态（前 10 条）';
+    document.getElementById('catDiffTitle').textContent = '本类近期最新动态';
     document.getElementById('catDiffSub').textContent = '按发布/实施日期倒序';
-    const recent = [
-      ...cd.consultList.slice(0, 5).map(x => ({ kind: '征求意见', code: x.code, title: x.title, status: '征求意见中', date: x.date, url: x.url })),
-      ...cd.activeList.slice(0, 8).map(x => ({ kind: x.scope + ' · ' + x.sourceLabel, code: x.code, title: x.title, status: x.status, date: x.date, url: x.url })),
-    ].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 10);
-    renderDiffRows('catDiffTable', recent);
+    diffList = [
+      ...cd.consultList.slice(0, 10).map(x => ({ kind: '征求意见', code: x.code, title: x.title, status: x.status || '征求意见中', date: x.date, url: x.url })),
+      ...cd.activeList.slice(0, 15).map(x => ({ kind: x.scope + ' · ' + x.sourceLabel, code: x.code, title: x.title, status: x.status, date: x.date, url: x.url })),
+    ].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 20);
   } else {
     banner.innerHTML = '<div class="notice-box diff-ok">🔔 <b>对比上次同步（' + esc(diff.previousSyncTime) + '）：</b>【' + esc(state.activeCat) + '】捕获 <b>' + cd.diffItems.length + '</b> 条新增/状态变更！</div>';
     document.getElementById('catDiffTitle').textContent = '本次刷新新增与状态变更明细';
     document.getElementById('catDiffSub').textContent = '共 ' + cd.diffItems.length + ' 条';
-    renderDiffRows('catDiffTable', cd.diffItems);
+    diffList = cd.diffItems;
   }
 
-  // 国家废止与替代对照表
+  const diffPageSize = 10;
+  const diffTotalPages = Math.max(1, Math.ceil(diffList.length / diffPageSize));
+  if (state.catDiffPage > diffTotalPages) state.catDiffPage = diffTotalPages;
+  renderDiffRows('catDiffTable', diffList.slice((state.catDiffPage - 1) * diffPageSize, state.catDiffPage * diffPageSize));
+  renderPager('catDiffPager', state.catDiffPage, diffTotalPages, p => { state.catDiffPage = p; renderCatChanges(); }, diffList.length);
+
+  // 国家废止与替代对照表（带分页 + 滚轮吸顶）
   const repKw = (document.getElementById('catRepSearch').value || '').trim().toLowerCase();
   const reps = cd.repList.filter(r => !repKw || matchesQuery(repKw, r.oldCode + ' ' + r.newCode + ' ' + r.oldName + ' ' + r.newName));
-  if (!reps.length) {
+  const repPageSize = 15;
+  const repTotalPages = Math.max(1, Math.ceil(reps.length / repPageSize));
+  if (state.catRepPage > repTotalPages) state.catRepPage = repTotalPages;
+  const repSlice = reps.slice((state.catRepPage - 1) * repPageSize, state.catRepPage * repPageSize);
+
+  if (!repSlice.length) {
     document.getElementById('catRepTable').innerHTML = '<div class="empty-state">本大类近期官方公告中未发现国家标准废止或替代记录</div>';
   } else {
     document.getElementById('catRepTable').innerHTML =
       '<table><thead><tr><th>旧标准号（已废止/被代替）</th><th>替代关系</th><th>新标准号</th><th>标准名称</th><th>生效/废止日期</th><th>官方依据</th></tr></thead><tbody>' +
-      reps.map(r =>
+      repSlice.map(r =>
         '<tr>' +
         '<td>' + codePill(r.oldCode, 'old') + '</td>' +
         '<td><span class="badge badge-danger">' + esc(r.replaceType || '废止/被代替') + '</span></td>' +
@@ -1136,15 +1171,21 @@ function renderCatChanges() {
       ).join('') +
       '</tbody></table>';
   }
+  renderPager('catRepPager', state.catRepPage, repTotalPages, p => { state.catRepPage = p; renderCatChanges(); }, reps.length);
 
-  // 地方标准已废止清单
+  // 地方标准已废止清单（完整分页，不再截断60条）
   document.getElementById('catLocAbMeta').textContent = '共 ' + cd.locAbolished.length + ' 条地方已废止标准';
-  if (!cd.locAbolished.length) {
+  const locAbPageSize = 15;
+  const locAbTotalPages = Math.max(1, Math.ceil(cd.locAbolished.length / locAbPageSize));
+  if (state.catLocAbPage > locAbTotalPages) state.catLocAbPage = locAbTotalPages;
+  const locAbSlice = cd.locAbolished.slice((state.catLocAbPage - 1) * locAbPageSize, state.catLocAbPage * locAbPageSize);
+
+  if (!locAbSlice.length) {
     document.getElementById('catLocAbTable').innerHTML = '<div class="empty-state">本大类暂无收录的地方已废止标准</div>';
   } else {
     document.getElementById('catLocAbTable').innerHTML =
       '<table><thead><tr><th>省份</th><th>地方标准号</th><th>标准名称</th><th>状态</th><th>原发布日期</th><th>详情</th></tr></thead><tbody>' +
-      cd.locAbolished.slice(0, 60).map(r =>
+      locAbSlice.map(r =>
         '<tr>' +
         '<td><span class="tag loc">' + esc(r.province) + '</span></td>' +
         '<td>' + codePill(r.code, 'old') + '</td>' +
@@ -1156,6 +1197,7 @@ function renderCatChanges() {
       ).join('') +
       '</tbody></table>';
   }
+  renderPager('catLocAbPager', state.catLocAbPage, locAbTotalPages, p => { state.catLocAbPage = p; renderCatChanges(); }, cd.locAbolished.length);
 }
 
 function renderDiffRows(elId, rows) {
@@ -1431,30 +1473,36 @@ function getFilteredWatchlist() {
 function renderWatchlist() {
   const list = getFilteredWatchlist();
   document.getElementById('wlMeta').textContent = '共 ' + list.length + ' 项核心标准';
-  if (!list.length) {
+  const wlPageSize = 15;
+  const totalPages = Math.max(1, Math.ceil(list.length / wlPageSize));
+  if (state.wlPage > totalPages) state.wlPage = totalPages;
+  const slice = list.slice((state.wlPage - 1) * wlPageSize, state.wlPage * wlPageSize);
+
+  if (!slice.length) {
     document.getElementById('wlTable').innerHTML = '<div class="empty-state">无匹配的台账条目</div>';
-    return;
+  } else {
+    document.getElementById('wlTable').innerHTML =
+      '<table><thead><tr><th>所属大类</th><th>标准号</th><th>法规 / 标准名称</th><th>台账备注</th><th>监测预警</th><th>自动捕获的最新官方动态</th></tr></thead><tbody>' +
+      slice.map(w =>
+        '<tr>' +
+        '<td><span class="tag nat">' + esc(w.fiveCat || w.category) + '</span></td>' +
+        '<td>' + codePill(w.code) + '</td>' +
+        '<td><b>' + esc(w.name) + '</b></td>' +
+        '<td style="color:var(--text-muted);font-size:12.5px;">' + esc(w.statusNote || '-') + '</td>' +
+        '<td>' + alertBadge(w.alertLevel, w.alertText) + '</td>' +
+        '<td>' +
+          ((w.relatedEvents && w.relatedEvents.length)
+            ? '<ul class="event-list">' + w.relatedEvents.map(ev => {
+                const cls = ev.level === 'danger' ? 'badge-danger' : ev.level === 'warning' ? 'badge-warn' : ev.level === 'info' ? 'badge-info' : 'badge-neutral';
+                return '<li><span class="badge ' + cls + '">' + esc(ev.badge) + '</span><span class="date-cell">' + esc(ev.date || '') + '</span><a href="' + esc(ev.url) + '" target="_blank" rel="noopener">' + esc(ev.title) + ' ↗</a></li>';
+              }).join('') + '</ul>'
+            : '<span style="color:var(--text-light);font-size:12.5px;">近期未发现修订/废止动态</span>') +
+        '</td>' +
+        '</tr>'
+      ).join('') +
+      '</tbody></table>';
   }
-  document.getElementById('wlTable').innerHTML =
-    '<table><thead><tr><th>所属大类</th><th>标准号</th><th>法规 / 标准名称</th><th>台账备注</th><th>监测预警</th><th>自动捕获的最新官方动态</th></tr></thead><tbody>' +
-    list.map(w =>
-      '<tr>' +
-      '<td><span class="tag nat">' + esc(w.fiveCat || w.category) + '</span></td>' +
-      '<td>' + codePill(w.code) + '</td>' +
-      '<td><b>' + esc(w.name) + '</b></td>' +
-      '<td style="color:var(--text-muted);font-size:12.5px;">' + esc(w.statusNote || '-') + '</td>' +
-      '<td>' + alertBadge(w.alertLevel, w.alertText) + '</td>' +
-      '<td>' +
-        ((w.relatedEvents && w.relatedEvents.length)
-          ? '<ul class="event-list">' + w.relatedEvents.map(ev => {
-              const cls = ev.level === 'danger' ? 'badge-danger' : ev.level === 'warning' ? 'badge-warn' : ev.level === 'info' ? 'badge-info' : 'badge-neutral';
-              return '<li><span class="badge ' + cls + '">' + esc(ev.badge) + '</span><span class="date-cell">' + esc(ev.date || '') + '</span><a href="' + esc(ev.url) + '" target="_blank" rel="noopener">' + esc(ev.title) + ' ↗</a></li>';
-            }).join('') + '</ul>'
-          : '<span style="color:var(--text-light);font-size:12.5px;">近期未发现修订/废止动态</span>') +
-      '</td>' +
-      '</tr>'
-    ).join('') +
-    '</tbody></table>';
+  renderPager('wlPager', state.wlPage, totalPages, p => { state.wlPage = p; renderWatchlist(); }, list.length);
 }
 
 function exportWatchlistCsv() {
@@ -1467,6 +1515,29 @@ function exportWatchlistCsv() {
 }
 
 /* ==================== TAB 5: 数据源与更新日志 ==================== */
+function renderHistoryLog() {
+  const logs = (DATA.historyLog || []).slice().reverse();
+  const pageSize = 10;
+  const totalPages = Math.max(1, Math.ceil(logs.length / pageSize));
+  if (state.logPage > totalPages) state.logPage = totalPages;
+  const slice = logs.slice((state.logPage - 1) * pageSize, state.logPage * pageSize);
+
+  const metaEl = document.getElementById('historyLogMeta');
+  if (metaEl) metaEl.textContent = '共记录最近 ' + logs.length + ' 次同步（每页 ' + pageSize + ' 条）';
+
+  if (!slice.length) {
+    document.getElementById('historyLogTable').innerHTML = '<div class="empty-state">暂无运行日志</div>';
+  } else {
+    document.getElementById('historyLogTable').innerHTML =
+      '<table><thead><tr><th>同步时间</th><th>国家库</th><th>征求意见</th><th>地方标准(31省)</th><th>废止替代</th><th>本次新增</th><th>状态变更</th><th>耗时</th></tr></thead><tbody>' +
+      slice.map(h =>
+        '<tr><td class="date-cell">' + esc(h.timeLocal) + '</td><td>' + h.nationalCount + '</td><td>' + h.consultCount + '</td><td>' + h.localCount + '</td><td>' + h.replacementCount + '</td><td>' + (h.newTotal > 0 ? '<span class="badge badge-ok">+' + h.newTotal + '</span>' : '0') + '</td><td>' + (h.statusChanged > 0 ? '<span class="badge badge-warn">' + h.statusChanged + '</span>' : '0') + '</td><td class="date-cell">' + ((h.durationMs || 0) / 1000).toFixed(1) + 's</td></tr>'
+      ).join('') +
+      '</tbody></table>';
+  }
+  renderPager('historyLogPager', state.logPage, totalPages, p => { state.logPage = p; renderHistoryLog(); }, logs.length);
+}
+
 function renderSourcesAndLogs() {
   document.getElementById('sourceHealthTable').innerHTML =
     '<table><thead><tr><th>数据源</th><th>状态</th><th>采集条数</th><th>耗时</th><th>官方源地址</th></tr></thead><tbody>' +
@@ -1475,12 +1546,7 @@ function renderSourcesAndLogs() {
     ).join('') +
     '</tbody></table>';
 
-  document.getElementById('historyLogTable').innerHTML =
-    '<table><thead><tr><th>同步时间</th><th>国家库</th><th>征求意见</th><th>地方标准(31省)</th><th>废止替代</th><th>本次新增</th><th>状态变更</th><th>耗时</th></tr></thead><tbody>' +
-    (DATA.historyLog || []).slice().reverse().map(h =>
-      '<tr><td class="date-cell">' + esc(h.timeLocal) + '</td><td>' + h.nationalCount + '</td><td>' + h.consultCount + '</td><td>' + h.localCount + '</td><td>' + h.replacementCount + '</td><td>' + (h.newTotal > 0 ? '<span class="badge badge-ok">+' + h.newTotal + '</span>' : '0') + '</td><td>' + (h.statusChanged > 0 ? '<span class="badge badge-warn">' + h.statusChanged + '</span>' : '0') + '</td><td class="date-cell">' + ((h.durationMs || 0) / 1000).toFixed(1) + 's</td></tr>'
-    ).join('') +
-    '</tbody></table>';
+  renderHistoryLog();
 
   const portals = [
     ['生态环境部 · 生态环境标准总栏目', '国家生态环境标准发布、文本、解读、征求意见总入口', 'https://www.mee.gov.cn/ywgz/fgbz/bz/'],
@@ -1506,11 +1572,13 @@ function renderSourcesAndLogs() {
 }
 
 /* ===== 分页器与下拉框初始化 ===== */
-function renderPager(elId, page, totalPages, onGo) {
+function renderPager(elId, page, totalPages, onGo, totalCount) {
   const el = document.getElementById(elId);
-  if (totalPages <= 1) { el.innerHTML = '<span>第 1 / 1 页</span>'; return; }
+  if (!el) return;
+  const countPrefix = typeof totalCount === 'number' ? '共 <b>' + totalCount + '</b> 条 · ' : '';
+  if (totalPages <= 1) { el.innerHTML = '<span>' + countPrefix + '第 1 / 1 页</span>'; return; }
   el.innerHTML =
-    '<span>第 <b>' + page + '</b> / ' + totalPages + ' 页</span>' +
+    '<span>' + countPrefix + '第 <b>' + page + '</b> / ' + totalPages + ' 页</span>' +
     '<div class="pager-btns">' +
       '<button class="btn" ' + (page <= 1 ? 'disabled' : '') + ' id="' + elId + '-first">首页</button>' +
       '<button class="btn" ' + (page <= 1 ? 'disabled' : '') + ' id="' + elId + '-prev">上一页</button>' +
