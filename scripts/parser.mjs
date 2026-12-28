@@ -4,19 +4,19 @@ export const FIVE_CATEGORIES = [
     id: '大气环境',
     label: '大气环境',
     short: '大气环境',
-    desc: '环境空气质量标准（GB 3095）、大气自动/手工监测规范、PM2.5/PM10/O₃/颗粒物解析、扬尘与遥感监测等',
+    desc: '环境空气质量标准（GB 3095）、大气自动/手工监测规范、PM2.5/PM10/O₃/颗粒物解析、降尘与大气遥感等',
   },
   {
     id: '水环境',
     label: '水环境',
     short: '水环境',
-    desc: '地表水/饮用水水源地/地下水/海洋水环境质量标准（GB 3838）、水质分析方法与自动监测规范等',
+    desc: '地表水/饮用水水源地/地下水/海洋水环境质量标准（GB 3838）、水质分析方法与水环境自动监测规范等',
   },
   {
     id: '污染源烟气',
     label: '污染源烟气',
     short: '污染源烟气',
-    desc: '固定污染源废气/烟气排放标准、CEMS连续监测（HJ 75/76）、烟气颗粒物/SO₂/NOₓ/重金属及排污口规范等',
+    desc: '固定污染源废气/烟气排放标准、烟气CEMS连续监测（HJ 75/76）、烟气颗粒物/SO₂/NOₓ/重金属手工监测等',
   },
   {
     id: '污染源水质',
@@ -28,17 +28,16 @@ export const FIVE_CATEGORIES = [
     id: '污染源VOCs',
     label: '污染源VOCs',
     short: '污染源VOCs',
-    desc: '固定污染源挥发性有机物（VOCs）/非甲烷总烃（NMHC）排放与连续/手工监测、LDAR、无组织排放控制与恶臭等',
+    desc: '固定污染源挥发性有机物（VOCs）/非甲烷总烃（NMHC）排放与监测、LDAR、无组织排放控制与恶臭等',
   },
   {
     id: '其他',
     label: '其他 / 通用',
     short: '其他/通用',
-    desc: '跨要素通用规范（自动监测数据传输/视频监控/点位/标记规则/自行监测总则）、生态环境法律法规，以及土壤、固废、噪声、移动源等其他标准',
+    desc: '通用监控与管理规范（数据标记规则、HJ 212数据传输、视频监控、排污口点位、自行监测总则、质控与防篡改、法律法规）及土壤、固废、噪声、辐射、移动源等',
   },
 ];
 
-// 31 省/自治区/直辖市官方元数据（含地方标准前缀与省级生态环境厅局官网）
 export const PROVINCES = [
   { name: '北京市', short: '北京', dbPrefix: 'DB11', region: '华北', url: 'https://sthjj.beijing.gov.cn/' },
   { name: '天津市', short: '天津', dbPrefix: 'DB12', region: '华北', url: 'https://sthj.tj.gov.cn/' },
@@ -112,7 +111,6 @@ function extractYear(code) {
 }
 
 const STD_CODE_RE = /(?:HJ|GB|DB\d{2})(?:\/T)?\s*\d+(?:\.\d+)?\s*[—–－\-]\s*(?:19|20)\d{2}/gi;
-// 也匹配官方偶尔出现的不完整标准号（如 HJ 1230-202X 或 GB/T 16157）
 const PARTIAL_CODE_RE = /(?:HJ|GB|DB\d{2})(?:\/T)?\s*\d+(?:\.\d+)?(?:\s*[—–－\-]\s*(?:(?:19|20)\d{2}|20\d[xX]|xxxx|XXXX))?/gi;
 
 export function extractAllCodes(text) {
@@ -139,7 +137,6 @@ export function extractOfficialCodesOrPartial(text) {
   const res = [];
   for (const raw of partial) {
     const c = normalizeCode(raw);
-    // 过滤过短误匹配（如单独的 GB 1）
     if (!/\d{2,}/.test(c)) continue;
     if (!seen.has(c)) {
       seen.add(c);
@@ -206,9 +203,34 @@ function parseCnDate(str) {
 }
 
 /**
- * 解析生态环境部「标准发布公告」详情页正文
+ * 清理征求意见稿或标准标题中的“关于公开征求……意见的通知/关于发布……的公告”外壳
  */
-export function parseAnnouncementDetail(html, fallbackTitle = '', fallbackDate = '') {
+export function cleanDraftName(raw) {
+  let s = String(raw || '').replace(/\s+/g, ' ').trim();
+  // 去掉开头的序号，如 "2." / "1、"
+  s = s.replace(/^\d+\s*[.、．]\s*/, '').trim();
+  // 去掉 “关于公开征求...意见的通知/的函” 外壳
+  s = s.replace(/^关于(?:公开)?征求(?:国家生态环境标准)?/, '');
+  s = s.replace(/(?:等\d+项(?:国家)?(?:生态环境)?标准)?意见的(?:通知|函)$/, '').trim();
+  // 去掉 “关于发布〈xxx〉的公告” 外壳，保留核心规范名称（如 污染物排放自动监测设备标记规则）
+  const innerPub = s.match(/《?关于发布[〈《]([^〉》]+)[〉》]的公告(.*?)》?$/);
+  if (innerPub) {
+    s = `${innerPub[1].trim()}${innerPub[2].trim()}`;
+  }
+  // 去掉最外层成对书名号
+  if (s.startsWith('《') && s.endsWith('》')) {
+    s = s.slice(1, -1).trim();
+  }
+  s = s.replace(/^《/, '').replace(/》$/, '').trim();
+  // 标准化空格（如 SO 2 -> SO2, NO X -> NOX）
+  s = s.replace(/SO\s+2/gi, 'SO2').replace(/NO\s+[Xx]/g, 'NOX').replace(/PM\s+10/gi, 'PM10').replace(/PM\s+2\.5/gi, 'PM2.5');
+  return s;
+}
+
+/**
+ * 解析生态环境部「标准发布公告」或「标准修改单公告」详情页正文，拆解出逐条独立标准！
+ */
+export function parseAnnouncementDetail(html, fallbackTitle = '', fallbackDate = '', isAmendmentSource = false) {
   const fullText = htmlToText(html);
   let body = fullText;
   const startIdx = body.search(/为贯彻|现批准|现发布|根据《/);
@@ -216,14 +238,16 @@ export function parseAnnouncementDetail(html, fallbackTitle = '', fallbackDate =
   const endIdx = body.search(/特此公告|生态环境部办公厅|字号：|相关阅读推荐/);
   if (endIdx !== -1) body = body.slice(0, endIdx + 10);
 
+  const isAmendment = isAmendmentSource || /修改单/.test(fallbackTitle) || /批准.*?修改单/.test(body);
+
   const docNoMatch = fullText.match(/公告\s*20\d{2}\s*年\s*第\s*\d+\s*号/);
   const docNo = docNoMatch ? docNoMatch[0].replace(/\s+/g, ' ') : '';
 
   let implDate = '';
-  const implMatch = body.match(/自\s*(20\d{2}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日)\s*起\s*实施/);
+  const implMatch = body.match(/自\s*(20\d{2}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日)\s*起\s*(?:全面)?实施/);
   if (implMatch) implDate = parseCnDate(implMatch[1]);
 
-  const abolishSplitIdx = body.search(/自(?:标准|上述标准|以上标准)?实施之日起|同时废止|予以废止|不再执行/);
+  const abolishSplitIdx = body.search(/自(?:标准|上述标准|以上标准)?实施之日起|同时废止|予以废止|不再执行|原国家环境保护标准|原标准/);
   const publishPart = abolishSplitIdx !== -1 ? body.slice(0, abolishSplitIdx) : body;
   const abolishPart = abolishSplitIdx !== -1 ? body.slice(abolishSplitIdx) : '';
 
@@ -231,11 +255,14 @@ export function parseAnnouncementDetail(html, fallbackTitle = '', fallbackDate =
   const pubSeen = new Set();
   const pairRe = /《([^》]{2,120})》\s*[（(]\s*((?:HJ|GB)(?:\/T)?\s*\d+(?:\.\d+)?\s*[—–－\-]\s*(?:19|20)\d{2})\s*[）)]/gi;
   for (const m of publishPart.matchAll(pairRe)) {
-    const name = m[1].replace(/\s+/g, ' ').trim();
+    let name = m[1].replace(/\s+/g, ' ').replace(/SO\s+2/gi, 'SO2').replace(/NO\s+[Xx]/g, 'NOX').replace(/PM\s+10/gi, 'PM10').replace(/PM\s+2\.5/gi, 'PM2.5').trim();
     const code = normalizeCode(m[2]);
+    if (isAmendment && !/修改单/.test(name)) {
+      name = `${name}（修改单）`;
+    }
     if (!pubSeen.has(code)) {
       pubSeen.add(code);
-      publishedStandards.push({ code, name });
+      publishedStandards.push({ code, name, isAmendment });
     }
   }
 
@@ -281,110 +308,178 @@ export function parseAnnouncementDetail(html, fallbackTitle = '', fallbackDate =
   return {
     docNo,
     implDate,
+    isAmendment,
     publishedStandards,
     abolishedStandards,
     replacementPairs,
-    summary: body.slice(0, 260).replace(/\n/g, ' '),
   };
 }
 
 /**
- * 解析生态环境部「征求意见稿」详情页正文：
- * - 提取完整官方标题（避免列表页截断）
- * - 提取官方标注的标准号（含修订旧号或部分号，严禁杜撰，官方未标注时返回空并保留官方文号）
- * - 提取意见反馈截止日期
- * - 提取附件中的具体征求意见稿清单
+ * 解析生态环境部「征求意见稿」通知详情页，拆解出逐条独立的征求意见标准/规范！
+ * 严格遵循：列出具体征求意见稿（而不是公告通知），标准号以官方为准（无编号则标“官方暂未编号”）
  */
 export function parseConsultationDetail(html, fallbackTitle = '') {
   const fullText = htmlToText(html);
 
-  // 完整标题（兼容“名 称”与内容在同一行或换行的两种HTML结构）
-  let fullTitle = fallbackTitle;
+  // 完整通知标题
+  let noticeTitle = fallbackTitle;
   const nameM = fullText.match(/名\s*称\s+([^\n]{6,260})/);
   if (nameM) {
-    let cand = nameM[1].split(/索\s*引\s*号/)[0].replace(/\s+/g, ' ').trim();
+    const cand = nameM[1].split(/索\s*引\s*号/)[0].replace(/\s+/g, ' ').trim();
     if (cand.length >= fallbackTitle.replace(/\.{2,}$/, '').length && !/^索\s*引\s*号/.test(cand)) {
-      fullTitle = cand;
+      noticeTitle = cand;
     }
   }
 
-  // 官方文号（如 环办标征函〔2026〕34号 / 环办便函〔2026〕415号）
+  // 官方文号
   const docNoM = fullText.match(/文\s*号\s+([^\n]{4,50})/);
   let docNo = docNoM ? docNoM[1].split(/主\s*题\s*词|生\s*成\s*日\s*期/)[0].trim() : '';
   if (/^主\s*题\s*词$|^-$|^无$/.test(docNo)) docNo = '';
 
-  // 截取正文（含附件清单）
   let body = fullText;
   const startIdx = body.search(/为贯彻|根据|我部组织|现公开征求/);
   if (startIdx !== -1) body = body.slice(startIdx);
   const endIdx = body.search(/字号：|相关阅读推荐|此件社会公开/);
   if (endIdx !== -1) body = body.slice(0, endIdx + 10);
 
-  // 意见反馈截止日期
+  // 截止日期
   let deadline = '';
   const dlM = body.match(/(?:于|截止时间为|截止日期为)\s*(20\d{2}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日)/);
   if (dlM) deadline = parseCnDate(dlM[1]);
 
-  // 提取官方正文及标题中实际出现的标准号（如 HJ 1230—2021、GB 3095—2012 等）
-  const codes = extractOfficialCodesOrPartial(`${fullTitle} ${body}`);
-  // 若无标准号但正文明确引用了某公告号（如 生态环境部公告2022年第21号）
+  // 正文引用的旧公告号（如 生态环境部公告2022年第21号）
   const noticeRefM = body.match(/生态环境部公告\s*20\d{2}\s*年\s*第\s*\d+\s*号/);
   const officialRef = noticeRefM ? noticeRefM[0].replace(/\s+/g, '') : '';
 
-  // 提取附件里的具体征求意见稿标准名（过滤掉“编制说明”“征求意见单位名单”“反馈单”）
-  const draftItems = [];
+  // 逐行解析附件中的独立征求意见稿（彻底剔除“编制说明”“单位名单”“反馈单”等非标准附件）
+  const unpackedDrafts = [];
+  const seenNames = new Set();
+
+  const pushDraft = (rawName, fallbackCodes = []) => {
+    let cleaned = cleanDraftName(rawName);
+    if (!cleaned || cleaned.length < 4) return;
+    if (/编制说明|单位名单|反馈单|起草说明|修改说明|解读|答记者问/.test(cleaned)) return;
+
+    // 提取条目内自身携带的官方标准号（例如 HJ 1230-2021）
+    const itemCodes = extractOfficialCodesOrPartial(cleaned);
+    const codes = itemCodes.length ? itemCodes : fallbackCodes;
+
+    // 去掉标题里已经提取到标准号列的冗余括号标准号以及残留书名号，保持标准名称清爽
+    let pureTitle = cleaned;
+    if (itemCodes.length) {
+      pureTitle = pureTitle
+        .replace(/[（(]\s*(?:HJ|GB|DB\d{2})(?:\/T)?\s*\d+(?:\.\d+)?\s*[—–－\-]\s*(?:19|20)\d{2}\s*[）)]/gi, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+    pureTitle = pureTitle.replace(/[《》]/g, '').replace(/\s+/g, ' ').trim();
+    if (!/征求意见稿/.test(pureTitle)) {
+      pureTitle = `${pureTitle}（征求意见稿）`;
+    }
+
+    const dedupKey = pureTitle.replace(/[（(].*?[）)]/g, '').replace(/\s+/g, '');
+    if (seenNames.has(dedupKey)) return;
+    seenNames.add(dedupKey);
+
+    let code = '官方暂未编号';
+    if (codes.length > 0) {
+      code = codes[0];
+    } else if (officialRef && unpackedDrafts.length === 0) {
+      code = officialRef;
+    }
+
+    unpackedDrafts.push({
+      code,
+      codes,
+      title: pureTitle,
+    });
+  };
+
+  // 先从 HTML 附件区（<a> 链接或编号行）精准拆解
   const attachIdx = body.indexOf('附件');
   if (attachIdx !== -1) {
     const attachText = body.slice(attachIdx);
-    for (const m of attachText.matchAll(/\d+\.\s*([^\n\d][^（(]*?(?:（[^）]*征求意见稿[^）]*）|\([^)]*征求意见稿[^)]*\)))/g)) {
-      const item = m[1].replace(/\s+/g, ' ').trim();
-      if (/编制说明|单位名单|反馈单/.test(item)) continue;
-      if (item.length >= 6 && !draftItems.includes(item)) {
-        draftItems.push(item);
+    const lines = attachText.split('\n').map(l => l.trim()).filter(Boolean);
+    for (const line of lines) {
+      if (/^附件[:：]?$/.test(line)) continue;
+      if (/生态环境部|办公厅|此件社会公开|联系人|电话|邮箱|地址/.test(line)) break;
+      if (/编制说明|单位名单|反馈单|起草说明|修改说明|意见表/.test(line)) continue;
+      // 拆开同一行里可能连在一起的 “1. xxx 2. xxx”
+      const subParts = line.split(/(?=(?:^|\s)\d{1,2}\.\s*)/).map(p => p.trim()).filter(Boolean);
+      for (const part of subParts) {
+        if (/编制说明|单位名单|反馈单|起草说明|修改说明|意见表/.test(part)) continue;
+        if (/征求意见稿|修改单|标准|规范|指南|导则|规则|条例|办法|目录|分类|意见/.test(part) && part.length >= 6) {
+          pushDraft(part);
+        }
       }
     }
   }
 
-  // 严格按官方生成标准号展示文本：有则展示官方标准号，无则明确标注“官方暂未编号”并附官方文号
-  let displayCode = '';
-  if (codes.length > 0) {
-    displayCode = codes.slice(0, 3).join('、') + (codes.length > 3 ? ` 等${codes.length}项` : '');
-  } else if (officialRef) {
-    displayCode = `修订 ${officialRef}`;
-  } else if (docNo) {
-    displayCode = `暂未编号（${docNo}）`;
-  } else {
-    displayCode = '官方暂未编号';
+  // 若附件区未拆出任何条目（例如单标准通知无附件列表），从通知标题里直接提取具体标准名称
+  if (unpackedDrafts.length === 0) {
+    const titleCodes = extractOfficialCodesOrPartial(`${noticeTitle} ${body}`);
+    const bookMatches = [...noticeTitle.matchAll(/《([^》]{3,140})》/g)].map(m => m[1]);
+    if (bookMatches.length > 0) {
+      for (const bm of bookMatches) {
+        const suffix = /修改单/.test(noticeTitle) && !/修改单/.test(bm) ? '（修改单·征求意见稿）' : '';
+        pushDraft(`${bm}${suffix}`, bookMatches.length === 1 ? titleCodes : []);
+      }
+    } else {
+      pushDraft(noticeTitle, titleCodes);
+    }
   }
 
   return {
-    fullTitle,
+    noticeTitle,
     docNo,
     deadline,
-    codes,
     officialRef,
-    displayCode,
-    draftItems,
-    searchExtra: draftItems.join(' '),
+    unpackedDrafts,
   };
 }
 
 /**
- * 精准归入五大核心大类（可跨类，例如“环境空气和废气 VOCs”同时归属大气环境与污染源VOCs）
- * 五大类：大气环境 | 水环境 | 污染源烟气 | 污染源水质 | 污染源VOCs
+ * 精准归入五大专业大类 +「其他 / 通用」：
+ * 严格遵循：
+ * 1) 数据标记规则、数据传输(HJ 212)、视频监控(HJ 1480)、排放口点位(HJ 1405)、自行监测总则(HJ 819)、
+ *    防篡改/便携式传输/监测质控总则/弄虚作假判定/排污许可通用/生态环境法规 —— 统一只归入【其他 / 通用】！
+ * 2) 五大专业大类只收录真正对应该要素/该污染源的具体标准规范！
  */
 export function classifyFiveCategories(text = '', section = '') {
   const s = `${text} ${section}`;
-  const cats = new Set();
 
-  // 1. 污染源VOCs
-  const isVocs =
-    /挥发性有机物|\bVOCs?\b|非甲烷总烃|\bNMHC\b|泄漏检测与修复|\bLDAR\b|无组织排放|恶臭|苯系物|苯并|卤代烃|乙酸酯|醛酮|油气回收|油气排放|储油库|加油站大气|有机废气|涂装.*大气|印刷.*大气|制药.*大气|石化.*大气|石油炼制|石油化学|合成树脂|橡胶制品.*大气|气袋法|HJ\s*732|HJ\s*1286|HJ\s*1013|HJ\s*1230|GB\s*37822|HJ\s*38|HJ\s*604|HJ\s*734|HJ\s*1012/i.test(
+  // 0. 优先识别“跨要素通用监控/管理规范与法律法规” -> 明确只归入「其他」（通用）！
+  const isPureUniversal =
+    section === '法律法规' ||
+    /标记规则|生态环境监测条例|生态环境法典|排污许可管理条例|排污单位自行监测技术指南\s*总则|数据传输技术要求|视频监控系统|排放口监测点位|防范篡改伪造|弄虚作假情节严重|质量保证与质量控制技术规范|环境监测质量管理技术导则|环境管理台账及排污许可证执行报告|HJ\s*212|HJ\s*819|HJ\s*944|HJ\s*1405|HJ\s*1480|HJ(?:\/T)?\s*373|HJ\s*630|IPv6|碳排放|温室气体|生物安全|生态保护|美丽河湖|生态质量/i.test(
       s
     );
+  if (isPureUniversal) {
+    return ['其他'];
+  }
+
+  // 土壤/固废/危废/噪声/辐射/移动源（机动车船舶）不属于五大类（除非同时涉及固定源烟气/VOCs/污水）
+  const isNonFiveDomain =
+    section === '环境噪声排放标准' ||
+    /^(?:土壤|固体废物|危险废物|建筑垃圾|生活垃圾|医疗废物|辐射|放射性|电磁辐射|摩托车|汽车|轻型汽车|重型柴油车|船舶|非道路移动机械|城市轨道交通噪声|建筑施工噪声|工业企业厂界环境噪声)/.test(
+      String(text || '').trim()
+    );
+  if (isNonFiveDomain && !/垃圾焚烧.*大气|生活污水|水污染物|固定污染源废气/.test(s)) {
+    return ['其他'];
+  }
+
+  const cats = new Set();
+
+  // 1. 污染源VOCs（排除明确属于“水污染物”排放标准的石化/炼制/合成树脂标准）
+  const isVocs =
+    /挥发性有机物|\bVOCs?\b|非甲烷总烃|\bNMHC\b|泄漏检测与修复|\bLDAR\b|无组织排放|恶臭|苯系物|卤代烃|乙酸酯|醛酮|油气回收|油气排放|储油库|加油站大气|有机废气|涂装.*大气|印刷.*大气|制药.*大气|橡胶制品.*大气|气袋法|HJ\s*732|HJ\s*1286|HJ\s*1013|HJ\s*1230|GB\s*37822|HJ\s*38|HJ\s*604|HJ\s*734|HJ\s*1012/i.test(
+      s
+    ) ||
+    (!/水污染物/.test(s) && /石油炼制|石油化学|合成树脂/.test(s));
   if (isVocs) cats.add('污染源VOCs');
 
-  // 2. 大气环境（环境空气质量、环境空气监测、颗粒物/O3/酸雨/降尘/扬尘遥感等）
+  // 2. 大气环境（环境空气质量、环境空气监测方法/自动监测、PM2.5/PM10/O3/酸雨/降尘/扬尘遥感）
   const isAirEnv =
     section === '大气环境质量标准' ||
     /环境空气|大气环境质量|空气质量|GB\s*3095|PM10|PM2\.5|颗粒物来源解析|酸雨|降尘|扬尘源|大气.*遥感|环境空气和废气|HJ\s*193|HJ\s*194|HJ\s*653|HJ\s*654|HJ\s*655|HJ\s*817|HJ\s*818|HJ\s*1500|HJ\s*1501|HJ\s*1499|HJ\s*1351/i.test(
@@ -392,73 +487,46 @@ export function classifyFiveCategories(text = '', section = '') {
     );
   if (isAirEnv) cats.add('大气环境');
 
-  // 3. 污染源烟气（固定污染源废气、烟气、CEMS、锅炉/窑炉/火电/钢铁/水泥/玻璃/焚烧废气、排放口/自动监控通用等）
+  // 3. 污染源烟气（固定污染源废气/烟气排放标准、烟气CEMS、锅炉/窑炉/火电/钢铁/水泥/焚烧/玻璃等大气排放与监测）
   const isMobileSource = /摩托车|汽车|轻型汽车|重型柴油车|船舶排气|非道路移动机械|机动车/.test(s);
   const isFlueGas =
     !isMobileSource &&
     (section === '固定源大气排放标准' ||
-      /固定污染源(?:废气|排气|烟气)?|固定源废气|烟气|排气筒|排放连续(?:自动)?监测|CEMS|锅炉大气|工业炉窑|垃圾焚烧.*大气|火电.*大气|钢铁.*大气|水泥.*大气|玻璃.*大气|矿物棉.*大气|焦化.*大气|砖瓦.*大气|铸造.*大气|有色金属.*大气|大气污染物(?:综合)?排放|废气.*(?:颗粒物|二氧化硫|氮氧化物|SO2|NOX|汞|铅|铜|镍|镉|二噁英|氯化氢|氟化物|硫酸雾)|HJ\s*75|HJ\s*76|GB\/T\s*16157|HJ(?:\/T)?\s*397|HJ\s*836|HJ\s*1490|HJ\s*1405|HJ\s*212|HJ\s*1480|HJ\s*819|标记规则|便携式监测设备|固定污染源现场监测/i.test(
+      /固定污染源(?:废气|排气|烟气)?|固定源废气|烟气|排气筒|排放连续(?:自动)?监测|CEMS|锅炉大气|工业炉窑|垃圾焚烧.*大气|火电.*大气|钢铁.*大气|水泥.*大气|玻璃.*大气|矿物棉.*大气|焦化.*大气|砖瓦.*大气|铸造.*大气|有色金属.*大气|大气污染物(?:综合)?排放|废气.*(?:颗粒物|二氧化硫|氮氧化物|SO2|NOX|汞|铅|铜|镍|镉|二噁英|氯化氢|氟化物|硫酸雾|氨排放)|HJ\s*75|HJ\s*76|GB\/T\s*16157|HJ(?:\/T)?\s*397|HJ\s*836|HJ\s*1490/i.test(
         s
       ));
-  if (isFlueGas) cats.add('污染源烟气');
+  // 若纯属 VOCs 专属监测（如 固定污染源废气 非甲烷总烃/VOCs气袋法），优先归污染源VOCs，不重复塞污染源烟气
+  const isPureVocsFixed = isVocs && !/颗粒物|二氧化硫|氮氧化物|SO2|NOX|锅炉|炉窑|火电|钢铁|水泥|焚烧|石油炼制|石油化学|合成树脂/.test(s);
+  if (isFlueGas && !isPureVocsFixed) cats.add('污染源烟气');
 
-  // 4. 水环境（地表水、饮用水水源地、地下水、海洋/海水、流域水环境质量、通用水质测定方法）
+  // 4. 水环境（地表水/饮用水水源地/地下水/海洋水环境质量、水环境监测、通用水质测定方法）
   const isWaterEnv =
     section === '水环境质量标准' ||
     section === '水环境相关标准' ||
-    /地表水|水环境质量|饮用水水源|地下水|海水|海洋.*(?:水|监测|倾倒)|近岸海域|湖库|水生毒性|水生态|流域水环境|GB\s*3838|HJ\s*91\.2|HJ\s*164|HJ\s*915|^水质\s|《水质\s|水质\s+[^\s]{1,40}的测定|水质.*监测/i.test(
+    /地表水|水环境质量|饮用水水源|地下水|海水|海洋.*(?:水|监测|倾倒)|近岸海域|湖库|水生毒性|水生态|流域水环境|水环境执法|GB\s*3838|HJ\s*91\.2|HJ\s*164|HJ\s*915|^水质\s|《水质\s|水质\s+[^\s]{1,40}的测定/i.test(
       s
     );
   if (isWaterEnv) cats.add('水环境');
 
-  // 5. 污染源水质（污水、废水、水污染源在线监测、行业水污染物排放标准、通用污水/废水监测方法）
+  // 5. 污染源水质（工业/城镇污水废水排放标准、水污染源在线监测、污水手工监测、非海水水质测定方法）
   const isSourceWater =
     section === '水污染物排放标准' ||
-    /水污染源|污水|废水|水污染物|医疗机构水污染物|纺织.*水污染物|染整.*水污染物|柠檬酸.*水污染物|屠宰.*水污染物|造纸.*水污染物|化工.*水污染物|电镀.*水污染物|农村生活污水|城镇污水处理|流域水污染物|HJ\s*91\.1|HJ\s*35[3456]|GB\s*8978|GB\s*18918|GB\s*4287|GB\s*47945|GB\s*47946|HJ\s*1405|HJ\s*212|HJ\s*1480|HJ\s*819|标记规则/i.test(
+    /水污染源|污水|废水|水污染物|医疗机构水污染物|纺织.*水污染物|染整.*水污染物|柠檬酸.*水污染物|淀粉.*水污染物|酵母.*水污染物|屠宰.*水污染物|造纸.*水污染物|化工.*水污染物|电镀.*水污染物|农村生活污水|城镇污水处理|流域水污染物|HJ\s*91\.1|HJ\s*35[3456]|GB\s*8978|GB\s*18918|GB\s*4287|GB\s*47945|GB\s*47946/i.test(
       s
     ) ||
-    // 水质测定方法（COD、氨氮、总磷、总氮、溶解氧、电导率、重金属、有机物等）同样是污染源水质监测执行标准
     (/《?水质\s+[^\s]{1,40}的测定/.test(s) && !/海水|海洋/.test(s));
   if (isSourceWater) cats.add('污染源水质');
 
-  // 6. 其他 / 通用（通用跨要素监控/排污许可/法律法规，或未命中上述五大类的土壤/固废/噪声/移动源等全部归入“其他”）
-  const isGeneralUniversal =
-    section === '法律法规' ||
-    section === '排污许可标准' ||
-    section === '环境噪声排放标准' ||
-    /生态环境监测条例|生态环境法典|排污许可|自行监测技术指南\s*总则|数据传输技术要求|视频监控系统|排放口监测点位|标记规则|HJ\s*212|HJ\s*819|HJ\s*1405|HJ\s*1480|HJ(?:\/T)?\s*373|质量保证|质量控制|IPv6|便携式监测设备数据传输/.test(
-      s
-    );
-  if (cats.size === 0 || isGeneralUniversal) {
-    cats.add('其他');
-  }
-
+  if (cats.size === 0) cats.add('其他');
   return [...cats];
 }
 
-/**
- * 辅助细分标签（用于国家库/地方库二次检索）
- */
 export function classifyDomain(text = '', section = '') {
-  const s = `${text} ${section}`;
   const fiveCategories = classifyFiveCategories(text, section);
-  const tags = [...fiveCategories];
-  if (/连续监测|自动监测|在线监测|自动监控|CEMS|数据传输|HJ\s*212|HJ\s*75|HJ\s*76|HJ\s*35[3456]|HJ\s*1286|标记规则|视频监控|HJ\s*1480/.test(s)) {
-    tags.push('在线/自动监测');
-  }
-  if (/自行监测|排污许可|排放口|HJ\s*819|HJ\s*1405/.test(s)) {
-    tags.push('自行监测/排污许可');
-  }
-  if (/土壤|沉积物/.test(s)) tags.push('土壤/沉积物');
-  if (/固体废物|固废|危废|危险废物|垃圾/.test(s)) tags.push('固废/危废');
-  if (/噪声|声环境|振动|辐射|放射性/.test(s)) tags.push('噪声/辐射');
-  if (/法律|法典|条例|规章|办法/.test(s) || section === '法律法规') tags.push('法律法规');
-  if (tags.length === 0) tags.push('综合/其他');
-
   return {
     fiveCategories,
-    tags: [...new Set(tags)],
-    isPollutionCore: fiveCategories.length > 0 || /排污|污染源|生态环境监测|生态环境法典|修改单/.test(s),
+    tags: [...fiveCategories],
+    isPollutionCore: fiveCategories.some(c => c !== '其他'),
   };
 }
 
@@ -511,7 +579,7 @@ export function computeDiff(currentData, previousData) {
         title: item.title,
         oldStatus: old.status,
         newStatus: item.status,
-        fiveCategories: item.fiveCategories || [],
+        fiveCategories: item.fiveCategories || ['其他'],
         url: item.url,
       });
     }
@@ -577,7 +645,7 @@ export function evaluateWatchlist(watchlistItems, { national, consultations, rep
     }
 
     for (const c of consultations) {
-      if (isMatch(`${c.title} ${c.searchExtra || ''}`, c.codes)) {
+      if (isMatch(`${c.title} ${c.code || ''}`, c.codes)) {
         matches.push({
           level: 'warning',
           badge: '修订征求意见',
@@ -589,8 +657,8 @@ export function evaluateWatchlist(watchlistItems, { national, consultations, rep
     }
 
     for (const n of national) {
-      if (isMatch(`${n.title} ${n.code} ${n.searchExtra || ''}`, [n.code, ...(n.codes || [])])) {
-        const isAmend = n.section === '标准修改与解释' || /修改单/.test(n.title);
+      if (isMatch(`${n.title} ${n.code}`, [n.code, ...(n.codes || [])])) {
+        const isAmend = n.isAmendment || n.section === '标准修改单' || /修改单/.test(n.title);
         const amendCodes = n.codes || [];
         if (
           isAmend &&

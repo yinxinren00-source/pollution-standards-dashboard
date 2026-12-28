@@ -77,7 +77,7 @@ async function fetchMeePagedList(baseUrl, maxPages = 3) {
           all.push(it);
         }
       }
-      if (p < maxPages - 1) await sleep(200);
+      if (p < maxPages - 1) await sleep(180);
     } catch {
       if (p === 0) throw new Error(`抓取失败: ${pageUrl}`);
       break;
@@ -86,44 +86,13 @@ async function fetchMeePagedList(baseUrl, maxPages = 3) {
   return all;
 }
 
-/**
- * 生态环境部核心栏目配置（覆盖五大类 + 其他/通用）
- */
 export const MEE_SOURCES = [
-  {
-    key: 'bzfb',
-    label: '国家标准发布公告',
-    group: 'announcement',
-    url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzfb/',
-    pages: 3,
-  },
-  {
-    key: 'bzzqyj',
-    label: '标准征求意见',
-    group: 'consultation',
-    url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzzqyj/',
-    pages: 3,
-  },
-  {
-    key: 'yjzj',
-    label: '综合意见征集',
-    group: 'consultation',
-    url: 'https://www.mee.gov.cn/hdjl/yjzj/',
-    pages: 1,
-  },
-  {
-    key: 'bzxgjs',
-    label: '标准修改与解释',
-    group: 'national',
-    url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzxgjs/',
-    pages: 2,
-  },
   {
     key: 'jcffbz',
     label: '环境监测方法与规范',
     group: 'national_std',
     url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/',
-    pages: 5,
+    pages: 6,
   },
   {
     key: 'dqhjzlbz',
@@ -151,14 +120,14 @@ export const MEE_SOURCES = [
     label: '固定源大气排放标准',
     group: 'national_std',
     url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqgdwrywrwpfbz/',
-    pages: 4,
+    pages: 5,
   },
   {
     key: 'swrwpfbz',
     label: '水污染物排放标准',
     group: 'national_std',
     url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/',
-    pages: 4,
+    pages: 5,
   },
   {
     key: 'pwxk',
@@ -172,6 +141,34 @@ export const MEE_SOURCES = [
     label: '环境噪声排放标准',
     group: 'national_std',
     url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/wlhj/hjzspfbz/',
+    pages: 1,
+  },
+  {
+    key: 'bzfb',
+    label: '标准发布公告拆解',
+    group: 'announcement',
+    url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzfb/',
+    pages: 3,
+  },
+  {
+    key: 'bzxgjs',
+    label: '标准修改单',
+    group: 'amendment',
+    url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzxgjs/',
+    pages: 2,
+  },
+  {
+    key: 'bzzqyj',
+    label: '标准征求意见',
+    group: 'consultation',
+    url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzzqyj/',
+    pages: 3,
+  },
+  {
+    key: 'yjzj',
+    label: '综合意见征集',
+    group: 'consultation',
+    url: 'https://www.mee.gov.cn/hdjl/yjzj/',
     pages: 1,
   },
   {
@@ -198,7 +195,7 @@ export const MEE_SOURCES = [
 ];
 
 /**
- * 抓取生态环境部全部栏目 + 增量解析公告正文与征求意见稿正文
+ * 抓取生态环境部全部栏目，并将「发布公告」「修改单公告」「征求意见通知」全部拆解为逐条独立标准！
  */
 export async function fetchMeeAll(
   announcementCache = {},
@@ -206,11 +203,12 @@ export async function fetchMeeAll(
   onLog = () => {}
 ) {
   const sourceStats = [];
-  const national = [];
+  const nationalByCode = new Map(); // 按标准号去重合并，避免同一标准既出现在文本库又出现在公告中重复显示
+  const nationalUnindexed = []; // 法律/行政法规/无标准号项
   const consultations = [];
   const localFilings = [];
   const replacements = [];
-  const seenConsultationUrls = new Set();
+  const seenConsultationKeys = new Set();
   const seenReplacementKeys = new Set();
   const updatedAnnCache = { ...announcementCache };
   const updatedConCache = { ...consultationCache };
@@ -225,8 +223,31 @@ export async function fetchMeeAll(
       fiveCategories:
         rep.fiveCategories && rep.fiveCategories.length
           ? rep.fiveCategories
-          : classifyFiveCategories(`${rep.oldName} ${rep.newName} ${rep.oldCode} ${rep.newCode} ${rep.sourceTitle || ''}`),
+          : classifyFiveCategories(`${rep.oldName} ${rep.newName} ${rep.oldCode} ${rep.newCode}`),
     });
+  };
+
+  const upsertNationalStandard = item => {
+    const norm = item.code ? normalizeCode(item.code) : '';
+    const key = norm ? `${norm}${item.isAmendment ? '#AMEND' : ''}` : '';
+    if (!key) {
+      nationalUnindexed.push(item);
+      return;
+    }
+    const existing = nationalByCode.get(key);
+    if (!existing) {
+      nationalByCode.set(key, item);
+    } else {
+      // 合并补充：保留标准文本页链接（更全），补全发布日期、公告文号、替代旧标准
+      if (!existing.publishDate && item.publishDate) existing.publishDate = item.publishDate;
+      if (!existing.implDate && item.implDate) existing.implDate = item.implDate;
+      if (!existing.docNo && item.docNo) existing.docNo = item.docNo;
+      if (!existing.announcementUrl && item.announcementUrl) existing.announcementUrl = item.announcementUrl;
+      if (item.replaces?.length) {
+        existing.replaces = [...new Set([...(existing.replaces || []), ...item.replaces])];
+      }
+      existing.status = computeStandardStatus(existing.implDate, '', today);
+    }
   };
 
   for (const src of MEE_SOURCES) {
@@ -242,140 +263,7 @@ export async function fetchMeeAll(
       });
       onLog(`  [OK] MEE ${src.label}: ${rawItems.length} 条 (${Date.now() - t0}ms)`);
 
-      if (src.group === 'consultation') {
-        let conDetailFetched = 0;
-        for (let i = 0; i < rawItems.length; i++) {
-          const it = rawItems[i];
-          if (seenConsultationUrls.has(it.url)) continue;
-          seenConsultationUrls.add(it.url);
-
-          // 增量解析征求意见稿详情页（提取完整标题、官方标准号/文号、意见截止日期与附件清单）
-          let detail = updatedConCache[it.url];
-          if (!detail && i < 45) {
-            try {
-              const res = await fetchWithRetry(it.url);
-              const html = await res.text();
-              detail = parseConsultationDetail(html, it.title);
-              updatedConCache[it.url] = detail;
-              conDetailFetched++;
-              await sleep(140);
-            } catch {
-              detail = null;
-            }
-          }
-
-          const title = detail?.fullTitle || it.title;
-          const codes = detail?.codes?.length ? detail.codes : extractOfficialCodesOrPartial(title);
-          const displayCode =
-            detail?.displayCode ||
-            (codes.length ? codes.slice(0, 3).join('、') : '官方暂未编号');
-          const searchExtra = detail?.searchExtra || '';
-          const { fiveCategories, tags, isPollutionCore } = classifyDomain(
-            `${title} ${codes.join(' ')} ${searchExtra}`,
-            src.label
-          );
-
-          consultations.push({
-            id: `mee-con-${it.url}`,
-            section: src.label,
-            code: displayCode,
-            codes,
-            docNo: detail?.docNo || '',
-            title,
-            date: it.date,
-            deadline: detail?.deadline || '',
-            draftItems: detail?.draftItems || [],
-            searchExtra,
-            status: '征求意见中',
-            fiveCategories,
-            tags,
-            isPollutionCore,
-            url: it.url,
-          });
-        }
-        if (conDetailFetched > 0) {
-          onLog(`       ↳ 新解析征求意见稿正文 ${conDetailFetched} 篇（提取官方标准号/文号与附件清单）`);
-        }
-      } else if (src.group === 'local_filing') {
-        for (const it of rawItems) {
-          localFilings.push({
-            id: `mee-dfba-${it.url}`,
-            title: it.title,
-            date: it.date,
-            url: it.url,
-          });
-        }
-      } else if (src.group === 'announcement') {
-        let detailFetched = 0;
-        for (let i = 0; i < rawItems.length; i++) {
-          const it = rawItems[i];
-          let detail = updatedAnnCache[it.url];
-          if (!detail && i < 30) {
-            try {
-              const res = await fetchWithRetry(it.url);
-              const html = await res.text();
-              detail = parseAnnouncementDetail(html, it.title, it.date);
-              updatedAnnCache[it.url] = detail;
-              detailFetched++;
-              await sleep(150);
-            } catch {
-              detail = null;
-            }
-          }
-
-          const codes = detail?.publishedStandards?.map(s => s.code) || extractOfficialCodesOrPartial(it.title);
-          const pubNames = (detail?.publishedStandards || []).map(s => `${s.code} ${s.name}`).join(' ');
-          const { fiveCategories, tags, isPollutionCore } = classifyDomain(
-            `${it.title} ${pubNames}`,
-            src.label
-          );
-          const implDate = detail?.implDate || '';
-          const status = computeStandardStatus(implDate, '', today);
-          const displayCode =
-            codes.length > 0
-              ? codes.slice(0, 3).join('、') + (codes.length > 3 ? ` 等${codes.length}项` : '')
-              : (detail?.docNo || '见公告原文');
-
-          national.push({
-            id: `mee-ann-${it.url}`,
-            section: src.label,
-            code: displayCode,
-            codes,
-            title: it.title,
-            publishDate: it.date,
-            implDate,
-            status,
-            docNo: detail?.docNo || '',
-            replaces: detail?.abolishedStandards?.map(a => a.code) || [],
-            publishedCount: detail?.publishedStandards?.length || 0,
-            searchExtra: pubNames,
-            summary: detail?.summary || '',
-            fiveCategories,
-            tags,
-            isPollutionCore,
-            url: it.url,
-          });
-
-          if (detail?.replacementPairs?.length) {
-            for (const pair of detail.replacementPairs) {
-              pushReplacement({
-                scope: '国家标准',
-                oldCode: pair.oldCode,
-                oldName: pair.oldName,
-                newCode: pair.newCode,
-                newName: pair.newName,
-                replaceType: pair.replaceType,
-                effectiveDate: pair.effectiveDate || it.date,
-                sourceTitle: it.title,
-                url: it.url,
-              });
-            }
-          }
-        }
-        if (detailFetched > 0) {
-          onLog(`       ↳ 新解析公告正文 ${detailFetched} 篇（提取替代/废止信息）`);
-        }
-      } else if (src.group === 'national_std') {
+      if (src.group === 'national_std') {
         for (const it of rawItems) {
           const parsed = parseStandardTitle(it.title);
           const { fiveCategories, tags, isPollutionCore } = classifyDomain(
@@ -384,15 +272,16 @@ export async function fetchMeeAll(
           );
           const implDate = it.date;
           const status = computeStandardStatus(implDate, '', today);
-          national.push({
-            id: `mee-std-${it.url}`,
+          upsertNationalStandard({
+            id: parsed.code ? `mee-code-${normalizeCode(parsed.code)}` : `mee-std-${it.url}`,
             section: src.label,
-            code: parsed.code || '见标准原文',
+            code: parsed.code || '官方暂未编号',
             codes: parsed.code ? [parsed.code] : [],
             title: parsed.name,
             publishDate: '',
             implDate,
             status,
+            isAmendment: /修改单/.test(parsed.name),
             docNo: '',
             replaces: parsed.replaces,
             replaceType: parsed.replaceType,
@@ -411,28 +300,165 @@ export async function fetchMeeAll(
               newName: parsed.name,
               replaceType: parsed.replaceType || '代替',
               effectiveDate: implDate,
-              sourceTitle: `${src.label}：${parsed.name}`,
+              sourceTitle: `${parsed.name}`,
               fiveCategories,
               url: it.url,
             });
           }
         }
-      } else {
-        // law / bzxgjs
+      } else if (src.group === 'announcement' || src.group === 'amendment') {
+        // 拆解「标准发布公告」与「标准修改单公告」为逐条独立标准，不再把“关于发布……的公告”放进标准列表！
+        let detailFetched = 0;
+        let unpackedCount = 0;
+        const limit = src.group === 'announcement' ? 35 : 20;
+
+        for (let i = 0; i < rawItems.length; i++) {
+          const it = rawItems[i];
+          let detail = updatedAnnCache[it.url];
+          if (!detail && i < limit) {
+            try {
+              const res = await fetchWithRetry(it.url);
+              const html = await res.text();
+              detail = parseAnnouncementDetail(html, it.title, it.date, src.group === 'amendment');
+              updatedAnnCache[it.url] = detail;
+              detailFetched++;
+              await sleep(140);
+            } catch {
+              detail = null;
+            }
+          }
+          if (!detail) continue;
+
+          // 提取拆解出来的每一项独立标准
+          for (const std of detail.publishedStandards || []) {
+            unpackedCount++;
+            const isAmend = Boolean(std.isAmendment || src.group === 'amendment');
+            const secLabel = isAmend ? '标准修改单' : '最新标准发布';
+            const { fiveCategories, tags, isPollutionCore } = classifyDomain(
+              `${std.name} ${std.code}`,
+              secLabel
+            );
+            const implDate = detail.implDate || '';
+            const status = computeStandardStatus(implDate, '', today);
+            // 匹配这条标准对应的旧标准
+            const myReplaces = (detail.replacementPairs || [])
+              .filter(p => p.newCode === std.code || p.newCode.includes(std.code))
+              .map(p => p.oldCode);
+
+            upsertNationalStandard({
+              id: `mee-code-${normalizeCode(std.code)}${isAmend ? '-amend' : ''}`,
+              section: secLabel,
+              code: std.code,
+              codes: [std.code],
+              title: std.name,
+              publishDate: it.date,
+              implDate,
+              status,
+              isAmendment: isAmend,
+              docNo: detail.docNo || '',
+              replaces: myReplaces,
+              announcementTitle: it.title,
+              announcementUrl: it.url,
+              fiveCategories,
+              tags,
+              isPollutionCore,
+              url: it.url,
+            });
+          }
+
+          for (const pair of detail.replacementPairs || []) {
+            pushReplacement({
+              scope: '国家标准',
+              oldCode: pair.oldCode,
+              oldName: pair.oldName,
+              newCode: pair.newCode,
+              newName: pair.newName,
+              replaceType: pair.replaceType,
+              effectiveDate: pair.effectiveDate || it.date,
+              sourceTitle: it.title,
+              url: it.url,
+            });
+          }
+        }
+        onLog(`       ↳ 拆解为 ${unpackedCount} 条独立标准（新解析正文 ${detailFetched} 篇）`);
+      } else if (src.group === 'consultation') {
+        // 拆解「征求意见通知」为逐条独立的征求意见稿标准，不再把“关于公开征求……的通知”当作一行！
+        let conDetailFetched = 0;
+        let unpackedDraftCount = 0;
+
+        for (let i = 0; i < rawItems.length; i++) {
+          const it = rawItems[i];
+          let detail = updatedConCache[it.url];
+          if (!detail && i < 45) {
+            try {
+              const res = await fetchWithRetry(it.url);
+              const html = await res.text();
+              detail = parseConsultationDetail(html, it.title);
+              updatedConCache[it.url] = detail;
+              conDetailFetched++;
+              await sleep(130);
+            } catch {
+              detail = null;
+            }
+          }
+
+          const drafts =
+            detail?.unpackedDrafts?.length
+              ? detail.unpackedDrafts
+              : [{ code: '官方暂未编号', codes: extractOfficialCodesOrPartial(it.title), title: it.title }];
+
+          for (const d of drafts) {
+            const dedupKey = d.title.replace(/[（(].*?[）)]/g, '').replace(/\s+/g, '');
+            if (seenConsultationKeys.has(dedupKey)) continue;
+            seenConsultationKeys.add(dedupKey);
+            unpackedDraftCount++;
+
+            const { fiveCategories, tags, isPollutionCore } = classifyDomain(
+              `${d.title} ${(d.codes || []).join(' ')}`,
+              src.label
+            );
+
+            consultations.push({
+              id: `mee-draft-${it.url}#${unpackedDraftCount}`,
+              section: src.label,
+              code: d.code || '官方暂未编号',
+              codes: d.codes || [],
+              docNo: detail?.docNo || '',
+              title: d.title,
+              noticeTitle: detail?.noticeTitle || it.title,
+              date: it.date,
+              deadline: detail?.deadline || '',
+              status: '征求意见中',
+              fiveCategories,
+              tags,
+              isPollutionCore,
+              url: it.url, // 直接跳转原官方征求意见公告页
+            });
+          }
+        }
+        onLog(`       ↳ 拆解为 ${unpackedDraftCount} 条独立征求意见稿（新解析正文 ${conDetailFetched} 篇）`);
+      } else if (src.group === 'local_filing') {
         for (const it of rawItems) {
-          const sectionName = src.group === 'law' ? '法律法规' : src.label;
-          const codes = extractOfficialCodesOrPartial(it.title);
-          const { fiveCategories, tags, isPollutionCore } = classifyDomain(it.title, sectionName);
-          national.push({
+          localFilings.push({
+            id: `mee-dfba-${it.url}`,
+            title: it.title,
+            date: it.date,
+            url: it.url,
+          });
+        }
+      } else if (src.group === 'law') {
+        for (const it of rawItems) {
+          const { fiveCategories, tags, isPollutionCore } = classifyDomain(it.title, '法律法规');
+          nationalUnindexed.push({
             id: `mee-${src.key}-${it.url}`,
-            section: sectionName,
-            subSection: src.label,
-            code: codes.length ? codes.join('、') : (src.group === 'law' ? src.label : '见修改单原文'),
-            codes,
+            section: src.label,
+            code: src.label,
+            codes: [],
             title: it.title,
             publishDate: it.date,
             implDate: '',
             status: '现行',
+            isAmendment: false,
             replaces: [],
             fiveCategories,
             tags,
@@ -454,8 +480,10 @@ export async function fetchMeeAll(
     }
   }
 
+  const national = [...nationalByCode.values(), ...nationalUnindexed].sort((a, b) =>
+    (b.implDate || b.publishDate || '').localeCompare(a.implDate || a.publishDate || '')
+  );
   consultations.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  national.sort((a, b) => (b.implDate || b.publishDate || '').localeCompare(a.implDate || a.publishDate || ''));
   replacements.sort((a, b) => (b.effectiveDate || '').localeCompare(a.effectiveDate || ''));
 
   return {
@@ -469,10 +497,6 @@ export async function fetchMeeAll(
   };
 }
 
-/**
- * 全国地方标准信息服务平台（dbba.sacinfo.org.cn）
- * 覆盖全国全部 31 省/市/自治区：五大类 + 通用环保监测与排放地方标准（含现行/即将实施/已废止）
- */
 const DBBA_QUERIES = [
   { key: '污染物排放', status: '', pages: 5, size: 50 },
   { key: '污染物排放', status: '废止', pages: 3, size: 50 },

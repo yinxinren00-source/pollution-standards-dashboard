@@ -643,12 +643,12 @@ export function buildDashboardHtml(payload) {
       <button class="btn" onclick="closeModal('helpModal')" style="height:28px;">关闭</button>
     </div>
     <div class="modal-body">
-      <p><b>1. 五大类 + 其他/通用分类</b><br/>
-      看板按<b>大气环境、水环境、污染源烟气、污染源水质、污染源VOCs、其他/通用</b>六大板块清晰归类；每个板块下均独立展示<b>现行标准、征求意见稿、动态变更与废止代替</b>三项内容。</p>
-      <p><b>2. 标准号展示原则（严格以官方为准）</b><br/>
-      无论是正式标准还是征求意见稿，均独立设置「标准号」列：官方已赋予标准号或明确修订旧标准号的，原样展示；对于新制定且官方尚未正式编号的征求意见稿，如实标注<code>暂未编号（官方文号）</code>或<code>官方暂未编号</code>，绝不编造。</p>
-      <p><b>3. 每日自动更新</b><br/>
-      在线看板每天北京时间 <b>08:30</b> 自动联网抓取生态环境部与全国 31 省地方标准平台最新数据并重新发布，电脑、手机直接打开网址即可查看。</p>
+      <p><b>1. 逐条标准拆解（非公告堆砌）</b><br/>
+      系统自动解析生态环境部发布公告、修改单公告与征求意见通知正文，将其中的多标准打包文件<b>拆解为逐条独立的标准/征求意见稿</b>并按所属领域归类，每条右侧均保留直达官方原文公告的跳转链接。</p>
+      <p><b>2. 五大类 + 其他/通用分类</b><br/>
+      按<b>大气环境、水环境、污染源烟气、污染源水质、污染源VOCs</b>五大专业类清晰划分；跨要素通用规范（如数据标记规则、HJ 212数据传输、视频监控、排污口点位、自行监测总则、法律法规）及土壤/固废/噪声/移动源统一归入<b>其他/通用</b>栏。</p>
+      <p><b>3. 标准号展示原则（严格以官方为准）</b><br/>
+      无论是正式标准还是征求意见稿，均独立设置「标准号」列：官方已赋予标准号或修订旧标准号的，原样展示；官方暂未编号的新制修订征求意见稿如实标注<code>官方暂未编号</code>，绝不编造。</p>
     </div>
   </div>
 </div>
@@ -754,7 +754,7 @@ function getCategoryData(catId) {
       date: x.implDate || x.publishDate || '',
       dateNote: x.implDate ? '施:' + x.implDate : (x.publishDate ? '发:' + x.publishDate : '-'),
       replaces: x.replaces || [],
-      searchExtra: x.searchExtra || '',
+      announcementUrl: x.announcementUrl || '',
       url: x.url,
     }));
 
@@ -914,7 +914,7 @@ function renderCatActive() {
     document.getElementById('catActTable').innerHTML = '<div class="empty-state">当前条件下暂无匹配的现行标准</div>';
   } else {
     document.getElementById('catActTable').innerHTML =
-      '<table><thead><tr><th>标准号</th><th>标准 / 法规名称</th><th>级别与来源</th><th>状态</th><th>实施 / 发布日期</th><th>原文</th></tr></thead><tbody>' +
+      '<table><thead><tr><th>标准号</th><th>标准 / 规范名称</th><th>级别与来源</th><th>状态</th><th>实施 / 发布日期</th><th>官方原文</th></tr></thead><tbody>' +
       slice.map(x =>
         '<tr>' +
         '<td>' + codePill(x.code) + '</td>' +
@@ -924,7 +924,10 @@ function renderCatActive() {
         '<td><span class="tag ' + (x.scope === '国家' ? 'nat' : 'loc') + '">' + esc(x.scope + ' · ' + x.sourceLabel) + '</span></td>' +
         '<td>' + statusBadge(x.status) + '</td>' +
         '<td class="date-cell">' + esc(x.dateNote) + '</td>' +
-        '<td><a href="' + esc(x.url) + '" target="_blank" rel="noopener">查看 ↗</a></td>' +
+        '<td style="white-space:nowrap;">' +
+          '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">原文公告 ↗</a>' +
+          (x.announcementUrl && x.announcementUrl !== x.url ? ' <a href="' + esc(x.announcementUrl) + '" target="_blank" rel="noopener" style="margin-left:6px;font-size:12px;color:var(--text-muted);">发布公告 ↗</a>' : '') +
+        '</td>' +
         '</tr>'
       ).join('') +
       '</tbody></table>';
@@ -964,19 +967,14 @@ function renderCatConsult() {
     document.getElementById('catConTable').innerHTML = '<div class="empty-state">本大类近期暂无公开征求意见稿</div>';
   } else {
     document.getElementById('catConTable').innerHTML =
-      '<table><thead><tr><th>标准号（以官方为准）</th><th>征求意见稿名称及附件清单</th><th>栏目</th><th>发布日期</th><th>意见截止</th><th>原文</th></tr></thead><tbody>' +
+      '<table><thead><tr><th>标准号（以官方为准）</th><th>征求意见稿标准 / 规范名称</th><th>发布日期</th><th>意见截止</th><th>原文公告</th></tr></thead><tbody>' +
       slice.map(x =>
         '<tr>' +
         '<td>' + codePill(x.code) + '</td>' +
-        '<td><b>' + esc(x.title) + '</b>' +
-          ((x.draftItems && x.draftItems.length > 1)
-            ? '<ul class="draft-sublist">' + x.draftItems.map(d => '<li>' + esc(d) + '</li>').join('') + '</ul>'
-            : '') +
-        '</td>' +
-        '<td><span class="tag">' + esc(x.section) + '</span></td>' +
+        '<td><b>' + esc(x.title) + '</b></td>' +
         '<td class="date-cell">' + esc(x.date || '-') + '</td>' +
-        '<td class="date-cell">' + esc(x.deadline || '见原文') + '</td>' +
-        '<td><a href="' + esc(x.url) + '" target="_blank" rel="noopener">查看原文 ↗</a></td>' +
+        '<td class="date-cell">' + esc(x.deadline || '见公告') + '</td>' +
+        '<td style="white-space:nowrap;"><a href="' + esc(x.url) + '" target="_blank" rel="noopener" title="' + esc(x.noticeTitle || '') + '">原文公告 ↗</a></td>' +
         '</tr>'
       ).join('') +
       '</tbody></table>';
@@ -1128,7 +1126,7 @@ function renderNational() {
     document.getElementById('natTable').innerHTML = '<div class="empty-state">未检索到匹配的国家标准或法规</div>';
   } else {
     document.getElementById('natTable').innerHTML =
-      '<table><thead><tr><th>标准号 / 文号</th><th>名称</th><th>所属分类</th><th>官方栏目</th><th>状态</th><th>发布/实施日期</th><th>替代/废止旧标准</th><th>原文</th></tr></thead><tbody>' +
+      '<table><thead><tr><th>标准号</th><th>标准 / 法规名称</th><th>所属分类</th><th>来源类别</th><th>状态</th><th>发布/实施日期</th><th>替代/废止旧标准</th><th>原文公告</th></tr></thead><tbody>' +
       slice.map(x =>
         '<tr>' +
         '<td>' + codePill(x.code) + '</td>' +
@@ -1145,7 +1143,10 @@ function renderNational() {
             ? x.replaces.map(c => '<span class="code-pill old" style="margin:2px 3px 2px 0;">' + esc(c) + '</span>').join('')
             : '<span style="color:var(--text-light)">-</span>') +
         '</td>' +
-        '<td><a href="' + esc(x.url) + '" target="_blank" rel="noopener">查看 ↗</a></td>' +
+        '<td style="white-space:nowrap;">' +
+          '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">原文 ↗</a>' +
+          (x.announcementUrl && x.announcementUrl !== x.url ? ' <a href="' + esc(x.announcementUrl) + '" target="_blank" rel="noopener" style="margin-left:6px;font-size:12px;color:var(--text-muted);">公告 ↗</a>' : '') +
+        '</td>' +
         '</tr>'
       ).join('') +
       '</tbody></table>';

@@ -2,55 +2,66 @@
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202612/t20261216_1189611.html": {
     "docNo": "公告 2026年 第52号",
     "implDate": "2027-01-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "HJ 1500-2026",
-        "name": "大气挥发性有机物高值区卫星遥感识别技术指南"
+        "name": "大气挥发性有机物高值区卫星遥感识别技术指南",
+        "isAmendment": false
       },
       {
         "code": "HJ 1501-2026",
-        "name": "扬尘源遥感监测技术规范"
+        "name": "扬尘源遥感监测技术规范",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [],
-    "replacementPairs": [],
-    "summary": "为贯彻《中华人民共和国生态环境法典》，规范大气领域环境问题线索识别，进一步完善非现场执法技术体系，支撑精准科学依法治污，现批准《大气挥发性有机物高值区卫星遥感识别技术指南》《扬尘源遥感监测技术规范》为国家生态环境标准，并予发布。 　　标准名称、编号如下： 　　《大气挥发性有机物高值区卫星遥感识别技术指南》（HJ 1500-2026）； 　　《扬尘源遥感监测技术规范》（HJ 1501-2026）。 　　以上标准自2027年1月1日起实施。 　　标准内容可在生态环境部网站（http://www.mee.gov.cn）查"
+    "replacementPairs": []
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202612/t20261209_1189068.html": {
     "docNo": "公告 2026年 第51号",
     "implDate": "2027-05-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "HJ 1494-2026",
-        "name": "水质 溶解氧的测定 荧光猝灭法"
+        "name": "水质 溶解氧的测定 荧光猝灭法",
+        "isAmendment": false
       },
       {
         "code": "HJ 1495-2026",
-        "name": "水质 电导率的测定 电极法"
+        "name": "水质 电导率的测定 电极法",
+        "isAmendment": false
       },
       {
         "code": "HJ 1496-2026",
-        "name": "水质 草甘膦、草铵膦和氨甲基膦酸的测定 离子色谱-三重四极杆质谱法"
+        "name": "水质 草甘膦、草铵膦和氨甲基膦酸的测定 离子色谱-三重四极杆质谱法",
+        "isAmendment": false
       },
       {
         "code": "HJ 1497.1-2026",
-        "name": "水质 六溴环十二烷和四溴双酚A的测定 液液萃取-同位素稀释/液相色谱-三重四极杆质谱法"
+        "name": "水质 六溴环十二烷和四溴双酚A的测定 液液萃取-同位素稀释/液相色谱-三重四极杆质谱法",
+        "isAmendment": false
       },
       {
         "code": "HJ 1497.2-2026",
-        "name": "土壤和沉积物 六溴环十二烷和四溴双酚A的测定 同位素稀释/液相色谱-三重四极杆质谱法"
+        "name": "土壤和沉积物 六溴环十二烷和四溴双酚A的测定 同位素稀释/液相色谱-三重四极杆质谱法",
+        "isAmendment": false
       },
       {
         "code": "HJ 1498-2026",
-        "name": "环境空气和废气 10种乙酸酯类化合物的测定 固体吸附-溶剂解吸/气相色谱法"
+        "name": "环境空气和废气 10种乙酸酯类化合物的测定 固体吸附-溶剂解吸/气相色谱法",
+        "isAmendment": false
       },
       {
         "code": "HJ 1499-2026",
-        "name": "环境空气 颗粒物（PM10和PM2.5）中有机碳和元素碳的测定 热学-光学校正法"
+        "name": "环境空气 颗粒物（PM10和PM2.5）中有机碳和元素碳的测定 热学-光学校正法",
+        "isAmendment": false
       },
       {
         "code": "HJ 77.3-2026",
-        "name": "固体废物 二噁英类的测定 同位素稀释/高分辨气相色谱-高分辨质谱法"
+        "name": "固体废物 二噁英类的测定 同位素稀释/高分辨气相色谱-高分辨质谱法",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [
@@ -69,16 +80,17 @@
         "replaceType": "废止/被代替",
         "effectiveDate": "2027-05-01"
       }
-    ],
-    "summary": "为贯彻《中华人民共和国生态环境法典》和《生态环境监测条例》等法律法规，规范生态环境监测工作，现批准《水质 溶解氧的测定 荧光猝灭法》等8项标准为国家生态环境标准，并予发布。 　　标准名称、编号如下： 　　一、《水质 溶解氧的测定 荧光猝灭法》（HJ 1494—2026）； 　　二、《水质 电导率的测定 电极法》（HJ 1495—2026）； 　　三、《水质 草甘膦、草铵膦和氨甲基膦酸的测定 离子色谱-三重四极杆质谱法》（HJ 1496—2026）； 　　四、《水质 六溴环十二烷和四溴双酚A的测定 液液萃取-同位素稀"
+    ]
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202612/t20261208_1188971.html": {
     "docNo": "公告 2026年 第50号",
     "implDate": "2028-01-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "GB 3838.1-2026",
-        "name": "饮用水水源地水环境质量标准"
+        "name": "饮用水水源地水环境质量标准",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [
@@ -97,91 +109,104 @@
         "replaceType": "废止/被代替",
         "effectiveDate": "2028-01-01"
       }
-    ],
-    "summary": "为贯彻《中华人民共和国生态环境法典》，加强饮用水水源地环境保护，从源头保障饮水安全，保障公众健康，现批准《饮用水水源地水环境质量标准》为国家生态环境质量标准，并由生态环境部与市场监管总局联合发布。 　　标准的名称、编号如下： 　　《饮用水水源地水环境质量标准》（GB 3838.1-2026）。 　　依据有关法律规定，以上标准具有强制执行效力。 　　以上标准自2028年1月1日起实施。自标准实施之日起，地表水、地下水饮用水水源地的水质要求、监测、评价和管理按照以上标准执行，不再执行《地表水环境质量标准》（GB 383"
+    ]
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202611/t20261105_1185602.html": {
     "docNo": "公告 2026年 第46号",
     "implDate": "2027-07-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "HJ 1493-2026",
-        "name": "非道路移动机械环保信息公开技术规范"
+        "name": "非道路移动机械环保信息公开技术规范",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [],
-    "replacementPairs": [],
-    "summary": "为贯彻《中华人民共和国生态环境法典》，持续改善环境空气质量，加强移动源管理，规范非道路移动机械环保信息公开，现批准《非道路移动机械环保信息公开技术规范》为国家生态环境标准，并予发布。 　　标准名称、编号如下： 　　《非道路移动机械环保信息公开技术规范》（HJ 1493-2026）。 　　本标准自2027年7月1日起实施。 　　标准内容可在生态环境部网站（http://www.mee.gov.cn）查询。 　　特此公告。 　　生态"
+    "replacementPairs": []
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202610/t20261023_1184566.html": {
     "docNo": "公告 2026年 第45号",
     "implDate": "2027-02-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "HJ 1492-2026",
-        "name": "难测试化学物质水生毒性测试技术指南"
+        "name": "难测试化学物质水生毒性测试技术指南",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [],
-    "replacementPairs": [],
-    "summary": "为贯彻《中华人民共和国生态环境法典》，规范难测试化学物质水生毒性测试工作，加强化学物质污染风险评估和管控，进一步建立健全新污染物协同治理和环境风险管控体系，现批准《难测试化学物质水生毒性测试技术指南》为国家生态环境标准，并予发布。 　　标准名称、编号如下： 　　《难测试化学物质水生毒性测试技术指南》（HJ 1492-2026）。 　　本标准自2027年2月1日起实施。 　　标准内容可在生态环境部网站（http://www.mee.gov.cn）查询。 　　特此公告。 　　生态"
+    "replacementPairs": []
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202610/t20261009_1175819.html": {
     "docNo": "公告 2026年 第43号",
     "implDate": "2027-01-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "GB 48334-2026",
-        "name": "城市轨道交通噪声排放标准（第一阶段）"
+        "name": "城市轨道交通噪声排放标准（第一阶段）",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [],
-    "replacementPairs": [],
-    "summary": "为贯彻《中华人民共和国生态环境法典》，防治城市轨道交通噪声污染，改善声环境质量，现批准《城市轨道交通噪声排放标准（第一阶段）》为国家噪声排放标准，并由生态环境部与国家市场监管总局联合发布。 　　标准的名称、编号如下： 　　《城市轨道交通噪声排放标准（第一阶段）》（GB 48334-2026）。 　　依据有关法律规定，以上标准具有强制执行效力。 　　以上标准自2027年1月1日起实施。标准内容可在生态环境部网站（http://www.mee.gov.cn）查询。 　　特此公告。 　　生态"
+    "replacementPairs": []
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202608/t20260831_1164716.html": {
     "docNo": "公告 2026年 第41号",
     "implDate": "2027-01-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "HJ 1483-2026",
-        "name": "环境空气和废气挥发性有机物便携式气相色谱仪技术要求"
+        "name": "环境空气和废气挥发性有机物便携式气相色谱仪技术要求",
+        "isAmendment": false
       },
       {
         "code": "HJ 1484-2026",
-        "name": "水质 11种金属元素的测定 在线预处理/电感耦合等离子体质谱法"
+        "name": "水质 11种金属元素的测定 在线预处理/电感耦合等离子体质谱法",
+        "isAmendment": false
       },
       {
         "code": "HJ 1485-2026",
-        "name": "水质 6种邻苯二甲酸酯类化合物的测定 气相色谱法"
+        "name": "水质 6种邻苯二甲酸酯类化合物的测定 气相色谱法",
+        "isAmendment": false
       },
       {
         "code": "HJ 1486-2026",
-        "name": "水质 26种有机氯农药的测定 液液萃取/气相色谱法"
+        "name": "水质 26种有机氯农药的测定 液液萃取/气相色谱法",
+        "isAmendment": false
       },
       {
         "code": "HJ 1487-2026",
-        "name": "水质 11种氨基甲酸酯类农药的测定 柱后衍生-高效液相色谱法"
+        "name": "水质 11种氨基甲酸酯类农药的测定 柱后衍生-高效液相色谱法",
+        "isAmendment": false
       },
       {
         "code": "HJ 1488-2026",
-        "name": "水质 8种酰胺类农药的测定 气相色谱-质谱法"
+        "name": "水质 8种酰胺类农药的测定 气相色谱-质谱法",
+        "isAmendment": false
       },
       {
         "code": "HJ 1489-2026",
-        "name": "环境空气 11种恶臭污染物的测定 罐采样-预浓缩/气相色谱-质谱法"
+        "name": "环境空气 11种恶臭污染物的测定 罐采样-预浓缩/气相色谱-质谱法",
+        "isAmendment": false
       },
       {
         "code": "HJ 1490.1-2026",
-        "name": "固定污染源废气 铜、镍、镉的测定 火焰原子吸收分光光度法"
+        "name": "固定污染源废气 铜、镍、镉的测定 火焰原子吸收分光光度法",
+        "isAmendment": false
       },
       {
         "code": "HJ 1490.2-2026",
-        "name": "固定污染源废气 铜、镍、镉的测定 石墨炉原子吸收分光光度法"
+        "name": "固定污染源废气 铜、镍、镉的测定 石墨炉原子吸收分光光度法",
+        "isAmendment": false
       },
       {
         "code": "HJ 1491-2026",
-        "name": "土壤和沉积物 铜、铅、铬、镉、镍元素总量的测定 石墨炉原子吸收分光光度法"
+        "name": "土壤和沉积物 铜、铅、铬、镉、镍元素总量的测定 石墨炉原子吸收分光光度法",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [
@@ -239,62 +264,70 @@
         "replaceType": "废止/被代替",
         "effectiveDate": "2027-01-01"
       }
-    ],
-    "summary": "为贯彻《中华人民共和国生态环境法典》和《生态环境监测条例》等法律法规，规范生态环境监测工作，现批准《环境空气和废气挥发性有机物便携式气相色谱仪技术要求》等10项标准为国家生态环境标准，并予发布。 　　标准名称、编号如下： 　　一、《环境空气和废气挥发性有机物便携式气相色谱仪技术要求》（HJ 1483-2026）； 　　二、《水质 11种金属元素的测定 在线预处理/电感耦合等离子体质谱法》（HJ 1484-2026）； 　　三、《水质 6种邻苯二甲酸酯类化合物的测定 气相色谱法》（HJ 1485-2026）； 　　四"
+    ]
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202608/t20260807_1163728.html": {
     "docNo": "公告 2026年 第36号",
     "implDate": "2026-09-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "HJ 1481-2026",
-        "name": "海洋倾倒区选划技术导则"
+        "name": "海洋倾倒区选划技术导则",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [],
-    "replacementPairs": [],
-    "summary": "为贯彻《中华人民共和国生态环境法典》，落实科学、合理、经济、安全的海洋倾倒区选划原则，合理利用海洋空间，指导和规范海洋倾倒区选划工作，现批准《海洋倾倒区选划技术导则》为国家生态环境标准，并予发布。 　　标准名称、编号如下： 　　《海洋倾倒区选划技术导则》（HJ 1481—2026）。 　　标准自2026年9月1日起实施。 　　标准内容可在生态环境部网站（http://www.mee.gov.cn）查询。 　　特此公告。 　　生态"
+    "replacementPairs": []
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202609/t20260903_1164991.html": {
     "docNo": "公告 2026年 第39号",
     "implDate": "2027-01-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "HJ 953.1-2026",
-        "name": "排污许可证申请与核发技术规范 火电"
+        "name": "排污许可证申请与核发技术规范 火电",
+        "isAmendment": false
       },
       {
         "code": "HJ 953.2-2026",
-        "name": "排污许可证申请与核发技术规范 锅炉"
+        "name": "排污许可证申请与核发技术规范 锅炉",
+        "isAmendment": false
       },
       {
         "code": "HJ 1482-2026",
-        "name": "排污许可证申请与核发技术规范 造纸和纸制品业"
+        "name": "排污许可证申请与核发技术规范 造纸和纸制品业",
+        "isAmendment": false
       },
       {
         "code": "HJ 846-2026",
-        "name": "排污许可证申请与核发技术规范 钢铁工业"
+        "name": "排污许可证申请与核发技术规范 钢铁工业",
+        "isAmendment": false
       },
       {
         "code": "HJ 853-2026",
-        "name": "排污许可证申请与核发技术规范 石化工业"
+        "name": "排污许可证申请与核发技术规范 石化工业",
+        "isAmendment": false
       },
       {
         "code": "HJ 971-2026",
-        "name": "排污许可证申请与核发技术规范 汽车制造业"
+        "name": "排污许可证申请与核发技术规范 汽车制造业",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [],
-    "replacementPairs": [],
-    "summary": "为贯彻《中华人民共和国生态环境法典》和《排污许可管理条例》，指导和规范有关行业排污许可证申请与核发，现批准《排污许可证申请与核发技术规范 火电》等6项标准为国家生态环境标准，并予发布。 　　标准名称、编号如下： 　　一、《排污许可证申请与核发技术规范 火电》（HJ 953.1-2026）。 　　二、《排污许可证申请与核发技术规范 锅炉》（HJ 953.2-2026）。 　　三、《排污许可证申请与核发技术规范 造纸和纸制品业》（HJ 1482-2026）。 　　四、《排污许可证申请与核发技术规范 钢铁工业》（HJ 8"
+    "replacementPairs": []
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202609/t20260917_1166667.html": {
     "docNo": "公告 2026年 第35号",
     "implDate": "2026-09-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "HJ 180-2026",
-        "name": "汽车大气污染物和温室气体排放测算方法（交通量法）"
+        "name": "汽车大气污染物和温室气体排放测算方法（交通量法）",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [
@@ -313,29 +346,31 @@
         "replaceType": "废止/被代替",
         "effectiveDate": "2026-09-01"
       }
-    ],
-    "summary": "为贯彻《中华人民共和国生态环境法典》，持续改善环境空气质量，加强移动源管理，规范汽车大气污染物和温室气体排放测算，现批准《汽车大气污染物和温室气体排放测算方法（交通量法）》为国家生态环境标准，并予发布。 　　标准名称、编号如下： 　　《汽车大气污染物和温室气体排放测算方法（交通量法）》（HJ 180-2026）。 　　以上标准自2026年9月1日起实施。自标准实施之日起，《城市机动车排放空气污染测算方法》（HJ/T 180-2005）废止。 　　标准内容可在生态环境部网站（http://www.mee.gov.cn"
+    ]
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202607/t20260727_1162843.html": {
     "docNo": "公告 2026年 第34号",
     "implDate": "2026-10-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "HJ 1480-2026",
-        "name": "排污单位自行监测视频监控系统建设与联网技术要求"
+        "name": "排污单位自行监测视频监控系统建设与联网技术要求",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [],
-    "replacementPairs": [],
-    "summary": "为贯彻《中华人民共和国生态环境法典》和《生态环境监测条例》等法律法规，规范生态环境监测工作，现批准《排污单位自行监测视频监控系统建设与联网技术要求》为国家生态环境标准，并予发布。 　　标准名称、编号如下： 　　《排污单位自行监测视频监控系统建设与联网技术要求》（HJ 1480-2026）。 　　以上标准自2026年10月1日起实施。标准内容可在生态环境部网站（http://www.mee.gov.cn）查询。 　　特此公告。 　　生态"
+    "replacementPairs": []
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202607/t20260730_1163200.html": {
     "docNo": "公告 2026年 第33号",
     "implDate": "2026-09-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "GB 14569.1-2026",
-        "name": "低水平放射性废物固化体性能要求 水泥固化体"
+        "name": "低水平放射性废物固化体性能要求 水泥固化体",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [
@@ -354,55 +389,59 @@
         "replaceType": "废止/被代替",
         "effectiveDate": "2026-09-01"
       }
-    ],
-    "summary": "为贯彻《中华人民共和国生态环境法典》《中华人民共和国核安全法》，防治放射性污染，改善环境质量，保护人体健康,现批准《低水平放射性废物固化体性能要求 水泥固化体》为国家放射性污染防治标准，并由生态环境部与市场监管总局联合发布。 　　标准的名称、编号如下： 　　《低水平放射性废物固化体性能要求 水泥固化体》（GB 14569.1—2026）。 　　依据有关法律规定，以上标准具有强制执行效力。 　　以上标准自2026年9月1日起实施。自标准实施之日起，《低、中水平放性废物固化体性能要求 水泥固化体》（GB 14569.1"
+    ]
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202607/t20260720_1162228.html": {
     "docNo": "公告 2026年 第32号",
     "implDate": "2026-08-15",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "HJ 1479-2026",
-        "name": "生态环境影响评价技术导则 核技术利用项目退役"
+        "name": "生态环境影响评价技术导则 核技术利用项目退役",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [],
-    "replacementPairs": [],
-    "summary": "为贯彻实施《中华人民共和国生态环境法典》，规范核技术利用项目退役生态环境影响评价工作，现批准《生态环境影响评价技术导则 核技术利用项目退役》为国家生态环境标准，并予发布。 　　标准名称、编号如下： 　　《生态环境影响评价技术导则 核技术利用项目退役》（HJ 1479-2026）。 　　本标准自2026年8月15日起实施。 　　标准内容可在生态环境部网站（www.mee.gov.cn）查询。 　　特此公告。 　　生态"
+    "replacementPairs": []
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202607/t20260710_1161396.html": {
     "docNo": "公告 2026年 第28号",
     "implDate": "2026-09-01",
+    "isAmendment": true,
     "publishedStandards": [
       {
         "code": "GB 18466-2005",
-        "name": "医疗机构水污染物排放标准"
+        "name": "医疗机构水污染物排放标准（修改单）",
+        "isAmendment": true
       }
     ],
     "abolishedStandards": [],
-    "replacementPairs": [],
-    "summary": "为贯彻《中华人民共和国生态环境法典》，防治水污染，改善生态环境质量，现批准国家污染物排放标准《医疗机构水污染物排放标准》（GB 18466-2005）修改单，并由生态环境部与市场监管总局联合发布。 　　依据有关法律规定，以上标准修改单具有强制执行效力。 　　新、扩、改医疗机构及重大疫情防控期间具有隔离功能或应急医疗服务功能的“平急两用”公共基础设施自2026年9月1日起实施以上标准修改单；现有医疗机构及重大疫情防控期间具有隔离功能或应急医疗服务功能的“平急两用”公共基础设施自2028年9月1日起实施以上标准修改单。"
+    "replacementPairs": []
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202606/t20260622_1159962.html": {
     "docNo": "公告 2026年 第31号",
     "implDate": "2026-08-15",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "HJ 1478-2026",
-        "name": "重点监管单位土壤和地下水污染隐患排查整治技术指南"
+        "name": "重点监管单位土壤和地下水污染隐患排查整治技术指南",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [],
-    "replacementPairs": [],
-    "summary": "为贯彻落实《中华人民共和国生态环境法典》相关规定，进一步规范土壤污染重点监管单位土壤、地下水污染隐患排查整治工作，现批准《重点监管单位土壤和地下水污染隐患排查整治技术指南》为国家生态环境标准，并予发布。 　　标准名称、编号如下： 　　《重点监管单位土壤和地下水污染隐患排查整治技术指南》（HJ 1478—2026） 　　以上标准自2026年8月15日起实施。自本标准实施之日起，《关于发布〈重点监管单位土壤污染隐患排查指南（试行）〉的公告》（公告〔2021〕1号）废止。 　　以上标准内容可在生态环境部网站（http:/"
+    "replacementPairs": []
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202607/t20260703_1160905.html": {
     "docNo": "公告 2026年 第30号",
     "implDate": "2027-07-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "GB 8840-2026",
-        "name": "船舶排气烟度限值及测量方法"
+        "name": "船舶排气烟度限值及测量方法",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [
@@ -421,24 +460,27 @@
         "replaceType": "废止/被代替",
         "effectiveDate": "2027-07-01"
       }
-    ],
-    "summary": "为贯彻《中华人民共和国生态环境法典》，防治在用船舶对环境的污染，改善空气质量，现批准《船舶排气烟度限值及测量方法》为国家大气污染物排放标准，并由生态环境部与市场监管总局联合发布。 　　标准的名称、编号如下： 　　《船舶排气烟度限值及测量方法》（GB 8840—2026）。 　　依据有关法律规定，以上标准具有强制执行效力。 　　以上标准自2027年7月1日起实施。自标准实施之日起，《船用柴油机排气烟度限值》（GB 8840－2009）废止。 　　以上标准内容可在生态环境部网站（http://www.mee.gov.c"
+    ]
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202606/t20260629_1160477.html": {
     "docNo": "公告 2026年 第29号",
     "implDate": "2028-01-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "GB 47946-2026",
-        "name": "丹江口库区及上游主要水污染物（总锑、总钼等）排放控制标准（试行）"
+        "name": "丹江口库区及上游主要水污染物（总锑、总钼等）排放控制标准（试行）",
+        "isAmendment": false
       },
       {
         "code": "GB 47945-2026",
-        "name": "赤水河流域水污染物排放标准"
+        "name": "赤水河流域水污染物排放标准",
+        "isAmendment": false
       },
       {
         "code": "GB 4287-2026",
-        "name": "纺织工业水污染物排放标准"
+        "name": "纺织工业水污染物排放标准",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [
@@ -496,156 +538,150 @@
         "replaceType": "废止/被代替",
         "effectiveDate": "2028-01-01"
       }
-    ],
-    "summary": "为贯彻《中华人民共和国生态环境法典》，防治水污染，改善生态环境质量，现批准《丹江口库区及上游主要水污染物（总锑、总钼等）排放控制标准（试行）》等3项标准为国家水污染物排放标准，并由生态环境部与市场监管总局联合发布。 　　标准的名称、编号如下： 　　一、《丹江口库区及上游主要水污染物（总锑、总钼等）排放控制标准（试行）》（GB 47946-2026）； 　　二、《赤水河流域水污染物排放标准》（GB 47945-2026）； 　　三、《纺织工业水污染物排放标准》（GB 4287-2026）。 　　依据有关法律规定，以上"
+    ]
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202606/t20260611_1159121.html": {
     "docNo": "公告 2026年 第26号",
     "implDate": "2026-09-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "HJ 1477-2026",
-        "name": "轻型汽车实际道路行驶排放测试方法"
+        "name": "轻型汽车实际道路行驶排放测试方法",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [],
-    "replacementPairs": [],
-    "summary": "为贯彻《中华人民共和国生态环境法典》，持续改善环境空气质量，加强移动源管理，规范轻型汽车实际道路行驶排放测试，现批准《轻型汽车实际道路行驶排放测试方法》为国家生态环境标准，并予发布。 　　标准名称、编号如下： 　　《轻型汽车实际道路行驶排放测试方法》（HJ 1477-2026） 　　以上标准自2026年9月1日起实施。 　　标准内容可在生态环境部网站（http://www.mee.gov.cn）查询。 　　特此公告。 　　生态"
+    "replacementPairs": []
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202605/t20260522_1155078.html": {
     "docNo": "公告 2026年 第22号",
     "implDate": "2026-08-15",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "HJ 1470-2026",
-        "name": "水质 六价铬的测定 柱后衍生-离子色谱法"
+        "name": "水质 六价铬的测定 柱后衍生-离子色谱法",
+        "isAmendment": false
       },
       {
         "code": "HJ 1471-2026",
-        "name": "水质 11种脂肪族二元酸酯类化合物的测定 气相色谱-质谱法"
+        "name": "水质 11种脂肪族二元酸酯类化合物的测定 气相色谱-质谱法",
+        "isAmendment": false
       },
       {
         "code": "HJ 1472-2026",
-        "name": "水质 9种微囊藻毒素的测定 液相色谱-三重四极杆质谱法"
+        "name": "水质 9种微囊藻毒素的测定 液相色谱-三重四极杆质谱法",
+        "isAmendment": false
       },
       {
         "code": "HJ 1473-2026",
-        "name": "固定污染源废气二氧化硫、氮氧化物和二氧化碳便携式红外吸收仪技术要求及检测方法"
+        "name": "固定污染源废气二氧化硫、氮氧化物和二氧化碳便携式红外吸收仪技术要求及检测方法",
+        "isAmendment": false
       },
       {
         "code": "HJ 1474-2026",
-        "name": "土壤和沉积物 35种有机磷农药的测定 气相色谱法"
+        "name": "土壤和沉积物 35种有机磷农药的测定 气相色谱法",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [],
-    "replacementPairs": [],
-    "summary": "为贯彻《中华人民共和国生态环境法典》和《生态环境监测条例》等法律法规，规范生态环境监测工作，现批准《水质 六价铬的测定 柱后衍生-离子色谱法》等5项标准为国家生态环境标准，并予发布。 　　标准名称、编号如下。 　　一、《水质 六价铬的测定 柱后衍生-离子色谱法》（HJ 1470-2026） 　　二、《水质 11种脂肪族二元酸酯类化合物的测定 气相色谱-质谱法》（HJ 1471-2026） 　　三、《水质 9种微囊藻毒素的测定 液相色谱-三重四极杆质谱法》（HJ 1472-2026） 　　四、《固定污染源废气二氧化硫"
+    "replacementPairs": []
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202605/t20260518_1153755.html": {
     "docNo": "公告 2026年 第21号",
     "implDate": "2026-09-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "HJ 1468-2026",
-        "name": "基于环境DNA的内陆水体外来入侵水生动物调查与分布评估技术指南"
+        "name": "基于环境DNA的内陆水体外来入侵水生动物调查与分布评估技术指南",
+        "isAmendment": false
       },
       {
         "code": "HJ 1469-2026",
-        "name": "转基因植物环境释放对其野生近缘种影响的评估技术规范（试行）"
+        "name": "转基因植物环境释放对其野生近缘种影响的评估技术规范（试行）",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [],
-    "replacementPairs": [],
-    "summary": "为贯彻《中华人民共和国生态环境法典》《中华人民共和国生物安全法》等法律法规，落实《外来入侵物种管理办法》《中国生物多样性保护战略与行动计划（2023—2030年）》等要求，切实履行我部在生物多样性保护和生物安全管理等方面的监管职责，健全外来入侵物种和转基因物种监管相关标准体系，现批准《基于环境DNA的内陆水体外来入侵水生动物调查与分布评估技术指南》等两项标准为国家生态环境标准，并予公布。 　　标准名称、编号如下： 　　一、《基于环境DNA的内陆水体外来入侵水生动物调查与分布评估技术指南》（HJ 1468-2026）"
+    "replacementPairs": []
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202604/t20260430_1150676.html": {
     "docNo": "公告 2026年 第20号",
     "implDate": "2026-05-01",
+    "isAmendment": true,
     "publishedStandards": [
       {
         "code": "GB 18352.6-2016",
-        "name": "轻型汽车污染物排放限值及测量方法（中国第六阶段）"
+        "name": "轻型汽车污染物排放限值及测量方法（中国第六阶段）（修改单）",
+        "isAmendment": true
       },
       {
         "code": "GB 17691-2018",
-        "name": "重型柴油车污染物排放限值及测量方法（中国第六阶段）"
+        "name": "重型柴油车污染物排放限值及测量方法（中国第六阶段）（修改单）",
+        "isAmendment": true
       }
     ],
     "abolishedStandards": [],
-    "replacementPairs": [],
-    "summary": "为贯彻《中华人民共和国环境保护法》《中华人民共和国大气污染防治法》，防治大气污染，改善生态环境质量，现批准《轻型汽车污染物排放限值及测量方法（中国第六阶段）》（GB 18352.6-2016）、《重型柴油车污染物排放限值及测量方法（中国第六阶段）》（GB 17691-2018）两项修改单为国家大气污染物排放标准修改单，并由生态环境部与市场监管总局联合发布。 　　依据有关法律规定，以上标准修改单具有强制执行效力。 　　以上标准修改单自2026年5月1日起实施。修改单内容可在生态环境部网站（http://www.mee"
+    "replacementPairs": []
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202605/t20260514_1152268.html": {
     "docNo": "公告 2026年 第18号",
     "implDate": "2026-09-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "HJ 1467-2026",
-        "name": "流域水生态环境质量标准制订技术导则"
+        "name": "流域水生态环境质量标准制订技术导则",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [],
-    "replacementPairs": [],
-    "summary": "为贯彻《中华人民共和国生态环境法典》《中华人民共和国长江保护法》《中华人民共和国黄河保护法》，指导和规范流域水生态环境质量标准的制修订工作，现批准《流域水生态环境质量标准制订技术导则》为国家生态环境标准，并予发布。 　　标准名称、编号如下： 　　《流域水生态环境质量标准制订技术导则》（HJ 1467-2026） 　　以上标准自2026年9月1日起实施。 　　以上标准内容可在生态环境部网站（http://www.mee.gov.cn）查询。 　　特此公告。 　　生态"
+    "replacementPairs": []
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202606/t20260611_1159120.html": {
     "docNo": "公告 2026年 第17号",
     "implDate": "2026-09-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "HJ 945.4-2026",
-        "name": "工业园区污水集中处理设施水污染物排放标准制订技术导则"
+        "name": "工业园区污水集中处理设施水污染物排放标准制订技术导则",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [],
-    "replacementPairs": [],
-    "summary": "为贯彻《中华人民共和国生态环境法典》等法律法规，指导和规范工业园区污水集中处理设施水污染物排放标准的制修订工作，现批准《工业园区污水集中处理设施水污染物排放标准制订技术导则》为国家生态环境标准，并予发布。 　　标准名称、编号如下： 　　《工业园区污水集中处理设施水污染物排放标准制订技术导则》（HJ 945.4—2026）。 　　本标准自2026年9月1日起实施。 　　标准内容可在生态环境部网站（www.mee.gov.cn）查询。 　　特此公告。 　　生态"
+    "replacementPairs": []
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202603/t20260324_1147645.html": {
     "docNo": "公告 2026年 第15号",
     "implDate": "2027-01-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "HJ 1466-2026",
-        "name": "海洋倾倒在线监控技术规范"
+        "name": "海洋倾倒在线监控技术规范",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [],
-    "replacementPairs": [],
-    "summary": "为贯彻《中华人民共和国生态环境法典》，加强海洋倾倒活动非现场监管，明确海洋倾倒在线监控技术要求，规范海洋倾倒在线监控设备的安装使用与数据传输等，现批准《海洋倾倒在线监控技术规范》为国家生态环境标准，并予发布。 　　标准名称、编号如下： 　　《海洋倾倒在线监控技术规范》（HJ 1466－2026）。 　　标准自2027年1月1日起实施。 　　标准内容可在生态环境部网站（http://www.mee.gov.cn）查询。 　　特此公告。 　　生态"
-  },
-  "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202602/t20260228_1145097.html": {
-    "docNo": "公告 2026年 第12号",
-    "implDate": "2029-01-01",
-    "publishedStandards": [
-      {
-        "code": "HJ 274-2026",
-        "name": "生态工业园区建设标准"
-      },
-      {
-        "code": "HJ 274-2015",
-        "name": "国家生态工业示范园区标准"
-      },
-      {
-        "code": "HJ/T 409-2007",
-        "name": "生态工业园区建设规划编制指南"
-      }
-    ],
-    "abolishedStandards": [],
-    "replacementPairs": [],
-    "summary": "现批准《生态工业园区建设标准》为国家生态环境标准，并予发布。 　　标准名称、编号如下： 　　《生态工业园区建设标准》（HJ 274—2026） 　　新批准建设的生态文明建设示范区（生态工业园区）自2026年3月1日起，已批准建设和已命名的生态文明建设示范区（生态工业园区）自2029年1月1日起实施本标准。自本标准实施之日起，《国家生态工业示范园区标准》（HJ 274—2015）、《生态工业园区建设规划编制指南》（HJ/T 409—2007）废止。 　　标准内容可在生态环境部网站（http://www.mee.gov"
+    "replacementPairs": []
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202602/t20260228_1145098.html": {
     "docNo": "公告 2026年 第10号",
     "implDate": "2026-06-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "HJ 166-2026",
-        "name": "土壤环境监测技术规范"
+        "name": "土壤环境监测技术规范",
+        "isAmendment": false
       },
       {
         "code": "HJ 93-2026",
-        "name": "环境空气颗粒物（PM10和PM2.5）采样器技术要求及检测方法"
+        "name": "环境空气颗粒物（PM10和PM2.5）采样器技术要求及检测方法",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [
@@ -677,20 +713,22 @@
         "replaceType": "废止/被代替",
         "effectiveDate": "2026-06-01"
       }
-    ],
-    "summary": "为贯彻《中华人民共和国环境保护法》《中华人民共和国大气污染防治法》《中华人民共和国土壤污染防治法》等法律法规，规范生态环境监测工作，现批准《土壤环境监测技术规范》等2项标准为国家生态环境标准，并予发布。 　　标准名称、编号如下。 　　一、《土壤环境监测技术规范》（HJ 166—2026） 　　二、《环境空气颗粒物（PM10和PM2.5）采样器技术要求及检测方法》（HJ 93—2026） 　　以上标准自2026年6月1日起实施。自标准实施之日起，《土壤环境监测技术规范》（HJ/T 166—2004）和《环境空气颗粒物"
+    ]
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202602/t20260224_1144403.html": {
     "docNo": "公告 2026年 第14号",
     "implDate": "2026-03-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "HJ 633-2026",
-        "name": "环境空气质量指数（AQI）技术规定"
+        "name": "环境空气质量指数（AQI）技术规定",
+        "isAmendment": false
       },
       {
         "code": "HJ 663-2026",
-        "name": "环境空气质量评价技术规范"
+        "name": "环境空气质量评价技术规范",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [
@@ -722,16 +760,17 @@
         "replaceType": "废止/被代替",
         "effectiveDate": "2026-03-01"
       }
-    ],
-    "summary": "为贯彻《中华人民共和国环境保护法》和《中华人民共和国大气污染防治法》，保护和改善生态环境，保障公众健康，向公众提供健康指引，规范环境空气质量监测和评价工作，现批准《环境空气质量指数（AQI）技术规定》《环境空气质量评价技术规范》两项标准为国家生态环境标准，并予发布。 　　标准名称、编号如下： 　　一、《环境空气质量指数（AQI）技术规定》（HJ 633—2026） 　　二、《环境空气质量评价技术规范》（HJ 663—2026） 　　以上标准自2026年3月1日起实施。自标准实施之日起，《环境空气质量指数（AQI）技"
+    ]
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202602/t20260224_1144401.html": {
     "docNo": "公告 2026年 第13号",
     "implDate": "2026-03-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "GB 3095-2026",
-        "name": "环境空气质量标准"
+        "name": "环境空气质量标准",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [
@@ -750,20 +789,22 @@
         "replaceType": "废止/被代替",
         "effectiveDate": "2026-03-01"
       }
-    ],
-    "summary": "为贯彻《中华人民共和国环境保护法》和《中华人民共和国大气污染防治法》，保护和改善生态环境，保障公众健康，现批准《环境空气质量标准》为国家生态环境质量标准，并由生态环境部与市场监管总局联合发布。 　　标准的名称、编号如下： 　　《环境空气质量标准》（GB 3095—2026）。 　　依据有关法律规定，以上标准具有强制执行效力。 　　以上标准自2026年3月1日起实施。自以上标准实施之日起，《环境空气质量标准》（GB 3095—2012）及其修改单废止。 　　以上标准内容可在生态环境部网站（http://www.mee"
+    ]
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202604/t20260420_1149702.html": {
     "docNo": "公告 2026年 第11号",
     "implDate": "2029-01-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "GB 14622-2026",
-        "name": "摩托车污染物排放限值及测量方法（中国第五阶段）"
+        "name": "摩托车污染物排放限值及测量方法（中国第五阶段）",
+        "isAmendment": false
       },
       {
         "code": "GB 4569-2026",
-        "name": "摩托车噪声限值及测量方法（中国第三阶段）"
+        "name": "摩托车噪声限值及测量方法（中国第三阶段）",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [
@@ -821,20 +862,711 @@
         "replaceType": "废止/被代替",
         "effectiveDate": "2029-01-01"
       }
-    ],
-    "summary": "为贯彻《中华人民共和国生态环境法典》，加强摩托车污染物和噪声的排放控制，改善生态环境质量，现批准《摩托车污染物排放限值及测量方法（中国第五阶段）》等两项标准为国家污染物排放标准，并由生态环境部与市场监管总局联合发布。 　　标准的名称、编号如下： 　　一、《摩托车污染物排放限值及测量方法（中国第五阶段）》（GB 14622—2026）； 　　二、《摩托车噪声限值及测量方法（中国第三阶段）》（GB 4569—2026）。 　　依据有关法律规定，以上标准具有强制执行效力。 　　以上标准自2029年1月1日起实施。自标准实"
+    ]
   },
   "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202604/t20260407_1148316.html": {
     "docNo": "公告 2026年 第9号",
     "implDate": "2026-06-01",
+    "isAmendment": false,
     "publishedStandards": [
       {
         "code": "HJ 1465-2026",
-        "name": "环境影响评价技术导则 核设施退役环境影响报告书（表）的格式和内容"
+        "name": "环境影响评价技术导则 核设施退役环境影响报告书（表）的格式和内容",
+        "isAmendment": false
       }
     ],
     "abolishedStandards": [],
-    "replacementPairs": [],
-    "summary": "为贯彻《中华人民共和国环境保护法》《中华人民共和国核安全法》《中华人民共和国环境影响评价法》《中华人民共和国放射性污染防治法》和《建设项目环境保护管理条例》，规范核设施退役项目环境影响评价工作，现批准《环境影响评价技术导则 核设施退役环境影响报告书（表）的格式和内容》为国家生态环境标准，并予发布。 　　标准名称、编号如下： 　　《环境影响评价技术导则 核设施退役环境影响报告书（表）的格式和内容》（HJ 1465-2026）。 　　本标准自2026年6月1日起实施。 　　标准内容可在生态环境部网站（http://ww"
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202601/t20260127_1142731.html": {
+    "docNo": "公告 2026年 第6号",
+    "implDate": "2026-07-01",
+    "isAmendment": false,
+    "publishedStandards": [
+      {
+        "code": "HJ 1461-2026",
+        "name": "石油天然气开采业固体废物污染控制技术规范（试行）",
+        "isAmendment": false
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202602/t20260204_1143632.html": {
+    "docNo": "公告 2026年 第5号",
+    "implDate": "2026-03-01",
+    "isAmendment": false,
+    "publishedStandards": [
+      {
+        "code": "HJ 1462-2026",
+        "name": "建筑垃圾污染控制技术规范",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 1463-2026",
+        "name": "废光伏设备回收处理污染控制技术规范",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 527-2026",
+        "name": "废弃电器电子产品处理污染控制技术规范",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 1464-2026",
+        "name": "矿区历史遗留固体废物污染隐患排查评估技术规范（试行）",
+        "isAmendment": false
+      }
+    ],
+    "abolishedStandards": [
+      {
+        "code": "HJ 527-2010",
+        "name": "废弃电器电子产品处理污染控制技术规范",
+        "isPartial": false
+      }
+    ],
+    "replacementPairs": [
+      {
+        "oldCode": "HJ 527-2010",
+        "oldName": "废弃电器电子产品处理污染控制技术规范",
+        "newCode": "HJ 527-2026",
+        "newName": "废弃电器电子产品处理污染控制技术规范",
+        "replaceType": "废止/被代替",
+        "effectiveDate": "2026-03-01"
+      }
+    ]
+  },
+  "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202602/t20260205_1143714.html": {
+    "docNo": "公告 2026年 第8号",
+    "implDate": "2026-05-01",
+    "isAmendment": false,
+    "publishedStandards": [
+      {
+        "code": "HJ 1445-2026",
+        "name": "水质 高锰酸盐指数的测定 草酸钠还原酸性滴定法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 1446-2026",
+        "name": "水质 高锰酸盐指数的测定 草酸钠还原碱性滴定法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 1447-2026",
+        "name": "水质 高锰酸盐指数的测定 碘化钾还原碱性滴定法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 1448-2026",
+        "name": "水质 氨氮的测定 纳氏试剂-便携式光度法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 1449-2026",
+        "name": "水质 氨氮的测定 水杨酸-便携式光度法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 1450-2026",
+        "name": "水质 六价铬的测定 二苯碳酰二肼-便携式光度法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 1451-2026",
+        "name": "水质 银的测定 石墨炉原子吸收分光光度法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 1452-2026",
+        "name": "水质 铝的测定 石墨炉原子吸收分光光度法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 1453-2026",
+        "name": "水质 铜、铅、镉、镍、铬的测定 石墨炉原子吸收分光光度法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 1454-2026",
+        "name": "水质 2,4-二氯酚、2,4,6-三氯酚、五氯酚和双酚A的测定 直接进样/高效液相色谱-三重四极杆质谱法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 1455-2026",
+        "name": "水质 急性毒性的测定 斑马鱼法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 1456-2026",
+        "name": "水质 急性毒性的测定 大型溞活动抑制法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 1457-2026",
+        "name": "固定污染源废气 低浓度颗粒物的测定 便携式β射线法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 1458-2026",
+        "name": "固定污染源废气 30种挥发性有机物的测定 气袋采样/便携式气相色谱-质谱法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 1459-2026",
+        "name": "土壤和沉积物 硫化物的测定 碘量法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 1460-2026",
+        "name": "固体废物 氰化物的测定 硝酸银滴定法",
+        "isAmendment": false
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202602/t20260203_1143529.html": {
+    "docNo": "公告 2026年 第7号",
+    "implDate": "2026-08-01",
+    "isAmendment": false,
+    "publishedStandards": [
+      {
+        "code": "HJ 1443-2026",
+        "name": "水质 银的测定 火焰原子吸收分光光度法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 1444-2026",
+        "name": "环境空气 10种含硫化合物的测定 罐采样-预浓缩/气相色谱法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 629-2026",
+        "name": "固定污染源废气 二氧化硫的测定 便携式非分散红外吸收法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 37-2026",
+        "name": "固定污染源废气 乙腈和丙烯腈的测定 活性炭吸附/溶剂解吸-气相色谱法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 34-2026",
+        "name": "固定污染源废气 氯乙烯和丙烯醛的测定 气袋采样/气相色谱法",
+        "isAmendment": false
+      }
+    ],
+    "abolishedStandards": [
+      {
+        "code": "HJ 629-2011",
+        "name": "固定污染源废气 二氧化硫的测定 非分散红外吸收法",
+        "isPartial": false
+      },
+      {
+        "code": "HJ/T 37-1999",
+        "name": "固定污染源排气中丙烯腈的测定 气相色谱法",
+        "isPartial": false
+      },
+      {
+        "code": "HJ/T 34-1999",
+        "name": "固定污染源排气中氯乙烯的测定 气相色谱法",
+        "isPartial": false
+      },
+      {
+        "code": "HJ/T 36-1999",
+        "name": "固定污染源排气中丙烯醛的测定 气相色谱法",
+        "isPartial": false
+      }
+    ],
+    "replacementPairs": [
+      {
+        "oldCode": "HJ 629-2011",
+        "oldName": "固定污染源废气 二氧化硫的测定 非分散红外吸收法",
+        "newCode": "HJ 629-2026",
+        "newName": "固定污染源废气 二氧化硫的测定 便携式非分散红外吸收法",
+        "replaceType": "废止/被代替",
+        "effectiveDate": "2026-08-01"
+      },
+      {
+        "oldCode": "HJ/T 37-1999",
+        "oldName": "固定污染源排气中丙烯腈的测定 气相色谱法",
+        "newCode": "HJ 37-2026",
+        "newName": "固定污染源废气 乙腈和丙烯腈的测定 活性炭吸附/溶剂解吸-气相色谱法",
+        "replaceType": "废止/被代替",
+        "effectiveDate": "2026-08-01"
+      },
+      {
+        "oldCode": "HJ/T 34-1999",
+        "oldName": "固定污染源排气中氯乙烯的测定 气相色谱法",
+        "newCode": "HJ 34-2026",
+        "newName": "固定污染源废气 氯乙烯和丙烯醛的测定 气袋采样/气相色谱法",
+        "replaceType": "废止/被代替",
+        "effectiveDate": "2026-08-01"
+      },
+      {
+        "oldCode": "HJ/T 36-1999",
+        "oldName": "固定污染源排气中丙烯醛的测定 气相色谱法",
+        "newCode": "HJ 1443-2026、HJ 1444-2026、HJ 629-2026、HJ 37-2026、HJ 34-2026",
+        "newName": "",
+        "replaceType": "废止/被代替",
+        "effectiveDate": "2026-08-01"
+      }
+    ]
+  },
+  "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202602/t20260213_1144129.html": {
+    "docNo": "公告 2026年 第4号",
+    "implDate": "2026-04-15",
+    "isAmendment": false,
+    "publishedStandards": [
+      {
+        "code": "HJ 1439-2026",
+        "name": "固定污染源废气气态汞自动监测系统技术要求及检测方法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 1440-2026",
+        "name": "固定污染源废气苯系物气相色谱-氢火焰离子化检测器法自动监测系统技术要求及检测方法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 1441-2026",
+        "name": "固定污染源废气二噁英类自动采样系统技术要求及检测方法",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 1442-2026",
+        "name": "固定污染源废气颗粒物（PM10和PM2.5）稀释通道采样技术规范",
+        "isAmendment": false
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202410/t20241031_1091663.html": {
+    "docNo": "公告 2024年 第25号",
+    "implDate": "2024-12-01",
+    "isAmendment": true,
+    "publishedStandards": [
+      {
+        "code": "GB 19430-2013",
+        "name": "柠檬酸工业水污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 25461-2010",
+        "name": "淀粉工业水污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 25462-2010",
+        "name": "酵母工业水污染物排放标准（修改单）",
+        "isAmendment": true
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202406/t20240611_1075417.html": {
+    "docNo": "公告 2024年 第17号",
+    "implDate": "2024-07-01",
+    "isAmendment": true,
+    "publishedStandards": [
+      {
+        "code": "GB 31570-2015",
+        "name": "石油炼制工业污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 31571-2015",
+        "name": "石油化学工业污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 31572-2015",
+        "name": "合成树脂工业污染物排放标准（修改单）",
+        "isAmendment": true
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202302/t20230224_1017497.html": {
+    "docNo": "公告 2023年 第5号",
+    "implDate": "2023-07-01",
+    "isAmendment": true,
+    "publishedStandards": [
+      {
+        "code": "GB 15562.2-1995",
+        "name": "环境保护图形标志—固体废物贮存（处置）场（修改单）",
+        "isAmendment": true
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202012/t20201231_815612.html": {
+    "docNo": "公告 2020年 第74号",
+    "implDate": "2021-04-01",
+    "isAmendment": true,
+    "publishedStandards": [
+      {
+        "code": "GB 20891-2014",
+        "name": "非道路移动机械用柴油机排气污染物排放限值及测量方法（中国第三、四阶段）（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 20950- 2020",
+        "name": "储油库大气污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 20951- 2020",
+        "name": "油品运输大气污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 20952- 2020",
+        "name": "加油站大气污染物排放标准（修改单）",
+        "isAmendment": true
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202012/t20201225_814844.html": {
+    "docNo": "公告 2020年 第71号",
+    "implDate": "2021-01-01",
+    "isAmendment": true,
+    "publishedStandards": [
+      {
+        "code": "GB 31573-2015",
+        "name": "无机化学工业污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 39726 -2020",
+        "name": "铸造工业大气污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 39727 -2020",
+        "name": "农药制造工业大气污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 39728 -2020",
+        "name": "陆上石油天然气开采工业大气污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 29620-2013",
+        "name": "砖瓦工业大气污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 28662-2012",
+        "name": "钢铁烧结、球团工业大气污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 28665-2012",
+        "name": "轧钢工业大气污染物排放标准（修改单）",
+        "isAmendment": true
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202012/t20201223_814469.html": {
+    "docNo": "公告 2020年 第68号",
+    "implDate": "2021-07-01",
+    "isAmendment": true,
+    "publishedStandards": [
+      {
+        "code": "GB 25466-2010",
+        "name": "铅、锌工业污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 39731-2020",
+        "name": "电子工业水污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 30770-2014",
+        "name": "锡、锑、汞工业污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 26132-2010",
+        "name": "硫酸工业污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 15580-2011",
+        "name": "磷肥工业水污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 13456-2012",
+        "name": "钢铁工业水污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 27631-2011",
+        "name": "发酵酒精和白酒工业水污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 19821-2005",
+        "name": "啤酒工业污染物排放标准（修改单）",
+        "isAmendment": true
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/201912/t20191230_753329.html": {
+    "docNo": "公告 2019年 第56号",
+    "implDate": "2020-01-01",
+    "isAmendment": true,
+    "publishedStandards": [
+      {
+        "code": "GB 18485-2014",
+        "name": "生活垃圾焚烧污染控制标准（修改单）",
+        "isAmendment": true
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/gkml/hbb/bgth/201608/t20160809_362069.htm": {
+    "docNo": "",
+    "implDate": "",
+    "isAmendment": true,
+    "publishedStandards": [
+      {
+        "code": "GB 16171-2012",
+        "name": "炼焦化学工业污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "HJ 484-2009",
+        "name": "水质氰化物的测定容量法和分光光度法（修改单）",
+        "isAmendment": true
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/gkml/hbb/bh/201604/t20160414_335164.htm": {
+    "docNo": "",
+    "implDate": "",
+    "isAmendment": true,
+    "publishedStandards": [
+      {
+        "code": "GB 16171-2012",
+        "name": "炼焦化学工业污染物排放标准（修改单）",
+        "isAmendment": true
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/gkml/hbb/bh/201512/t20151228_320576.htm": {
+    "docNo": "",
+    "implDate": "",
+    "isAmendment": true,
+    "publishedStandards": [
+      {
+        "code": "GB 13271-2014",
+        "name": "锅炉大气污染物排放标准（修改单）",
+        "isAmendment": true
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/gkml/hbb/bgg/201504/t20150407_298669.htm": {
+    "docNo": "公告 2015年 第19号",
+    "implDate": "",
+    "isAmendment": true,
+    "publishedStandards": [
+      {
+        "code": "GB 4287-2012",
+        "name": "纺织染整工业水污染物排放标准（修改单）",
+        "isAmendment": true
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/gkml/hbb/bgg/201412/t20141218_293181.htm": {
+    "docNo": "公告 2014年 第83号",
+    "implDate": "",
+    "isAmendment": true,
+    "publishedStandards": [
+      {
+        "code": "GB 25464-2010",
+        "name": "陶瓷工业污染物排放标准（修改单）",
+        "isAmendment": true
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/gkml/hbb/bh/201408/t20140825_288203.htm": {
+    "docNo": "",
+    "implDate": "",
+    "isAmendment": true,
+    "publishedStandards": [
+      {
+        "code": "GB 13223-2011",
+        "name": "火电厂大气污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 13271-2014",
+        "name": "锅炉大气污染物排放标准（修改单）",
+        "isAmendment": true
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/gkml/hbb/bh/201408/t20140807_287561.htm": {
+    "docNo": "",
+    "implDate": "",
+    "isAmendment": true,
+    "publishedStandards": [
+      {
+        "code": "GB 30484-2013",
+        "name": "电池工业污染物排放标准（修改单）",
+        "isAmendment": true
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/gkml/hbb/bh/201407/t20140702_278138.htm": {
+    "docNo": "",
+    "implDate": "",
+    "isAmendment": true,
+    "publishedStandards": [
+      {
+        "code": "GB 13223-2011",
+        "name": "火电厂大气污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 13271-2014",
+        "name": "锅炉大气污染物排放标准（修改单）",
+        "isAmendment": true
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/gkml/hbb/bh/201401/t20140115_266438.htm": {
+    "docNo": "",
+    "implDate": "",
+    "isAmendment": true,
+    "publishedStandards": [
+      {
+        "code": "GB 13458-2001",
+        "name": "合成氨工业水污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 13458-2013",
+        "name": "合成氨工业水污染物排放标准（修改单）",
+        "isAmendment": true
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/gkml/hbb/bgth/201312/t20131230_265803.htm": {
+    "docNo": "",
+    "implDate": "",
+    "isAmendment": true,
+    "publishedStandards": [],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/gkml/hbb/bh/201312/t20131224_265459.htm": {
+    "docNo": "",
+    "implDate": "",
+    "isAmendment": true,
+    "publishedStandards": [
+      {
+        "code": "GB 28662-2012",
+        "name": "钢铁烧结、球团工业大气污染物排放标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 9078-1996",
+        "name": "工业炉窑大气污染物排放标准（修改单）",
+        "isAmendment": true
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/gkml/hbb/bgg/201306/t20130619_254068.htm": {
+    "docNo": "公告 2013年 第36号",
+    "implDate": "",
+    "isAmendment": true,
+    "publishedStandards": [
+      {
+        "code": "GB 18599-2001",
+        "name": "一般工业固体废物贮存、处置场污染控制标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 18597-2001",
+        "name": "危险废物贮存污染控制标准（修改单）",
+        "isAmendment": true
+      },
+      {
+        "code": "GB 18598-2001",
+        "name": "危险废物填埋污染控制标准（修改单）",
+        "isAmendment": true
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/gkml/hbb/bh/201302/t20130227_248575.htm": {
+    "docNo": "",
+    "implDate": "",
+    "isAmendment": true,
+    "publishedStandards": [],
+    "abolishedStandards": [],
+    "replacementPairs": []
+  },
+  "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202602/t20260228_1145097.html": {
+    "docNo": "公告 2026年 第12号",
+    "implDate": "2029-01-01",
+    "isAmendment": false,
+    "publishedStandards": [
+      {
+        "code": "HJ 274-2026",
+        "name": "生态工业园区建设标准",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ 274-2015",
+        "name": "国家生态工业示范园区标准",
+        "isAmendment": false
+      },
+      {
+        "code": "HJ/T 409-2007",
+        "name": "生态工业园区建设规划编制指南",
+        "isAmendment": false
+      }
+    ],
+    "abolishedStandards": [],
+    "replacementPairs": []
   }
 }
