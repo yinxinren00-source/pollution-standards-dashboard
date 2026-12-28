@@ -435,6 +435,13 @@ export function buildDashboardHtml(payload) {
             <option value="国家">国家标准/法规</option>
             <option value="地方">地方标准（31省）</option>
           </select>
+          <select class="select" id="catActNature" onchange="state.catActPage=1;renderCatActive()">
+            <option value="">全部标准性质</option>
+            <option value="监测与运维规范">监测与运维规范</option>
+            <option value="污染物排放标准">污染物排放标准</option>
+            <option value="环境质量标准">环境质量标准</option>
+            <option value="管理规范与法规">管理规范与法规</option>
+          </select>
           <select class="select" id="catActStatus" onchange="state.catActPage=1;renderCatActive()">
             <option value="">全部状态</option>
             <option value="现行">现行</option>
@@ -513,6 +520,13 @@ export function buildDashboardHtml(payload) {
         <select class="select" id="natCat" onchange="state.natPage=1;renderNational()">
           <option value="">全部大类</option>
         </select>
+        <select class="select" id="natNature" onchange="state.natPage=1;renderNational()">
+          <option value="">全部标准性质</option>
+          <option value="监测与运维规范">监测与运维规范</option>
+          <option value="污染物排放标准">污染物排放标准</option>
+          <option value="环境质量标准">环境质量标准</option>
+          <option value="管理规范与法规">管理规范与法规</option>
+        </select>
         <select class="select" id="natSection" onchange="state.natPage=1;renderNational()">
           <option value="">全部官方栏目</option>
         </select>
@@ -550,6 +564,9 @@ export function buildDashboardHtml(payload) {
         </div>
       </div>
       <div class="card-body">
+        <div class="notice-box" style="margin-bottom:12px;">
+          <b>地方标准数据口径说明：</b>本专区收录数据来自国家标准委「全国地方标准信息服务平台（dbba.sacinfo.org.cn）」覆盖全国 31 省市区的<b>已备案正式及已废止地方标准</b>；不含各省尚未备案的<b>地方征求意见稿</b>，如需查阅某省地方征求意见稿，请点击下方对应省份后直达该省生态环境厅（局）官网。
+        </div>
         <div class="region-grid" id="regionGrid"></div>
         <div class="prov-banner" id="provBanner"></div>
       </div>
@@ -634,6 +651,14 @@ export function buildDashboardHtml(payload) {
       <div class="card-body no-pad"><div class="table-wrap" id="officialPortalsTable"></div></div>
     </div>
   </section>
+
+  <!-- 底部数据口径与合规核验声明 -->
+  <footer style="margin-top:24px;padding:14px 18px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);font-size:12.5px;color:var(--text-muted);line-height:1.7;">
+    <b>数据口径与合规核验声明：</b>
+    ① <b>数据来源</b>：国家标准、修改单、征求意见稿与法律法规均采自中华人民共和国生态环境部官网（mee.gov.cn）；全国 31 省地方标准采自国家标准委全国地方标准信息服务平台（dbba.sacinfo.org.cn）。
+    ② <b>覆盖范围</b>：生态环境部监测方法文本库覆盖 2014 年至今官网全量记录，并辅以 2014 年前高频现行经典基础国标/行标；已正式发布新标准的征求意见稿自动下架，存在已生效新版或标题注明的废止标准自动标记为「已废止」。
+    ③ <b>权威依据提示</b>：本看板用于标准动态追踪、预警与辅助检索，正式项目验收、排污许可执行、环境监测报告出具及执法合规依据，请务必点击每条右侧「原文公告」以官方正式文本为准。
+  </footer>
 </main>
 
 <!-- 帮助弹窗 -->
@@ -762,6 +787,7 @@ function getCategoryData(catId) {
     .map(x => ({
       scope: '国家',
       sourceLabel: x.section,
+      stdNature: x.stdNature || '管理规范与法规',
       code: x.code || '官方暂未编号',
       codes: x.codes || [],
       title: x.title,
@@ -769,6 +795,9 @@ function getCategoryData(catId) {
       date: x.implDate || x.publishDate || '',
       dateNote: x.implDate ? '施:' + x.implDate : (x.publishDate ? '发:' + x.publishDate : '-'),
       replaces: x.replaces || [],
+      amendments: x.amendments || [],
+      replacedBy: x.replacedBy || '',
+      abolishNote: x.abolishNote || '',
       announcementUrl: x.announcementUrl || '',
       url: x.url,
     }));
@@ -778,6 +807,7 @@ function getCategoryData(catId) {
     .map(x => ({
       scope: '地方',
       sourceLabel: x.province,
+      stdNature: x.stdNature || '污染物排放标准',
       code: x.code || '官方暂未编号',
       codes: [x.code],
       title: x.title,
@@ -785,6 +815,9 @@ function getCategoryData(catId) {
       date: x.issueDate || x.implDate || '',
       dateNote: x.implDate ? '施:' + x.implDate : (x.issueDate ? '发:' + x.issueDate : '-'),
       replaces: [],
+      amendments: [],
+      replacedBy: '',
+      abolishNote: '',
       searchExtra: x.province,
       url: x.url,
     }));
@@ -909,13 +942,32 @@ function getFilteredCatActive() {
   const cd = getCategoryData(state.activeCat);
   const kw = (document.getElementById('catActSearch').value || '').trim().toLowerCase();
   const scope = document.getElementById('catActScope').value;
+  const nature = document.getElementById('catActNature').value;
   const st = document.getElementById('catActStatus').value;
   return cd.activeList.filter(x => {
     if (scope && x.scope !== scope) return false;
+    if (nature && x.stdNature !== nature) return false;
     if (st && x.status !== st) return false;
     if (kw && !matchesQuery(kw, x.code + ' ' + x.title + ' ' + x.sourceLabel + ' ' + (x.codes || []).join(' '))) return false;
     return true;
   });
+}
+
+function renderAmendmentsAndNotes(x) {
+  let html = '';
+  if (x.amendments && x.amendments.length) {
+    html += '<div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:5px;">' +
+      x.amendments.map(a =>
+        '<a class="badge badge-warn" style="text-decoration:none;" href="' + esc(a.url) + '" target="_blank" rel="noopener" title="' + esc(a.title) + '">⚠️ 含有效修改单' + (a.implDate ? '(' + esc(a.implDate) + '实施)' : '') + ' ↗</a>'
+      ).join('') +
+    '</div>';
+  }
+  if (x.replacedBy && x.status !== '已废止') {
+    html += '<div style="margin-top:4px;"><span class="badge badge-info">🔔 将由 ' + esc(x.replacedBy) + '</span></div>';
+  } else if (x.abolishNote && x.status !== '已废止') {
+    html += '<div style="margin-top:4px;"><span class="badge badge-warn">⏳ ' + esc(x.abolishNote) + '</span></div>';
+  }
+  return html;
 }
 
 function renderCatActive() {
@@ -929,13 +981,15 @@ function renderCatActive() {
     document.getElementById('catActTable').innerHTML = '<div class="empty-state">当前条件下暂无匹配的现行标准</div>';
   } else {
     document.getElementById('catActTable').innerHTML =
-      '<table><thead><tr><th>标准号</th><th>标准 / 规范名称</th><th>级别与来源</th><th>状态</th><th>实施 / 发布日期</th><th>官方原文</th></tr></thead><tbody>' +
+      '<table><thead><tr><th>标准号</th><th>标准 / 规范名称</th><th>标准性质</th><th>级别与来源</th><th>状态</th><th>实施 / 发布日期</th><th>官方原文</th></tr></thead><tbody>' +
       slice.map(x =>
         '<tr>' +
         '<td>' + codePill(x.code) + '</td>' +
         '<td><b>' + esc(x.title) + '</b>' +
+          renderAmendmentsAndNotes(x) +
           (x.replaces && x.replaces.length ? '<div style="margin-top:4px;font-size:12px;color:var(--text-muted);">代替：' + x.replaces.map(c => '<span class="code-pill old" style="font-size:11px;margin-right:4px;">' + esc(c) + '</span>').join('') + '</div>' : '') +
         '</td>' +
+        '<td><span class="tag">' + esc(x.stdNature || '-') + '</span></td>' +
         '<td><span class="tag ' + (x.scope === '国家' ? 'nat' : 'loc') + '">' + esc(x.scope + ' · ' + x.sourceLabel) + '</span></td>' +
         '<td>' + statusBadge(x.status) + '</td>' +
         '<td class="date-cell">' + esc(x.dateNote) + '</td>' +
@@ -1107,12 +1161,14 @@ function exportCatRepCsv() {
 function getFilteredNational() {
   const kw = (document.getElementById('natSearch').value || '').trim().toLowerCase();
   const cat = document.getElementById('natCat').value;
+  const nature = document.getElementById('natNature').value;
   const sec = document.getElementById('natSection').value;
   const st = document.getElementById('natStatus').value;
   const hasRep = document.getElementById('natHasReplace').checked;
 
   return DATA.national.filter(x => {
     if (cat && !(x.fiveCategories || []).includes(cat)) return false;
+    if (nature && x.stdNature !== nature) return false;
     if (sec && x.section !== sec) return false;
     if (st && x.status !== st) return false;
     if (hasRep && !(x.replaces && x.replaces.length)) return false;
@@ -1142,13 +1198,13 @@ function renderNational() {
     document.getElementById('natTable').innerHTML = '<div class="empty-state">未检索到匹配的国家标准或法规</div>';
   } else {
     document.getElementById('natTable').innerHTML =
-      '<table><thead><tr><th>标准号</th><th>标准 / 法规名称</th><th>所属分类</th><th>来源类别</th><th>状态</th><th>发布/实施日期</th><th>替代/废止旧标准</th><th>原文公告</th></tr></thead><tbody>' +
+      '<table><thead><tr><th>标准号</th><th>标准 / 法规名称</th><th>标准性质</th><th>所属分类</th><th>状态</th><th>发布/实施日期</th><th>替代/废止旧标准</th><th>原文公告</th></tr></thead><tbody>' +
       slice.map(x =>
         '<tr>' +
-        '<td>' + codePill(x.code) + '</td>' +
-        '<td><b>' + esc(x.title) + '</b></td>' +
+        '<td>' + codePill(x.code, x.status === '已废止' ? 'old' : '') + '</td>' +
+        '<td><b>' + esc(x.title) + '</b>' + renderAmendmentsAndNotes(x) + '</td>' +
+        '<td><span class="tag">' + esc(x.stdNature || x.section) + '</span></td>' +
         '<td>' + renderCatBadges(x.fiveCategories) + '</td>' +
-        '<td><span class="tag">' + esc(x.section) + '</span></td>' +
         '<td>' + statusBadge(x.status) + '</td>' +
         '<td class="date-cell">' +
           (x.publishDate ? '发: ' + esc(x.publishDate) + '<br/>' : '') +
@@ -1157,7 +1213,7 @@ function renderNational() {
         '<td>' +
           ((x.replaces && x.replaces.length)
             ? x.replaces.map(c => '<span class="code-pill old" style="margin:2px 3px 2px 0;">' + esc(c) + '</span>').join('')
-            : '<span style="color:var(--text-light)">-</span>') +
+            : (x.replacedBy && x.status === '已废止' ? '<span style="font-size:12px;color:var(--danger);">已被 ' + esc(x.replacedBy) + ' 代替</span>' : '<span style="color:var(--text-light)">-</span>')) +
         '</td>' +
         '<td style="white-space:nowrap;">' +
           '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">原文 ↗</a>' +

@@ -1,15 +1,30 @@
 {
-  "description": "2014年以前发布但目前仍广泛执行的经典现行国家基础标准（生态环境部官网列表分页仅展示2014年后记录时自动补全，若官方发布新版替代将自动识别并标为已废止）",
+  "description": "2014年以前发布但监测与环保合规一线高频执行的经典国家基础标准（官网列表分页仅展示2014年后记录时自动补入；与官方废止替代库实时联动，若官方发布新版替代将自动标记为已废止）",
   "items": [
     { "code": "GB 16297-1996", "title": "大气污染物综合排放标准", "section": "固定源大气排放标准", "implDate": "1997-01-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqgdwrywrwpfbz/" },
+    { "code": "GB 13223-2011", "title": "火电厂大气污染物排放标准", "section": "固定源大气排放标准", "implDate": "2012-01-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqgdwrywrwpfbz/" },
+    { "code": "GB 14554-93", "title": "恶臭污染物排放标准", "section": "固定源大气排放标准", "implDate": "1994-01-15", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqgdwrywrwpfbz/" },
     { "code": "GB 8978-1996", "title": "污水综合排放标准", "section": "水污染物排放标准", "implDate": "1998-01-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/" },
     { "code": "GB 18918-2002", "title": "城镇污水处理厂污染物排放标准", "section": "水污染物排放标准", "implDate": "2003-07-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/" },
-    { "code": "GB/T 16157-1996", "title": "固定污染源排气中颗粒物测定与气态污染物采样方法", "section": "环境监测方法与规范", "implDate": "1997-01-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/" },
+    { "code": "GB 12348-2008", "title": "工业企业厂界环境噪声排放标准", "section": "环境噪声排放标准", "implDate": "2008-10-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/wlhj/hjzspfbz/" },
+    { "code": "GB/T 16157-1996", "title": "固定污染源排气中颗粒物测定与气态污染物采样方法", "section": "环境监测方法与规范", "implDate": "1997-01-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/", "knownAmendments": [{ "title": "GB/T 16157-1996 修改单（2017年）", "implDate": "2018-03-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzxgjs/" }] },
     { "code": "HJ/T 397-2007", "title": "固定源废气监测技术规范", "section": "环境监测方法与规范", "implDate": "2008-03-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/" },
+    { "code": "HJ 629-2011", "title": "固定污染源废气 二氧化硫的测定 非分散红外吸收法", "section": "环境监测方法与规范", "implDate": "2012-06-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/" },
+    { "code": "HJ/T 56-2000", "title": "固定污染源排气中二氧化硫的测定 碘量法", "section": "环境监测方法与规范", "implDate": "2001-03-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/" },
     { "code": "HJ 193-2013", "title": "环境空气气态污染物（SO2、NO2、O3、CO）连续自动监测系统安装和验收技术规范", "section": "环境监测方法与规范", "implDate": "2013-08-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/" },
     { "code": "HJ 655-2013", "title": "环境空气颗粒物（PM10和PM2.5）连续自动监测系统安装和验收技术规范", "section": "环境监测方法与规范", "implDate": "2013-08-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/" },
+    { "code": "HJ 535-2009", "title": "水质 氨氮的测定 纳氏试剂分光光度法", "section": "环境监测方法与规范", "implDate": "2010-04-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/" },
+    { "code": "HJ 536-2009", "title": "水质 氨氮的测定 水杨酸分光光度法", "section": "环境监测方法与规范", "implDate": "2010-04-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/" },
+    { "code": "HJ 636-2012", "title": "水质 总氮的测定 碱性过硫酸钾消解紫外分光光度法", "section": "环境监测方法与规范", "implDate": "2012-06-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/" },
+    { "code": "GB 11893-89", "title": "水质 总磷的测定 钼酸铵分光光度法", "section": "环境监测方法与规范", "implDate": "1990-07-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/" },
+    { "code": "HJ 505-2009", "title": "水质 五日生化需氧量（BOD5）的测定 稀释与接种法", "section": "环境监测方法与规范", "implDate": "2009-12-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/" },
+    { "code": "GB 11901-89", "title": "水质 悬浮物的测定 重量法", "section": "环境监测方法与规范", "implDate": "1990-07-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/" },
+    { "code": "HJ 506-2009", "title": "水质 溶解氧的测定 电化学探头法", "section": "环境监测方法与规范", "implDate": "2009-12-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/" },
+    { "code": "HJ 501-2009", "title": "水质 总有机碳的测定 燃烧氧化-非分散红外吸收法", "section": "环境监测方法与规范", "implDate": "2009-12-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/" },
+    { "code": "HJ 493-2009", "title": "水质 样品的保存和管理技术规定", "section": "环境监测方法与规范", "implDate": "2009-11-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/" },
+    { "code": "HJ 494-2009", "title": "水质 采样技术指导", "section": "环境监测方法与规范", "implDate": "2009-11-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/" },
+    { "code": "HJ 495-2009", "title": "水质 采样方案设计技术指导", "section": "环境监测方法与规范", "implDate": "2009-11-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/" },
     { "code": "HJ/T 373-2007", "title": "固定污染源监测质量保证与质量控制技术规范（试行）", "section": "环境监测方法与规范", "implDate": "2008-01-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/" },
-    { "code": "HJ 630-2011", "title": "环境监测质量管理技术导则", "section": "环境监测方法与规范", "implDate": "2011-11-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/" },
-    { "code": "GB 12348-2008", "title": "工业企业厂界环境噪声排放标准", "section": "环境噪声排放标准", "implDate": "2008-10-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/wlhj/hjzspfbz/" }
+    { "code": "HJ 630-2011", "title": "环境监测质量管理技术导则", "section": "环境监测方法与规范", "implDate": "2011-11-01", "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/" }
   ]
 }

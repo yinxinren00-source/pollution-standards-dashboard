@@ -92,6 +92,7 @@ export function normalizeCode(code) {
   return String(code)
     .trim()
     .replace(/[—–－−]/g, '-')
+    .replace(/\s*-\s*/g, '-')
     .replace(/\s+/g, ' ')
     .replace(
       /^(HJ|GB|DB\d{2})(\/T)?\s*(\d)/i,
@@ -207,7 +208,8 @@ function parseCnDate(str) {
  */
 export function cleanDraftName(raw) {
   let s = String(raw || '').replace(/\s+/g, ' ').trim();
-  // 去掉开头的序号，如 "2." / "1、"
+  // 去掉开头的 “附件：1.” / “附件1.” / “2.” / “1、”
+  s = s.replace(/^附件\s*[:：]?\s*/i, '').trim();
   s = s.replace(/^\d+\s*[.、．]\s*/, '').trim();
   // 去掉 “关于公开征求...意见的通知/的函” 外壳
   s = s.replace(/^关于(?:公开)?征求(?:国家生态环境标准)?/, '');
@@ -217,14 +219,59 @@ export function cleanDraftName(raw) {
   if (innerPub) {
     s = `${innerPub[1].trim()}${innerPub[2].trim()}`;
   }
-  // 去掉最外层成对书名号
   if (s.startsWith('《') && s.endsWith('》')) {
     s = s.slice(1, -1).trim();
   }
   s = s.replace(/^《/, '').replace(/》$/, '').trim();
-  // 标准化空格（如 SO 2 -> SO2, NO X -> NOX）
   s = s.replace(/SO\s+2/gi, 'SO2').replace(/NO\s+[Xx]/g, 'NOX').replace(/PM\s+10/gi, 'PM10').replace(/PM\s+2\.5/gi, 'PM2.5');
   return s;
+}
+
+/**
+ * 解析标准自身标题中的官方废止声明（如“（已废止）”、“（自2023年1月1日起废止）”、“（2026年9月1日起废止）”）
+ */
+export function parseTitleAbolition(title = '', todayStr = '') {
+  const today = todayStr || new Date().toISOString().slice(0, 10);
+  const s = String(title || '');
+  if (/[（(]\s*(?:已废止|已停止实施|废止)\s*[）)]/.test(s)) {
+    return { isAbolished: true, abolishDate: '', abolishNote: '官方标题标注已废止' };
+  }
+  const m = s.match(/[（(]\s*自?\s*(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日\s*起\s*(?:废止|停止实施)\s*[）)]/);
+  if (m) {
+    const dt = `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+    if (dt <= today) {
+      return { isAbolished: true, abolishDate: dt, abolishNote: `${dt}起已废止` };
+    }
+    return { isAbolished: false, abolishDate: dt, abolishNote: `将于 ${dt} 起废止` };
+  }
+  return { isAbolished: false, abolishDate: '', abolishNote: '' };
+}
+
+/**
+ * 标准性质精准打标（监测与运维规范 / 污染物排放标准 / 环境质量标准 / 管理规范与法规）
+ */
+export function classifyStandardNature(title = '', section = '') {
+  const s = `${title} ${section}`;
+  if (section === '大气环境质量标准' || section === '水环境质量标准' || /环境质量标准|空气质量标准|声环境质量标准/.test(title)) {
+    return '环境质量标准';
+  }
+  if (
+    section === '固定源大气排放标准' ||
+    section === '水污染物排放标准' ||
+    section === '环境噪声排放标准' ||
+    /污染物排放标准|污染物排放限值|排放控制标准|无组织排放控制标准|排放限值及测量方法/.test(title)
+  ) {
+    return '污染物排放标准';
+  }
+  if (
+    section === '环境监测方法与规范' ||
+    /的测定|采样方法|采样技术|监测技术规范|监测系统|连续监测|自动监测|在线监测|自行监测|监测方法|监测导则|监测指南|监测点位|数据传输技术要求|视频监控系统|标记规则|防范篡改|质量保证|质量控制|遥感识别|遥感监测|来源解析|检测方法|测定方法|分析方法/.test(
+      s
+    )
+  ) {
+    return '监测与运维规范';
+  }
+  return '管理规范与法规';
 }
 
 /**
@@ -383,11 +430,11 @@ export function parseConsultationDetail(html, fallbackTitle = '') {
     const itemCodes = extractOfficialCodesOrPartial(cleaned);
     const codes = itemCodes.length ? itemCodes : fallbackCodes;
 
-    // 去掉标题里已经提取到标准号列的冗余括号标准号以及残留书名号，保持标准名称清爽
+    // 去掉标题里已经提取到标准号列的冗余括号标准号（含“修订HJ808-2016”）以及残留书名号
     let pureTitle = cleaned;
     if (itemCodes.length) {
       pureTitle = pureTitle
-        .replace(/[（(]\s*(?:HJ|GB|DB\d{2})(?:\/T)?\s*\d+(?:\.\d+)?\s*[—–－\-]\s*(?:19|20)\d{2}\s*[）)]/gi, '')
+        .replace(/[（(]\s*(?:修订|代替)?\s*(?:HJ|GB|DB\d{2})(?:\/T)?\s*\d+(?:\.\d+)?\s*[—–－\-]\s*(?:19|20)\d{2}\s*[）)]/gi, '')
         .replace(/\s+/g, ' ')
         .trim();
     }
@@ -549,8 +596,10 @@ export function classifyFiveCategories(text = '', section = '') {
 
 export function classifyDomain(text = '', section = '') {
   const fiveCategories = classifyFiveCategories(text, section);
+  const stdNature = classifyStandardNature(text, section);
   return {
     fiveCategories,
+    stdNature,
     tags: [...fiveCategories],
     isPollutionCore: fiveCategories.some(c => c !== '其他'),
   };

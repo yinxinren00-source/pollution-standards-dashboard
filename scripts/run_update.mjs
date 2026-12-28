@@ -87,7 +87,7 @@ async function main() {
   for (const c of classicCfg.items || []) {
     const norm = normalizeCode(c.code);
     if (!norm || existingCodes.has(norm)) continue;
-    const { fiveCategories, tags, isPollutionCore } = classifyDomain(`${c.title} ${norm}`, c.section);
+    const { fiveCategories, stdNature, tags, isPollutionCore } = classifyDomain(`${c.title} ${norm}`, c.section);
     classicExtras.push({
       id: `mee-classic-${norm}`,
       section: c.section,
@@ -98,8 +98,10 @@ async function main() {
       implDate: c.implDate || '',
       status: fullAbolishedSet.has(norm) ? '已废止' : '现行',
       isAmendment: false,
+      amendments: c.knownAmendments || [],
       replaces: [],
       fiveCategories,
+      stdNature,
       tags,
       isPollutionCore,
       url: c.url,

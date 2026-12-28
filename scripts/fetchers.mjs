@@ -2,6 +2,7 @@ import {
   classifyDomain,
   classifyFiveCategories,
   computeStandardStatus,
+  extractBaseCode,
   extractOfficialCodesOrPartial,
   filterActiveConsultations,
   normalizeCode,
@@ -9,6 +10,7 @@ import {
   parseAnnouncementDetail,
   parseConsultationDetail,
   parseStandardTitle,
+  parseTitleAbolition,
 } from './parser.mjs';
 
 const HEADERS = {
@@ -306,12 +308,13 @@ export async function fetchMeeAll(
       if (src.group === 'national_std') {
         for (const it of rawItems) {
           const parsed = parseStandardTitle(it.title);
-          const { fiveCategories, tags, isPollutionCore } = classifyDomain(
+          const { fiveCategories, stdNature, tags, isPollutionCore } = classifyDomain(
             `${parsed.name} ${parsed.code}`,
             src.label
           );
           const implDate = it.date;
-          const status = computeStandardStatus(implDate, '', today);
+          const titleAb = parseTitleAbolition(parsed.name, today);
+          const status = titleAb.isAbolished ? '已废止' : computeStandardStatus(implDate, '', today);
           upsertNationalStandard({
             id: parsed.code ? `mee-code-${normalizeCode(parsed.code)}` : `mee-std-${it.url}`,
             section: src.label,
@@ -321,11 +324,13 @@ export async function fetchMeeAll(
             publishDate: '',
             implDate,
             status,
+            abolishNote: titleAb.abolishNote || '',
             isAmendment: /修改单/.test(parsed.name),
             docNo: '',
             replaces: parsed.replaces,
             replaceType: parsed.replaceType,
             fiveCategories,
+            stdNature,
             tags,
             isPollutionCore,
             url: it.url,
@@ -374,7 +379,7 @@ export async function fetchMeeAll(
             unpackedCount++;
             const isAmend = Boolean(std.isAmendment || src.group === 'amendment');
             const secLabel = isAmend ? '标准修改单' : '最新标准发布';
-            const { fiveCategories, tags, isPollutionCore } = classifyDomain(
+            const { fiveCategories, stdNature, tags, isPollutionCore } = classifyDomain(
               `${std.name} ${std.code}`,
               secLabel
             );
@@ -400,6 +405,7 @@ export async function fetchMeeAll(
               announcementTitle: it.title,
               announcementUrl: it.url,
               fiveCategories,
+              stdNature,
               tags,
               isPollutionCore,
               url: it.url,
@@ -488,7 +494,9 @@ export async function fetchMeeAll(
         }
       } else if (src.group === 'law') {
         for (const it of rawItems) {
-          const { fiveCategories, tags, isPollutionCore } = classifyDomain(it.title, '法律法规');
+          // 过滤行政法规栏目中混入的“关于废止部分规范性文件的公告”类非法规公告
+          if (/^关于废止/.test(it.title)) continue;
+          const { fiveCategories, stdNature, tags, isPollutionCore } = classifyDomain(it.title, '法律法规');
           nationalUnindexed.push({
             id: `mee-${src.key}-${it.url}`,
             section: src.label,
@@ -501,6 +509,7 @@ export async function fetchMeeAll(
             isAmendment: false,
             replaces: [],
             fiveCategories,
+            stdNature,
             tags,
             isPollutionCore,
             url: it.url,
@@ -520,7 +529,7 @@ export async function fetchMeeAll(
     }
   }
 
-  // 根据全量替代/废止对照表，自动标出已经被新版全量替代且新版已生效的旧标准（状态标为“已废止”，不混在现行标准中）
+  // 1) 根据全量替代/废止对照表建立旧标准废止映射
   const fullReplacedBy = new Map();
   for (const rep of replacements) {
     if (/部分/.test(rep.replaceType || '')) continue;
@@ -531,19 +540,87 @@ export async function fetchMeeAll(
     }
   }
 
-  const national = [...nationalByCode.values(), ...nationalUnindexed]
+  const rawNational = [...nationalByCode.values(), ...nationalUnindexed];
+
+  // 2) 建立「同基础标准号最新版本」索引（例如 GB 13271-2014 已生效，则 GB 13271-2001 必已废止！）
+  const extractYr = c => {
+    const m = String(c || '').match(/-(19\d{2}|20\d{2}|\d{2})$/);
+    if (!m) return 0;
+    const n = Number(m[1]);
+    return n < 100 ? (n >= 50 ? 1900 + n : 2000 + n) : n;
+  };
+  const newestByBase = new Map();
+  for (const item of rawNational) {
+    if (item.isAmendment || item.status === '已废止') continue;
+    const base = extractBaseCode(item.code);
+    const yr = extractYr(item.code);
+    if (!base || !yr) continue;
+    const prev = newestByBase.get(base);
+    if (!prev || yr > prev.yr) {
+      newestByBase.set(base, { yr, item });
+    }
+  }
+
+  // 3) 收集全部有效「标准修改单」，反向挂载到对应的主标准上，避免执行主标准时漏看强制修改单！
+  const amendmentsByCode = new Map();
+  for (const item of rawNational) {
+    if (!item.isAmendment) continue;
+    const norm = normalizeCode(item.code);
+    if (!norm) continue;
+    if (!amendmentsByCode.has(norm)) amendmentsByCode.set(norm, []);
+    amendmentsByCode.get(norm).push({
+      title: item.title,
+      publishDate: item.publishDate || '',
+      implDate: item.implDate || '',
+      docNo: item.docNo || '',
+      url: item.url,
+    });
+  }
+
+  const national = rawNational
     .map(item => {
-      if (!item.isAmendment && item.code) {
-        const norm = normalizeCode(item.code);
+      let next = { ...item };
+      // 再次检查标题自身废止声明
+      const titleAb = parseTitleAbolition(next.title, today);
+      if (titleAb.isAbolished) {
+        next.status = '已废止';
+        next.abolishNote = titleAb.abolishNote;
+      } else if (titleAb.abolishNote && !next.abolishNote) {
+        next.abolishNote = titleAb.abolishNote;
+      }
+
+      if (!next.isAmendment && next.code) {
+        const norm = normalizeCode(next.code);
+        // 反向挂载有效修改单
+        const ams = amendmentsByCode.get(norm);
+        if (ams && ams.length) {
+          next.amendments = ams;
+        }
+        // 查替代对照表
         const repInfo = fullReplacedBy.get(norm);
         if (repInfo) {
           if (!repInfo.effectiveDate || repInfo.effectiveDate <= today) {
-            return { ...item, status: '已废止', replacedBy: repInfo.newCode };
+            next.status = '已废止';
+            next.replacedBy = repInfo.newCode;
+          } else {
+            next.replacedBy = `${repInfo.newCode}(${repInfo.effectiveDate}起代替)`;
           }
-          return { ...item, replacedBy: `${repInfo.newCode}(${repInfo.effectiveDate}起代替)` };
+        }
+        // 查同基础编号是否有更新的已生效版本
+        const base = extractBaseCode(next.code);
+        const myYr = extractYr(next.code);
+        const newest = base ? newestByBase.get(base) : null;
+        if (newest && myYr && newest.yr > myYr) {
+          if (newest.item.status === '现行') {
+            next.status = '已废止';
+            next.replacedBy = next.replacedBy || newest.item.code;
+            next.abolishNote = next.abolishNote || `已被新版 ${newest.item.code} 替代`;
+          } else if (newest.item.status === '即将实施') {
+            next.replacedBy = next.replacedBy || `${newest.item.code}(${newest.item.implDate || '即将'}起代替)`;
+          }
         }
       }
-      return item;
+      return next;
     })
     .sort((a, b) =>
       (b.implDate || b.publishDate || '').localeCompare(a.implDate || a.publishDate || '')
@@ -574,17 +651,24 @@ export async function fetchMeeAll(
 const DBBA_QUERIES = [
   { key: '污染物排放', status: '', pages: 5, size: 50 },
   { key: '污染物排放', status: '废止', pages: 3, size: 50 },
+  { key: '排放限值', status: '', pages: 3, size: 50 },
   { key: '污染源', status: '', pages: 3, size: 50 },
   { key: '环境监测', status: '', pages: 2, size: 50 },
+  { key: '水质监测', status: '', pages: 2, size: 50 },
   { key: '环境空气', status: '', pages: 2, size: 50 },
   { key: '地表水', status: '', pages: 2, size: 50 },
   { key: '挥发性有机物', status: '', pages: 3, size: 50 },
   { key: '挥发性有机物', status: '废止', pages: 1, size: 50 },
   { key: '非甲烷总烃', status: '', pages: 1, size: 50 },
+  { key: '恶臭', status: '', pages: 2, size: 50 },
+  { key: '烟气', status: '', pages: 2, size: 50 },
+  { key: '工业废气', status: '', pages: 2, size: 50 },
+  { key: '污水处理', status: '', pages: 2, size: 50 },
   { key: '固定污染源', status: '', pages: 2, size: 50 },
   { key: '自行监测', status: '', pages: 2, size: 50 },
   { key: '在线监测', status: '', pages: 2, size: 50 },
   { key: '自动监测', status: '', pages: 2, size: 50 },
+  { key: '环境噪声', status: '', pages: 1, size: 50 },
   { key: '水污染物', status: '', pages: 3, size: 50 },
   { key: '大气污染物', status: '', pages: 3, size: 50 },
   { key: '大气污染物', status: '废止', pages: 2, size: 50 },
@@ -642,7 +726,7 @@ export async function fetchDbbaLocalStandards(onLog = () => {}) {
           const recordDate = msToDate(r.recordDate);
           const rawStatus = r.displayStatus || r.status || '';
           const status = computeStandardStatus(actDate, rawStatus, today);
-          const { fiveCategories, tags, isPollutionCore } = classifyDomain(`${title} ${code}`, '地方标准');
+          const { fiveCategories, stdNature, tags, isPollutionCore } = classifyDomain(`${title} ${code}`, '地方标准');
 
           const existing = map.get(pk);
           if (!existing || (status === '已废止' && existing.status !== '已废止')) {
@@ -660,6 +744,7 @@ export async function fetchDbbaLocalStandards(onLog = () => {}) {
               status,
               rawStatus,
               fiveCategories,
+              stdNature,
               tags,
               isPollutionCore,
               url: r.pk ? `https://dbba.sacinfo.org.cn/stdDetail/${r.pk}` : 'https://dbba.sacinfo.org.cn/',
