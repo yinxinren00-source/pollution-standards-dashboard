@@ -62,25 +62,50 @@ function parseMeeListHtml(html, baseUrl) {
 }
 
 async function fetchMeePagedList(baseUrl, maxPages = 3) {
+  // 先抓第1页，自动读取真实总页数 createPageHTML(N, ...)；多页采用并发池(4并发)快速抓取
+  const firstRes = await fetchWithRetry(baseUrl);
+  const firstHtml = await firstRes.text();
   const all = [];
   const seen = new Set();
-  for (let p = 0; p < maxPages; p++) {
-    const pageUrl = p === 0 ? baseUrl : `${baseUrl}index_${p}.shtml`;
-    try {
-      const res = await fetchWithRetry(pageUrl);
-      const html = await res.text();
-      const items = parseMeeListHtml(html, pageUrl);
-      if (items.length === 0) break;
-      for (const it of items) {
+  for (const it of parseMeeListHtml(firstHtml, baseUrl)) {
+    if (!seen.has(it.url)) {
+      seen.add(it.url);
+      all.push(it);
+    }
+  }
+  const pageM = firstHtml.match(/createPageHTML\((\d+)/i);
+  const serverPages = pageM ? Number(pageM[1]) : 1;
+  const totalPages = Math.min(maxPages, serverPages);
+
+  if (totalPages > 1) {
+    const pageIndices = [];
+    for (let p = 1; p < totalPages; p++) pageIndices.push(p);
+    const CONCURRENCY = 4;
+    const pageResults = new Array(pageIndices.length);
+    let cursor = 0;
+    const workers = Array.from({ length: Math.min(CONCURRENCY, pageIndices.length) }, async () => {
+      while (cursor < pageIndices.length) {
+        const idx = cursor++;
+        const p = pageIndices[idx];
+        const pageUrl = `${baseUrl}index_${p}.shtml`;
+        try {
+          const res = await fetchWithRetry(pageUrl);
+          const html = await res.text();
+          pageResults[idx] = parseMeeListHtml(html, pageUrl);
+        } catch {
+          pageResults[idx] = [];
+        }
+        await sleep(80);
+      }
+    });
+    await Promise.all(workers);
+    for (const items of pageResults) {
+      for (const it of items || []) {
         if (!seen.has(it.url)) {
           seen.add(it.url);
           all.push(it);
         }
       }
-      if (p < maxPages - 1) await sleep(180);
-    } catch {
-      if (p === 0) throw new Error(`抓取失败: ${pageUrl}`);
-      break;
     }
   }
   return all;
@@ -92,56 +117,70 @@ export const MEE_SOURCES = [
     label: '环境监测方法与规范',
     group: 'national_std',
     url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/',
-    pages: 6,
+    pages: 34,
   },
   {
     key: 'dqhjzlbz',
     label: '大气环境质量标准',
     group: 'national_std',
     url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqhjzlbz/',
-    pages: 2,
-  },
-  {
-    key: 'shjzlbz',
-    label: '水环境质量标准',
-    group: 'national_std',
-    url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/shjzlbz/',
-    pages: 2,
-  },
-  {
-    key: 'shjxgbzh',
-    label: '水环境相关标准',
-    group: 'national_std',
-    url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/xgbzh/',
-    pages: 2,
+    pages: 3,
   },
   {
     key: 'dqgdwry',
     label: '固定源大气排放标准',
     group: 'national_std',
     url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqgdwrywrwpfbz/',
-    pages: 5,
+    pages: 6,
+  },
+  {
+    key: 'dqxgbz',
+    label: '大气相关标准',
+    group: 'national_std',
+    url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/xgbz/',
+    pages: 4,
+  },
+  {
+    key: 'shjzlbz',
+    label: '水环境质量标准',
+    group: 'national_std',
+    url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/shjzlbz/',
+    pages: 3,
   },
   {
     key: 'swrwpfbz',
     label: '水污染物排放标准',
     group: 'national_std',
     url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/',
-    pages: 5,
+    pages: 8,
+  },
+  {
+    key: 'shjxgbzh',
+    label: '水环境相关标准',
+    group: 'national_std',
+    url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/xgbzh/',
+    pages: 6,
   },
   {
     key: 'pwxk',
-    label: '排污许可标准',
+    label: '排污许可与自行监测',
     group: 'national_std',
     url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/pwxk/',
-    pages: 2,
+    pages: 8,
+  },
+  {
+    key: 'otherqt',
+    label: '其他环保标准',
+    group: 'national_std',
+    url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/other/qt/',
+    pages: 8,
   },
   {
     key: 'hjzspfbz',
     label: '环境噪声排放标准',
     group: 'national_std',
     url: 'https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/wlhj/hjzspfbz/',
-    pages: 1,
+    pages: 2,
   },
   {
     key: 'bzfb',
@@ -480,9 +519,34 @@ export async function fetchMeeAll(
     }
   }
 
-  const national = [...nationalByCode.values(), ...nationalUnindexed].sort((a, b) =>
-    (b.implDate || b.publishDate || '').localeCompare(a.implDate || a.publishDate || '')
-  );
+  // 根据全量替代/废止对照表，自动标出已经被新版全量替代且新版已生效的旧标准（状态标为“已废止”，不混在现行标准中）
+  const fullReplacedBy = new Map();
+  for (const rep of replacements) {
+    if (/部分/.test(rep.replaceType || '')) continue;
+    const oldNorm = normalizeCode(rep.oldCode);
+    if (!oldNorm) continue;
+    if (!fullReplacedBy.has(oldNorm)) {
+      fullReplacedBy.set(oldNorm, { newCode: rep.newCode, effectiveDate: rep.effectiveDate });
+    }
+  }
+
+  const national = [...nationalByCode.values(), ...nationalUnindexed]
+    .map(item => {
+      if (!item.isAmendment && item.code) {
+        const norm = normalizeCode(item.code);
+        const repInfo = fullReplacedBy.get(norm);
+        if (repInfo) {
+          if (!repInfo.effectiveDate || repInfo.effectiveDate <= today) {
+            return { ...item, status: '已废止', replacedBy: repInfo.newCode };
+          }
+          return { ...item, replacedBy: `${repInfo.newCode}(${repInfo.effectiveDate}起代替)` };
+        }
+      }
+      return item;
+    })
+    .sort((a, b) =>
+      (b.implDate || b.publishDate || '').localeCompare(a.implDate || a.publishDate || '')
+    );
   consultations.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   replacements.sort((a, b) => (b.effectiveDate || '').localeCompare(a.effectiveDate || ''));
 

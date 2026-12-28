@@ -9,7 +9,7 @@ on:
     branches:
       - main
     paths:
-      - 'config/watchlist.json'
+      - 'config/**'
       - 'scripts/**'
 
 permissions:

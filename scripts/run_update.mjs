@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchDbbaLocalStandards, fetchMeeAll } from './fetchers.mjs';
-import { FIVE_CATEGORIES, PROVINCES, computeDiff, evaluateWatchlist } from './parser.mjs';
+import { FIVE_CATEGORIES, PROVINCES, classifyDomain, computeDiff, evaluateWatchlist, normalizeCode } from './parser.mjs';
 import { buildDashboardHtml } from './build_dashboard.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -11,6 +11,7 @@ const ROOT = path.resolve(__dirname, '..');
 
 const PATHS = {
   watchlist: path.join(ROOT, 'config', 'watchlist.json'),
+  classicStandards: path.join(ROOT, 'config', 'classic_standards.json'),
   dataDir: path.join(ROOT, 'data'),
   outputDir: path.join(ROOT, 'output'),
   latest: path.join(ROOT, 'data', 'latest.json'),
@@ -54,6 +55,7 @@ async function main() {
   fs.mkdirSync(path.dirname(PATHS.pagesIndexHtml), { recursive: true });
 
   const watchlistCfg = readJsonSafe(PATHS.watchlist, { items: [] });
+  const classicCfg = readJsonSafe(PATHS.classicStandards, { items: [] });
   const previousSnapshot = readJsonSafe(PATHS.latest, null);
   const announcementCache = readJsonSafe(PATHS.cache, {});
   const consultationCache = readJsonSafe(PATHS.conCache, {});
@@ -73,13 +75,44 @@ async function main() {
   if (useFallbackMee) console.log('  [保底] 生态环境部本次未获取到数据，自动沿用上次有效快照');
   if (useFallbackLoc) console.log('  [保底] 全国地方标准平台本次未获取到数据，自动沿用上次有效快照');
 
+  // 补齐 2014 年前发布但目前仍执行的经典国家基础标准（仅当实时列表中未出现时补入，并自动校验是否已被新版废止）
+  const baseNational = useFallbackMee ? previousSnapshot.national : meeResult.national;
+  const existingCodes = new Set(baseNational.map(x => normalizeCode(x.code)).filter(Boolean));
+  const fullAbolishedSet = new Set(
+    (meeResult.replacements.length ? meeResult.replacements : (previousSnapshot?.replacements || []))
+      .filter(r => !/部分/.test(r.replaceType || ''))
+      .map(r => normalizeCode(r.oldCode))
+  );
+  const classicExtras = [];
+  for (const c of classicCfg.items || []) {
+    const norm = normalizeCode(c.code);
+    if (!norm || existingCodes.has(norm)) continue;
+    const { fiveCategories, tags, isPollutionCore } = classifyDomain(`${c.title} ${norm}`, c.section);
+    classicExtras.push({
+      id: `mee-classic-${norm}`,
+      section: c.section,
+      code: norm,
+      codes: [norm],
+      title: c.title,
+      publishDate: '',
+      implDate: c.implDate || '',
+      status: fullAbolishedSet.has(norm) ? '已废止' : '现行',
+      isAmendment: false,
+      replaces: [],
+      fiveCategories,
+      tags,
+      isPollutionCore,
+      url: c.url,
+    });
+  }
+
   const currentCore = {
     meta: {
       generatedAt: now.toISOString(),
       generatedAtLocal: formatLocalTime(now),
       durationMs: Date.now() - tStart,
     },
-    national: useFallbackMee ? previousSnapshot.national : meeResult.national,
+    national: [...baseNational, ...classicExtras],
     consultations: useFallbackCon ? previousSnapshot.consultations : meeResult.consultations,
     localFilings: meeResult.localFilings.length ? meeResult.localFilings : (previousSnapshot?.localFilings || []),
     replacements: meeResult.replacements.length ? meeResult.replacements : (previousSnapshot?.replacements || []),

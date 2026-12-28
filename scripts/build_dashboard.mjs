@@ -520,6 +520,7 @@ export function buildDashboardHtml(payload) {
           <option value="">全部状态</option>
           <option value="现行">现行</option>
           <option value="即将实施">即将实施</option>
+          <option value="已废止">已废止</option>
         </select>
         <label class="check-label">
           <input type="checkbox" id="natHasReplace" onchange="state.natPage=1;renderNational()" />
@@ -693,6 +694,19 @@ const state = {
 function esc(s) {
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// 容错检索：忽略空格、短横线、斜杠差异，输入 "HJ75" / "hj 75" / "HJ75-2017" 均可命中 "HJ 75-2017"
+function normSearch(s) {
+  return String(s == null ? '' : s).toLowerCase().replace(/[\s\-—–－_\/]+/g, '');
+}
+function matchesQuery(kw, hay) {
+  const q = String(kw || '').trim().toLowerCase();
+  if (!q) return true;
+  const h = String(hay || '').toLowerCase();
+  if (h.includes(q)) return true;
+  const qc = normSearch(q);
+  return qc.length > 0 && normSearch(h).includes(qc);
 }
 
 function codePill(code, extraCls = '') {
@@ -898,7 +912,7 @@ function getFilteredCatActive() {
   return cd.activeList.filter(x => {
     if (scope && x.scope !== scope) return false;
     if (st && x.status !== st) return false;
-    if (kw && !(x.code + ' ' + x.title + ' ' + x.sourceLabel + ' ' + (x.codes || []).join(' ') + ' ' + (x.searchExtra || '')).toLowerCase().includes(kw)) return false;
+    if (kw && !matchesQuery(kw, x.code + ' ' + x.title + ' ' + x.sourceLabel + ' ' + (x.codes || []).join(' '))) return false;
     return true;
   });
 }
@@ -951,7 +965,7 @@ function getFilteredCatConsult() {
   const sec = document.getElementById('catConSection').value;
   return cd.consultList.filter(x => {
     if (sec && x.section !== sec) return false;
-    if (kw && !(x.code + ' ' + x.title + ' ' + (x.codes || []).join(' ') + ' ' + (x.docNo || '') + ' ' + (x.searchExtra || '')).toLowerCase().includes(kw)) return false;
+    if (kw && !matchesQuery(kw, x.code + ' ' + x.title + ' ' + (x.codes || []).join(' ') + ' ' + (x.docNo || ''))) return false;
     return true;
   });
 }
@@ -1018,7 +1032,7 @@ function renderCatChanges() {
 
   // 国家废止与替代对照表
   const repKw = (document.getElementById('catRepSearch').value || '').trim().toLowerCase();
-  const reps = cd.repList.filter(r => !repKw || (r.oldCode + ' ' + r.newCode + ' ' + r.oldName + ' ' + r.newName).toLowerCase().includes(repKw));
+  const reps = cd.repList.filter(r => !repKw || matchesQuery(repKw, r.oldCode + ' ' + r.newCode + ' ' + r.oldName + ' ' + r.newName));
   if (!reps.length) {
     document.getElementById('catRepTable').innerHTML = '<div class="empty-state">本大类近期官方公告中未发现国家标准废止或替代记录</div>';
   } else {
@@ -1109,7 +1123,7 @@ function getFilteredNational() {
         (x.docNo || '') + ' ' +
         (x.searchExtra || '')
       ).toLowerCase();
-      if (!hay.includes(kw)) return false;
+      if (!matchesQuery(kw, hay)) return false;
     }
     return true;
   });
@@ -1243,7 +1257,7 @@ function getFilteredLocal() {
     if (cat && !(x.fiveCategories || []).includes(cat)) return false;
     if (st && x.status !== st) return false;
     if (yr && !(x.issueDate || '').startsWith(yr)) return false;
-    if (kw && !(x.code + ' ' + x.title + ' ' + x.province).toLowerCase().includes(kw)) return false;
+    if (kw && !matchesQuery(kw, x.code + ' ' + x.title + ' ' + x.province)) return false;
     return true;
   });
 
@@ -1320,7 +1334,7 @@ function getFilteredWatchlist() {
     .filter(x => {
       if (fc && x.fiveCat !== fc) return false;
       if (al && x.alertLevel !== al) return false;
-      if (kw && !(x.code + ' ' + x.name + ' ' + (x.fiveCat || '') + ' ' + x.category).toLowerCase().includes(kw)) return false;
+      if (kw && !matchesQuery(kw, x.code + ' ' + x.name + ' ' + (x.fiveCat || '') + ' ' + x.category)) return false;
       return true;
     })
     .sort((a, b) => (prio[a.alertLevel] ?? 9) - (prio[b.alertLevel] ?? 9));

@@ -4,7 +4,7 @@
     { "code": "国务院令第820号", "name": "生态环境监测条例", "category": "法律法规", "fiveCat": "其他", "statusNote": "2026-01-01实施", "keywords": ["生态环境监测条例"] },
     { "code": "生态环境法典", "name": "中华人民共和国生态环境法典", "category": "法律法规", "fiveCat": "其他", "statusNote": "2026年发布", "keywords": ["生态环境法典"] },
     { "code": "国务院令第736号", "name": "排污许可管理条例", "category": "法律法规", "fiveCat": "其他", "statusNote": "现行", "keywords": ["排污许可管理条例"] },
-    { "code": "GB 3095—2012", "name": "环境空气质量标准", "category": "质量标准", "fiveCat": "大气环境", "statusNote": "现行(含修改单)", "keywords": ["GB 3095", "环境空气质量标准"] },
+    { "code": "GB 3095—2026", "name": "环境空气质量标准", "category": "质量标准", "fiveCat": "大气环境", "statusNote": "2026新版(代替GB 3095—2012)", "keywords": ["GB 3095", "环境空气质量标准"] },
     { "code": "HJ 193—2013", "name": "环境空气气态污染物（SO2、NO2、O3、CO）连续自动监测系统安装和验收技术规范", "category": "大气自动监测", "fiveCat": "大气环境", "statusNote": "现行", "keywords": ["HJ 193", "环境空气气态污染物"] },
     { "code": "HJ 655—2013", "name": "环境空气颗粒物（PM10和PM2.5）连续自动监测系统安装和验收技术规范", "category": "大气自动监测", "fiveCat": "大气环境", "statusNote": "现行", "keywords": ["HJ 655", "环境空气颗粒物"] },
     { "code": "HJ 817—2018", "name": "环境空气颗粒物（PM10和PM2.5）连续自动监测系统运行和质控技术规范", "category": "大气自动监测", "fiveCat": "大气环境", "statusNote": "现行", "keywords": ["HJ 817", "环境空气颗粒物", "运行和质控"] },
