@@ -2,8 +2,11 @@ name: 更新污染源标准规范看板
 
 on:
   schedule:
-    # 每天 UTC 00:30 = 北京时间 08:30 自动抓取更新
-    - cron: '30 0 * * *'
+    # 错峰双保险（避开全球整点/半点高峰）：
+    # 1) UTC 00:17 = 北京时间 08:17 主触发
+    # 2) UTC 00:47 = 北京时间 08:47 防漏补触发（若08:17当天已成功更新则自动跳过）
+    - cron: '17 0 * * *'
+    - cron: '47 0 * * *'
   workflow_dispatch:
   push:
     branches:
@@ -36,12 +39,30 @@ jobs:
         with:
           node-version: '22'
 
+      - name: 检查今日是否已完成定时同步（防止双保险重复执行）
+        id: check_today
+        env:
+          TZ: Asia/Shanghai
+        run: |
+          TODAY=$(date '+%Y-%m-%d')
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f data/latest.json ]; then
+            LAST_DATE=$(node -e "const d=require('./data/latest.json'); console.log(String(d.meta?.generatedAtLocal||'').slice(0,10));")
+            if [ "$LAST_DATE" = "$TODAY" ]; then
+              echo "今日($TODAY)已完成同步，跳过本次防漏补触发"
+              echo "skip=true" >> $GITHUB_OUTPUT
+              exit 0
+            fi
+          fi
+          echo "skip=false" >> $GITHUB_OUTPUT
+
       - name: 抓取官方最新法规与31省地方标准并生成看板
+        if: steps.check_today.outputs.skip != 'true'
         env:
           TZ: Asia/Shanghai
         run: node scripts/run_update.mjs
 
       - name: 保存最新快照与静态页回仓库（保留Diff历史）
+        if: steps.check_today.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -54,13 +75,16 @@ jobs:
           fi
 
       - name: 配置 GitHub Pages
+        if: steps.check_today.outputs.skip != 'true'
         uses: actions/configure-pages@v5
 
       - name: 上传静态看板产物
+        if: steps.check_today.outputs.skip != 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: './docs'
 
       - name: 部署到 GitHub Pages
+        if: steps.check_today.outputs.skip != 'true'
         id: deployment
         uses: actions/deploy-pages@v4

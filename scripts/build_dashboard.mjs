@@ -404,9 +404,9 @@ export function buildDashboardHtml(payload) {
       <div class="brand-sub" id="topMeta">正在加载数据...</div>
     </div>
     <div class="top-actions">
-      <div class="countdown-pill" id="nextUpdateCountdown" title="每天北京时间 08:30 由云端自动抓取生态环境部及全国31省地方标准并更新上线">
+      <div class="countdown-pill" id="nextUpdateCountdown" title="每天北京时间 08:17 主触发（08:47 防漏补触发），由云端自动抓取生态环境部及全国31省地方标准并更新上线">
         <span class="countdown-dot"></span>
-        <span>下次自动更新(每日08:30)：</span>
+        <span>下次自动更新(每日08:17)：</span>
         <span class="countdown-time" id="countdownClock">--:--:--</span>
       </div>
       <button class="btn-top" onclick="openHelpModal()">更新说明与帮助</button>
@@ -1631,7 +1631,7 @@ function startNextUpdateCountdown() {
   if (!clockEl) return;
   const pad = n => String(n).padStart(2, '0');
   const tick = () => {
-    // 严格按北京时间 (UTC+8) 计算距离下一个 08:30:00 的剩余时间
+    // 严格按北京时间 (UTC+8) 计算距离下一个 08:17:00（主触发，08:47 防漏补触发）的剩余时间
     const nowUtcMs = Date.now();
     const bjOffsetMs = 8 * 3600 * 1000;
     const bjNow = new Date(nowUtcMs + bjOffsetMs);
@@ -1643,13 +1643,13 @@ function startNextUpdateCountdown() {
     const todayBjStr = y + '-' + pad(mo + 1) + '-' + pad(d);
     const lastSyncStr = String((DATA.meta && DATA.meta.generatedAtLocal) || '').slice(0, 10);
 
-    // 若正处于 08:30~08:32 且当天尚未完成同步，显示正在更新提示
-    if (h === 8 && mi >= 30 && mi < 32 && lastSyncStr !== todayBjStr) {
+    // 若正处于 08:17~08:20 或 08:47~08:50 且当天尚未完成同步，显示正在更新提示
+    if (h === 8 && ((mi >= 17 && mi < 20) || (mi >= 47 && mi < 50)) && lastSyncStr !== todayBjStr) {
       clockEl.textContent = '云端自动同步中…';
       return;
     }
 
-    let targetUtcMs = Date.UTC(y, mo, d, 8, 30, 0) - bjOffsetMs;
+    let targetUtcMs = Date.UTC(y, mo, d, 8, 17, 0) - bjOffsetMs;
     if (nowUtcMs >= targetUtcMs) {
       targetUtcMs += 24 * 3600 * 1000;
     }
@@ -1662,7 +1662,7 @@ function startNextUpdateCountdown() {
       const targetBj = new Date(targetUtcMs + bjOffsetMs);
       pillEl.title = '下次自动更新预计时间：北京时间 ' +
         targetBj.getUTCFullYear() + '-' + pad(targetBj.getUTCMonth() + 1) + '-' + pad(targetBj.getUTCDate()) +
-        ' 08:30（如遇云端调度排队可能有数分钟延迟）';
+        ' 08:17（08:47 设防漏补触发）';
     }
   };
   tick();
