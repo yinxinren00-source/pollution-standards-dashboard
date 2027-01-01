@@ -226,5 +226,17 @@
     "statusChanged": 7,
     "newlyAbolished": 7,
     "durationMs": 44881
+  },
+  {
+    "timeIso": "2027-01-01T07:05:21.801Z",
+    "timeLocal": "2027-01-01 15:05:21",
+    "nationalCount": 993,
+    "consultCount": 131,
+    "localCount": 1085,
+    "replacementCount": 142,
+    "newTotal": 11,
+    "statusChanged": 32,
+    "newlyAbolished": 5,
+    "durationMs": 50222
   }
 ]
