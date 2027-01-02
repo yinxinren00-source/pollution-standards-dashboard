@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generatedAt": "2026-12-31T06:37:42.641Z",
-    "generatedAtLocal": "2026-12-31 14:37:42",
-    "durationMs": 44881
+    "generatedAt": "2027-01-01T07:05:21.801Z",
+    "generatedAtLocal": "2027-01-01 15:05:21",
+    "durationMs": 50222
   },
   "national": [
     {
@@ -411,7 +411,7 @@
       "title": "排污单位污染物排放口监测点位设置技术规范",
       "publishDate": "",
       "implDate": "2027-01-01",
-      "status": "即将实施",
+      "status": "现行",
       "abolishNote": "",
       "isAmendment": false,
       "docNo": "",
@@ -437,7 +437,7 @@
       "title": "大气挥发性有机物高值区卫星遥感识别技术指南",
       "publishDate": "2026-12-07",
       "implDate": "2027-01-01",
-      "status": "即将实施",
+      "status": "现行",
       "abolishNote": "",
       "isAmendment": false,
       "docNo": "公告 2026年 第52号",
@@ -464,7 +464,7 @@
       "title": "扬尘源遥感监测技术规范",
       "publishDate": "2026-12-07",
       "implDate": "2027-01-01",
-      "status": "即将实施",
+      "status": "现行",
       "abolishNote": "",
       "isAmendment": false,
       "docNo": "公告 2026年 第52号",
@@ -491,7 +491,7 @@
       "title": "土壤和沉积物 铜、铅、铬、镉、镍元素总量的测定 石墨炉原子吸收分光光度法",
       "publishDate": "2026-08-12",
       "implDate": "2027-01-01",
-      "status": "即将实施",
+      "status": "现行",
       "abolishNote": "",
       "isAmendment": false,
       "docNo": "公告 2026年 第41号",
@@ -518,7 +518,7 @@
       "title": "固定污染源废气 铜、镍、镉的测定 石墨炉原子吸收分光光度法",
       "publishDate": "2026-08-12",
       "implDate": "2027-01-01",
-      "status": "即将实施",
+      "status": "现行",
       "abolishNote": "",
       "isAmendment": false,
       "docNo": "公告 2026年 第41号",
@@ -548,7 +548,7 @@
       "title": "固定污染源废气 铜、镍、镉的测定 火焰原子吸收分光光度法",
       "publishDate": "2026-08-12",
       "implDate": "2027-01-01",
-      "status": "即将实施",
+      "status": "现行",
       "abolishNote": "",
       "isAmendment": false,
       "docNo": "公告 2026年 第41号",
@@ -580,7 +580,7 @@
       "title": "环境空气 11种恶臭污染物的测定 罐采样-预浓缩/气相色谱-质谱法",
       "publishDate": "2026-08-12",
       "implDate": "2027-01-01",
-      "status": "即将实施",
+      "status": "现行",
       "abolishNote": "",
       "isAmendment": false,
       "docNo": "公告 2026年 第41号",
@@ -607,7 +607,7 @@
       "title": "水质 8种酰胺类农药的测定 气相色谱-质谱法",
       "publishDate": "2026-08-12",
       "implDate": "2027-01-01",
-      "status": "即将实施",
+      "status": "现行",
       "abolishNote": "",
       "isAmendment": false,
       "docNo": "公告 2026年 第41号",
@@ -636,7 +636,7 @@
       "title": "水质 11种氨基甲酸酯类农药的测定 柱后衍生-高效液相色谱法",
       "publishDate": "2026-08-12",
       "implDate": "2027-01-01",
-      "status": "即将实施",
+      "status": "现行",
       "abolishNote": "",
       "isAmendment": false,
       "docNo": "公告 2026年 第41号",
@@ -665,7 +665,7 @@
       "title": "水质 26种有机氯农药的测定 液液萃取/气相色谱法",
       "publishDate": "2026-08-12",
       "implDate": "2027-01-01",
-      "status": "即将实施",
+      "status": "现行",
       "abolishNote": "",
       "isAmendment": false,
       "docNo": "公告 2026年 第41号",
@@ -694,7 +694,7 @@
       "title": "水质 11种金属元素的测定 在线预处理/电感耦合等离子体质谱法",
       "publishDate": "2026-08-12",
       "implDate": "2027-01-01",
-      "status": "即将实施",
+      "status": "现行",
       "abolishNote": "",
       "isAmendment": false,
       "docNo": "公告 2026年 第41号",
@@ -723,7 +723,7 @@
       "title": "环境空气和废气挥发性有机物便携式气相色谱仪技术要求",
       "publishDate": "2026-08-12",
       "implDate": "2027-01-01",
-      "status": "即将实施",
+      "status": "现行",
       "abolishNote": "",
       "isAmendment": false,
       "docNo": "公告 2026年 第41号",
@@ -752,7 +752,7 @@
       "title": "水质 6种邻苯二甲酸酯类化合物的测定 气相色谱法",
       "publishDate": "2026-08-12",
       "implDate": "2027-01-01",
-      "status": "即将实施",
+      "status": "现行",
       "abolishNote": "",
       "isAmendment": false,
       "docNo": "公告 2026年 第41号",
@@ -781,7 +781,7 @@
       "title": "排污许可证申请与核发技术规范 钢铁工业",
       "publishDate": "2026-08-03",
       "implDate": "2027-01-01",
-      "status": "即将实施",
+      "status": "现行",
       "abolishNote": "",
       "isAmendment": false,
       "docNo": "公告 2026年 第39号",
@@ -810,7 +810,7 @@
       "title": "排污许可证申请与核发技术规范 石化工业",
       "publishDate": "2026-08-03",
       "implDate": "2027-01-01",
-      "status": "即将实施",
+      "status": "现行",
       "abolishNote": "",
       "isAmendment": false,
       "docNo": "公告 2026年 第39号",
@@ -839,7 +839,7 @@
       "title": "排污许可证申请与核发技术规范 锅炉",
       "publishDate": "2026-08-03",
       "implDate": "2027-01-01",
-      "status": "即将实施",
+      "status": "现行",
       "abolishNote": "",
       "isAmendment": false,
       "docNo": "公告 2026年 第39号",
@@ -868,7 +868,7 @@
       "title": "排污许可证申请与核发技术规范 汽车制造业",
       "publishDate": "2026-08-03",
       "implDate": "2027-01-01",
-      "status": "即将实施",
+      "status": "现行",
       "abolishNote": "",
       "isAmendment": false,
       "docNo": "公告 2026年 第39号",
@@ -897,7 +897,7 @@
       "title": "排污许可证申请与核发技术规范 造纸和纸制品业",
       "publishDate": "2026-08-03",
       "implDate": "2027-01-01",
-      "status": "即将实施",
+      "status": "现行",
       "abolishNote": "",
       "isAmendment": false,
       "docNo": "公告 2026年 第39号",
@@ -924,7 +924,7 @@
       "title": "排污许可证申请与核发技术规范 火电",
       "publishDate": "2026-08-03",
       "implDate": "2027-01-01",
-      "status": "即将实施",
+      "status": "现行",
       "abolishNote": "",
       "isAmendment": false,
       "docNo": "公告 2026年 第39号",
@@ -951,7 +951,7 @@
       "title": "城市轨道交通噪声排放标准（第一阶段）",
       "publishDate": "2026-09-28",
       "implDate": "2027-01-01",
-      "status": "即将实施",
+      "status": "现行",
       "abolishNote": "",
       "isAmendment": false,
       "docNo": "公告 2026年 第43号",
@@ -978,7 +978,7 @@
       "title": "海洋倾倒在线监控技术规范",
       "publishDate": "2026-03-24",
       "implDate": "2027-01-01",
-      "status": "即将实施",
+      "status": "现行",
       "isAmendment": false,
       "docNo": "公告 2026年 第15号",
       "replaces": [],
@@ -15037,8 +15037,8 @@
       "title": "排污许可证申请与核发技术规范 汽车制造业",
       "publishDate": "",
       "implDate": "2018-09-28",
-      "status": "现行",
-      "abolishNote": "",
+      "status": "已废止",
+      "abolishNote": "已被新版 HJ 971-2026 替代",
       "isAmendment": false,
       "docNo": "",
       "replaces": [],
@@ -15052,7 +15052,7 @@
       ],
       "isPollutionCore": false,
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/pwxk/201809/t20180930_632977.shtml",
-      "replacedBy": "HJ 971-2026(2027-01-01起代替)"
+      "replacedBy": "HJ 971-2026"
     },
     {
       "id": "mee-code-HJ 967-2018",
@@ -15280,7 +15280,7 @@
       "title": "排污许可证申请与核发技术规范 锅炉",
       "publishDate": "",
       "implDate": "2018-07-31",
-      "status": "现行",
+      "status": "已废止",
       "abolishNote": "",
       "isAmendment": false,
       "docNo": "",
@@ -15295,7 +15295,7 @@
       ],
       "isPollutionCore": false,
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/pwxk/201808/t20180807_447826.shtml",
-      "replacedBy": "HJ 953.2-2026(2027-01-01起代替)"
+      "replacedBy": "HJ 953.2-2026"
     },
     {
       "id": "mee-code-HJ 949-2018",
@@ -18111,8 +18111,8 @@
       "title": "排污许可证申请与核发技术规范 石化工业",
       "publishDate": "",
       "implDate": "2017-08-22",
-      "status": "现行",
-      "abolishNote": "",
+      "status": "已废止",
+      "abolishNote": "已被新版 HJ 853-2026 替代",
       "isAmendment": false,
       "docNo": "",
       "replaces": [],
@@ -18126,7 +18126,7 @@
       ],
       "isPollutionCore": false,
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/pwxk/201708/t20170828_420537.shtml",
-      "replacedBy": "HJ 853-2026(2027-01-01起代替)"
+      "replacedBy": "HJ 853-2026"
     },
     {
       "id": "mee-code-HJ 846-2017",
@@ -18138,8 +18138,8 @@
       "title": "排污许可证申请与核发技术规范 钢铁工业",
       "publishDate": "",
       "implDate": "2017-07-27",
-      "status": "现行",
-      "abolishNote": "",
+      "status": "已废止",
+      "abolishNote": "已被新版 HJ 846-2026 替代",
       "isAmendment": false,
       "docNo": "",
       "replaces": [],
@@ -18153,7 +18153,7 @@
       ],
       "isPollutionCore": false,
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/pwxk/201708/t20170802_419065.shtml",
-      "replacedBy": "HJ 846-2026(2027-01-01起代替)"
+      "replacedBy": "HJ 846-2026"
     },
     {
       "id": "mee-code-HJ 847-2017",
@@ -26631,7 +26631,27 @@
   ],
   "consultations": [
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261230_1192548.html#1",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261231_1192762.html#1",
+      "section": "综合意见征集",
+      "code": "官方暂未编号",
+      "codes": [],
+      "docNo": "",
+      "title": "关于开展注册环保工程师执业工作的通知（征求意见稿）",
+      "noticeTitle": "关于公开征求《关于开展注册环保工程师执业工作的通知（征求意见稿）》意见的函",
+      "date": "2026-12-31",
+      "deadline": "2027-01-10",
+      "status": "征求意见中",
+      "fiveCategories": [
+        "其他"
+      ],
+      "tags": [
+        "其他"
+      ],
+      "isPollutionCore": false,
+      "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261231_1192762.html"
+    },
+    {
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261230_1192548.html#2",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -26651,7 +26671,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261230_1192548.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261228_1192249.html#2",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261228_1192249.html#3",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -26671,7 +26691,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261228_1192249.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261228_1192240.html#3",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261228_1192240.html#4",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -26691,7 +26711,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261228_1192240.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261218_1190158.html#4",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261218_1190158.html#5",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -26700,7 +26720,7 @@
       "noticeTitle": "关于公开征求《关于开展土壤排污许可管理工作的通知（征求意见稿）》意见的函",
       "date": "2026-12-18",
       "deadline": "2026-12-31",
-      "status": "征求意见中",
+      "status": "意见已截止·待发布",
       "fiveCategories": [
         "其他"
       ],
@@ -26711,7 +26731,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261218_1190158.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261209_1189067.html#5",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261209_1189067.html#6",
       "section": "综合意见征集",
       "code": "生态环境部公告2022年第21号",
       "codes": [],
@@ -26731,7 +26751,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202612/t20261209_1189067.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202611/t20261124_1187279.html#6",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202611/t20261124_1187279.html#7",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -26771,7 +26791,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202611/t20261113_1186603.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202611/t20261113_1186545.html#7",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202611/t20261113_1186545.html#8",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -26913,7 +26933,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202611/t20261103_1185168.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261027_1184706.html#8",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261027_1184706.html#9",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -26933,7 +26953,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261027_1184706.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261027_1184706.html#9",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261027_1184706.html#10",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -26953,7 +26973,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261027_1184706.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261026_1184643.html#10",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261026_1184643.html#11",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -26973,7 +26993,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261026_1184643.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261026_1184643.html#11",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261026_1184643.html#12",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -26993,7 +27013,7 @@
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261026_1184643.html"
     },
     {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261026_1184644.html#12",
+      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261026_1184644.html#13",
       "section": "综合意见征集",
       "code": "官方暂未编号",
       "codes": [],
@@ -27011,26 +27031,6 @@
       ],
       "isPollutionCore": false,
       "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261026_1184644.html"
-    },
-    {
-      "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261022_1184312.html#13",
-      "section": "综合意见征集",
-      "code": "官方暂未编号",
-      "codes": [],
-      "docNo": "",
-      "title": "关于加强地下水污染防治重点区环境管理的指导意见（征求意见稿）",
-      "noticeTitle": "关于公开征求《关于加强地下水污染防治重点区环境管理的指导意见（征求意见稿）》意见的函",
-      "date": "2026-10-21",
-      "deadline": "2026-10-31",
-      "status": "意见已截止·待发布",
-      "fiveCategories": [
-        "水环境"
-      ],
-      "tags": [
-        "水环境"
-      ],
-      "isPollutionCore": true,
-      "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261022_1184312.html"
     },
     {
       "id": "mee-draft-https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202610/t20261019_1183258.html#8",
@@ -31477,8 +31477,8 @@
       "issueDate": "2026-12-08",
       "implDate": "2026-12-31",
       "recordDate": "2026-12-23",
-      "status": "即将实施",
-      "rawStatus": "即将实施",
+      "status": "现行",
+      "rawStatus": "现行",
       "fiveCategories": [
         "污染源烟气"
       ],
@@ -31500,8 +31500,8 @@
       "issueDate": "2026-12-08",
       "implDate": "2026-12-31",
       "recordDate": "2026-12-23",
-      "status": "即将实施",
-      "rawStatus": "即将实施",
+      "status": "现行",
+      "rawStatus": "现行",
       "fiveCategories": [
         "污染源烟气"
       ],
@@ -31661,8 +31661,8 @@
       "issueDate": "2026-09-28",
       "implDate": "2026-12-31",
       "recordDate": "2026-12-27",
-      "status": "即将实施",
-      "rawStatus": "即将实施",
+      "status": "现行",
+      "rawStatus": "现行",
       "fiveCategories": [
         "污染源水质"
       ],
@@ -31730,8 +31730,8 @@
       "issueDate": "2026-09-20",
       "implDate": "2026-12-31",
       "recordDate": "2026-12-06",
-      "status": "即将实施",
-      "rawStatus": "即将实施",
+      "status": "现行",
+      "rawStatus": "现行",
       "fiveCategories": [
         "其他"
       ],
@@ -31753,8 +31753,8 @@
       "issueDate": "2026-09-20",
       "implDate": "2026-12-31",
       "recordDate": "2026-12-06",
-      "status": "即将实施",
-      "rawStatus": "即将实施",
+      "status": "现行",
+      "rawStatus": "现行",
       "fiveCategories": [
         "其他"
       ],
@@ -31776,8 +31776,8 @@
       "issueDate": "2026-09-20",
       "implDate": "2026-12-31",
       "recordDate": "2026-12-06",
-      "status": "即将实施",
-      "rawStatus": "即将实施",
+      "status": "现行",
+      "rawStatus": "现行",
       "fiveCategories": [
         "其他"
       ],
@@ -52015,8 +52015,8 @@
       "issueDate": "2015-04-29",
       "implDate": "2015-05-31",
       "recordDate": "2015-05-04",
-      "status": "现行",
-      "rawStatus": "现行",
+      "status": "已废止",
+      "rawStatus": "废止",
       "fiveCategories": [
         "污染源烟气"
       ],
@@ -56335,126 +56335,126 @@
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/",
       "count": 500,
       "ok": true,
-      "ms": 2389
+      "ms": 6314
     },
     {
       "source": "生态环境部 · 大气环境质量标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqhjzlbz/",
       "count": 4,
       "ok": true,
-      "ms": 43
+      "ms": 66
     },
     {
       "source": "生态环境部 · 固定源大气排放标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqgdwrywrwpfbz/",
       "count": 48,
       "ok": true,
-      "ms": 196
+      "ms": 710
     },
     {
       "source": "生态环境部 · 大气相关标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/xgbz/",
       "count": 30,
       "ok": true,
-      "ms": 214
+      "ms": 762
     },
     {
       "source": "生态环境部 · 水环境质量标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/shjzlbz/",
       "count": 4,
       "ok": true,
-      "ms": 39
+      "ms": 72
     },
     {
       "source": "生态环境部 · 水污染物排放标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/",
       "count": 71,
       "ok": true,
-      "ms": 570
+      "ms": 602
     },
     {
       "source": "生态环境部 · 水环境相关标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/xgbzh/",
       "count": 68,
       "ok": true,
-      "ms": 569
+      "ms": 777
     },
     {
       "source": "生态环境部 · 排污许可与自行监测",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/pwxk/",
       "count": 83,
       "ok": true,
-      "ms": 276
+      "ms": 1041
     },
     {
       "source": "生态环境部 · 其他环保标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/other/qt/",
       "count": 76,
       "ok": true,
-      "ms": 637
+      "ms": 1014
     },
     {
       "source": "生态环境部 · 环境噪声排放标准",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/wlhj/hjzspfbz/",
       "count": 11,
       "ok": true,
-      "ms": 28
+      "ms": 86
     },
     {
       "source": "生态环境部 · 标准发布公告拆解",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzfb/",
       "count": 45,
       "ok": true,
-      "ms": 215
+      "ms": 517
     },
     {
       "source": "生态环境部 · 标准修改单",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzxgjs/",
       "count": 30,
       "ok": true,
-      "ms": 806
+      "ms": 647
     },
     {
       "source": "生态环境部 · 标准征求意见",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzzqyj/",
       "count": 45,
       "ok": true,
-      "ms": 602
+      "ms": 941
     },
     {
       "source": "生态环境部 · 综合意见征集",
       "url": "https://www.mee.gov.cn/hdjl/yjzj/",
       "count": 30,
       "ok": true,
-      "ms": 384
+      "ms": 79
     },
     {
       "source": "生态环境部 · 国家法律",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/fl/",
       "count": 15,
       "ok": true,
-      "ms": 90
+      "ms": 60
     },
     {
       "source": "生态环境部 · 行政法规",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/xzfg/",
       "count": 15,
       "ok": true,
-      "ms": 50
+      "ms": 79
     },
     {
       "source": "生态环境部 · 全国地方标准备案汇总",
       "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/dfhjbhbzba/",
       "count": 10,
       "ok": true,
-      "ms": 358
+      "ms": 58
     },
     {
       "source": "全国地方标准信息服务平台（覆盖31省）",
       "url": "https://dbba.sacinfo.org.cn/",
       "count": 1085,
       "ok": true,
-      "ms": 37096
+      "ms": 35967
     }
   ],
   "categories": [
